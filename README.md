@@ -178,20 +178,7 @@ The main domain entities in the current repository are:
 - **Order–Payment:** One-to-one. An order is associated with a payment record.
 - **Order–Address:** Many-to-one. An address can be referenced by multiple orders.
 
-~~~mermaid
-erDiagram
-    USER }o--o{ ROLE : has
-    USER ||--o{ ADDRESS : saves
-    USER ||--o| CART : owns
-    USER ||--o{ PRODUCT : sells
-    CATEGORY ||--o{ PRODUCT : contains
-    CART ||--o{ CART_ITEM : contains
-    PRODUCT ||--o{ CART_ITEM : appears_in
-    ORDER ||--|{ ORDER_ITEM : contains
-    PRODUCT ||--o{ ORDER_ITEM : ordered_as
-    ORDER ||--|| PAYMENT : has
-    ADDRESS ||--o{ ORDER : used_for
-~~~
+
 
 ## Getting Started
 
