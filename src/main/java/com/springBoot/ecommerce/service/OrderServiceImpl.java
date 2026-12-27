@@ -1,114 +1,146 @@
 package com.springBoot.ecommerce.service;
 
 import com.springBoot.ecommerce.Exceptions.APIException;
-import com.springBoot.ecommerce.Exceptions.ResourceNotFoundException;
 import com.springBoot.ecommerce.Repository.*;
 import com.springBoot.ecommerce.model.*;
-import com.springBoot.ecommerce.Repository.*;
-import com.springBoot.ecommerce.model.*;
-import com.springBoot.ecommerce.payload.OrderDTO;
-import com.springBoot.ecommerce.payload.OrderItemDTO;
-import com.springBoot.ecommerce.payload.OrderRequestDTO;
-import jakarta.transaction.Transactional;
-import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
+import com.springBoot.ecommerce.payload.*;
+import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.*;
 
 @Service
-public class OrderServiceImpl implements OrderService{
-    @Autowired
-    private OrderRepository orderRepository;
-    @Autowired
-   private OrderItemRepository orderItemRepository;
-    @Autowired
-    private CartRepository cartRepository;
-    @Autowired
-   private AddressRepository addressRepository;
-    @Autowired
-   private ProductRepository productRepository;
-    @Autowired
-   private ModelMapper modelMapper;
+@RequiredArgsConstructor
+@Transactional(isolation=Isolation.READ_COMMITTED)
+public class OrderServiceImpl implements OrderService {
+    private final CartRepository carts;
+    private final AddressRepository addresses;
+    private final UserRepository users;
+    private final ProductRepository products;
+    private final OrderRepository orders;
+    private final PaymentRepository payments;
+    private final PaymentLinks links;
 
-    @Autowired
-   private CartService cartService;
-
-    @Autowired
-   private PaymentRepository paymentRepository;
-
-    @Override
-    @Transactional
-    public OrderDTO placeOrder(String emailId, String paymentMethod, OrderRequestDTO orderRequestDTO) {
-        //Getting User Cart
-        Cart cart = cartRepository.findCartByEmail(emailId);
-        if(cart == null){
-            throw new ResourceNotFoundException("Cart","email",emailId);
+    public OrderDTO placeOrder(String email, String method, OrderRequestDTO request, String key) {
+        method = method.toUpperCase(Locale.ROOT);
+        if (!Set.of("COD","RAZORPAY").contains(method) || !key.matches("[A-Za-z0-9_-]{1,80}"))
+            throw new APIException("Use COD or RAZORPAY and a valid Idempotency-Key");
+        User user = users.findLockedByEmail(email).orElseThrow();
+        Order previous = orders.findByEmailAndRequestKey(email,key).orElse(null);
+        if (previous != null) {
+            if (!previous.getOriginalAddressId().equals(request.addressId())
+                    || !previous.getPayment().getPaymentMethod().equals(method))
+                throw new APIException("Key already used for a different checkout");
+            return view(previous);
         }
-        Long addressId = orderRequestDTO.getAddressId();
-        Address address = addressRepository.findById(addressId)
-                .orElseThrow(()-> new ResourceNotFoundException("Address","addressId",addressId));
+        Address a = addresses.findById(request.addressId())
+                .filter(address -> address.getUser().getUserId().equals(user.getUserId()))
+                .orElseThrow(() -> new APIException("Address unavailable"));
+        Cart cart = carts.findCartByEmail(email);
+        if (cart == null || cart.getCartItems().isEmpty()) throw new APIException("Cart is empty");
 
-        // create a new order with payment info
         Order order = new Order();
-        order.setEmail(emailId);
+        order.setRequestKey(key);
+        order.setEmail(email);
+        order.setOriginalAddressId(a.getAddressId());
+        order.setDeliveryAddress(String.join(", ",a.getBuilding(),a.getStreet(),a.getCity(),
+                a.getState(),a.getCountry(),a.getPincode()));
         order.setOrderDate(LocalDate.now());
-        order.setTotalAmount(cart.getTotalPrice());
-        order.setOrderStatus("Order Accepted !");
-        order.setAddress(address);
-
-        String pgPaymentId = orderRequestDTO.getPgPaymentId();
-        String pgStatus = orderRequestDTO.getPgStatus();
-        String pgResponseMessage = orderRequestDTO.getPgResponseMessage();
-        String pgName = orderRequestDTO.getPgName();
-
-
-
-          Payment payment = new Payment(paymentMethod,pgPaymentId,pgStatus,pgResponseMessage,pgName) ;
-          payment.setOrder(order);
-          paymentRepository.save(payment);
-          order.setPayment(payment);
-
-          orderRepository.save(order);
-
-        // Get items from the cart into the order item
-        List<CartItem> cartItems = cart.getCartItems();
-        if(cartItems.isEmpty()){
-            throw new APIException("Cart is Empty");
+        order.setTotalAmount(BigDecimal.ZERO);
+        // Every checkout locks products in the same order.
+        cart.getCartItems().stream().sorted(Comparator.comparing(i -> i.getProduct().getProductId()))
+                .forEach(item -> reserve(order,item));
+        Payment payment = new Payment();
+        payment.setPaymentMethod(method);
+        if (method.equals("COD")) {
+            order.setOrderStatus("CONFIRMED");
+            payment.setPgStatus("DUE");
+        } else {
+            String reference = UUID.randomUUID().toString();
+            var link = links.create(reference,order.getTotalAmount());
+            check(link, reference, order);
+            if (!"created".equals(link.status()) || link.short_url() == null)
+                throw new APIException("Payment link unavailable");
+            payment.setReferenceId(reference);
+            payment.setLinkId(link.id());
+            payment.setCheckoutUrl(link.short_url());
+            payment.setPgStatus("PENDING");
+            order.setOrderStatus("PAYMENT_PENDING");
         }
+        order.setPayment(payments.save(payment));
+        orders.save(order);
+        cart.getCartItems().clear();
+        cart.setTotalPrice(BigDecimal.ZERO);
+        return view(order);
+    }
 
-        List<OrderItem> orderItems = new ArrayList<>();
-        for( CartItem cartItem : cartItems){
-            OrderItem orderItem = new OrderItem();
-            orderItem.setProduct(cartItem.getProduct());
-            orderItem.setQuantity(cartItem.getQuantity());
-            orderItem.setDiscount(cartItem.getDiscount());
-            orderItem.setOrderedProductPrice(cartItem.getProductPrice());
-            orderItem.setOrder(order);
-            orderItems.add(orderItem);
+    private void reserve(Order order, CartItem item) {
+        Product p = products.findLockedByProductId(item.getProduct().getProductId()).orElseThrow();
+        int count = item.getQuantity();
+        if (count < 1 || count > p.getQuantity()) throw new APIException("Insufficient stock");
+        p.setQuantity(p.getQuantity() - count);
+        OrderItem line = new OrderItem();
+        line.setOrder(order);
+        line.setProduct(p);
+        line.setProductName(p.getProductName());
+        line.setOrderedProductPrice(p.getSpecialPrice());
+        line.setDiscount(p.getDiscount());
+        line.setQuantity(count);
+        order.getOrderItems().add(line);
+        order.setTotalAmount(order.getTotalAmount().add(p.getSpecialPrice().multiply(BigDecimal.valueOf(count))));
+    }
+
+    private void check(PaymentLinks.Link link, String reference, Order order) {
+        if (link.id() == null || !reference.equals(link.reference_id()) || !"INR".equals(link.currency())
+                || link.amount() != PaymentLinks.paise(order.getTotalAmount()))
+            throw new APIException("Payment details do not match");
+    }
+
+    public List<OrderDTO> history(String email) {
+        return orders.findByEmailOrderByOrderIdDesc(email).stream().map(this::view).toList();
+    }
+
+    public void webhook(String linkId) {
+        Long id = orders.idByLink(linkId).orElseThrow(() -> new APIException("Unknown link"));
+        reconcile(id,null);
+    }
+
+    public OrderDTO refresh(String email, Long id) {
+        return view(reconcile(id,email));
+    }
+
+    private Order reconcile(Long id, String email) {
+        Order order = orders.findLockedByOrderId(id).filter(o -> email == null || o.getEmail().equals(email))
+                .orElseThrow(() -> new APIException("Order unavailable"));
+        if (!"PAYMENT_PENDING".equals(order.getOrderStatus())) return order;
+        Payment pay = order.getPayment();
+        var link = links.fetch(pay.getLinkId());
+        check(link, pay.getReferenceId(), order);
+        if (!pay.getLinkId().equals(link.id())) throw new APIException("Incorrect payment link");
+        if ("paid".equals(link.status()) && link.amount_paid() == link.amount()) {
+            order.setOrderStatus("CONFIRMED");
+            pay.setPgStatus("PAID");
+        } else if (Set.of("expired","cancelled").contains(link.status()) && link.amount_paid() == 0) {
+            order.getOrderItems().stream().sorted(Comparator.comparing(i -> i.getProduct().getProductId()))
+                    .forEach(i -> {
+                        Product p = products.findLockedByProductId(i.getProduct().getProductId()).orElseThrow();
+                        p.setQuantity(Math.addExact(p.getQuantity(),i.getQuantity()));
+                    });
+            order.setOrderStatus("CANCELLED");
+            pay.setPgStatus(link.status().toUpperCase(Locale.ROOT));
         }
-        orderItemRepository.saveAll(orderItems);
+        return order;
+    }
 
-        //update product stack;
-        //clear the cart
-        cart.getCartItems().forEach(item ->{
-            int quantity = item.getQuantity();
-            Product product = item.getProduct();
-            product.setQuantity(product.getQuantity() - quantity);
-            productRepository.save(product);
-
-            cartService.deleteProductFromCart(cart.getCartId(),item.getProduct().getProductId());
-        });
-
-        //send back the order summary
-        OrderDTO orderDTO = modelMapper.map(order,OrderDTO.class);
-        orderItems.forEach(item ->
-                orderDTO.getOrderItems().add(
-                        modelMapper.map(item, OrderItemDTO.class)));
-        orderDTO.setAddressId(addressId);
-
- return orderDTO;
+    private OrderDTO view(Order order) {
+        Payment pay = order.getPayment();
+        var summary = new PaymentDTO(pay.getPaymentMethod(),pay.getPgStatus(),pay.getLinkId(),
+                "PENDING".equals(pay.getPgStatus()) ? pay.getCheckoutUrl() : null);
+        var items = order.getOrderItems().stream().map(i -> new OrderItemDTO(i.getProduct().getProductId(),
+                i.getProductName(),i.getQuantity(),i.getOrderedProductPrice())).toList();
+        return new OrderDTO(order.getOrderId(),order.getOrderStatus(),order.getTotalAmount(),
+                order.getDeliveryAddress(),items,summary);
     }
 }

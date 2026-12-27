@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 
 @Entity
 @Data
-@Table(name = "patments")
+@Table(name = "payments")
 @AllArgsConstructor
 @NoArgsConstructor
 
@@ -19,23 +19,24 @@ public class Payment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long paymentId;
 
-    @OneToOne(mappedBy = "payment", cascade = {CascadeType.PERSIST,CascadeType.MERGE})
+    @OneToOne(mappedBy = "payment")
     private  Order order;
 
     @NotBlank
-    @Size(min =4,message = "Payment method must contain at least 4 characters")
+    @Size(min =3,message = "Payment method must contain at least 3 characters")
     private String paymentMethod;
 
-    private String pgPaymentId; // payment gateway paymentId
+    @Column(unique=true)
+    private String linkId;
     private String pgStatus;
-    private String pgResponseMessage;
-    private String pgName;
+    private String checkoutUrl;
+    private String referenceId;
 
-    public Payment(String  paymentMethod, String pgPaymentId, String pgStatus, String pgResponseMessage, String pgName) {
+    public Payment(String  paymentMethod, String linkId, String pgStatus, String checkoutUrl, String referenceId) {
         this.paymentMethod = paymentMethod;
-        this.pgPaymentId = pgPaymentId;
+        this.linkId = linkId;
         this.pgStatus = pgStatus;
-        this.pgResponseMessage = pgResponseMessage;
-        this.pgName = pgName;
+        this.checkoutUrl = checkoutUrl;
+        this.referenceId = referenceId;
     }
 }

@@ -2,13 +2,11 @@ package com.springBoot.ecommerce.service;
 
 import com.springBoot.ecommerce.Exceptions.APIException;
 import com.springBoot.ecommerce.Exceptions.ResourceNotFoundException;
-import com.springBoot.ecommerce.Repository.CartRepository;
 import com.springBoot.ecommerce.Repository.CategoryRepository;
 import com.springBoot.ecommerce.Repository.ProductRepository;
 import com.springBoot.ecommerce.model.Cart;
 import com.springBoot.ecommerce.model.Category;
 import com.springBoot.ecommerce.model.Product;
-import com.springBoot.ecommerce.payload.CartDTO;
 import com.springBoot.ecommerce.payload.ProductDTO;
 import com.springBoot.ecommerce.payload.ProductResponse;
 import org.modelmapper.ModelMapper;
@@ -25,12 +23,11 @@ import java.io.IOException;
 import java.util.List;
 
 @Service
+@org.springframework.transaction.annotation.Transactional
 public class ProductServiceImpl implements ProductService{
 
     @Autowired
-    private CartRepository cartRepository;
-    @Autowired
-    private CartService cartService;
+    private com.springBoot.ecommerce.util.AuthUtil auth;
     @Autowired
     private ProductRepository productRepository;
     @Autowired
@@ -47,7 +44,6 @@ public class ProductServiceImpl implements ProductService{
     @Override
     public ProductDTO addProduct(Long categoryId, ProductDTO productDTO) {
 
-
         Category category = categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new ResourceNotFoundException("Category", "categoryId", categoryId));
 
@@ -60,19 +56,13 @@ public class ProductServiceImpl implements ProductService{
             }
         }
 
-//        Product currentProduct = modelMapper.map(productDTO,Product.class);
-//        Product productFromDB = productRepository.findByProductName(currentProduct.getProductName());
-//        if(productFromDB!=null){
-//            throw new APIException("Product with the name "+currentProduct.getProductName()+" is already exists!!");
-//        }
-
-
         if (isProductNotPresent) {
             Product product = modelMapper.map(productDTO, Product.class);
+            product.setProductId(null);
+            product.setUser(auth.loggedInUser());
             product.setCategory(category);
             product.setImage("default.png");
-            double specialPrice = product.getPrice() - (product.getDiscount() * 0.01) * product.getPrice();
-            product.setSpecialPrice(specialPrice);
+            price(product);
             Product savedProduct = productRepository.save(product);
             return modelMapper.map(savedProduct, ProductDTO.class);
         }
@@ -81,11 +71,11 @@ public class ProductServiceImpl implements ProductService{
         }
     }
 
-
-
     @Override
     public ProductResponse getAllProducts(Integer pageNumber, Integer pageSize, String sortBy, String sortOrder){
 
+        if (pageNumber < 0 || pageSize < 1 || pageSize > 100 || !java.util.Set.of("productId","productName","price","specialPrice","quantity","discount").contains(sortBy))
+            throw new APIException("Invalid pagination or sort field");
         Sort sortByAndOrder = sortOrder.equalsIgnoreCase("asc")
                 ? Sort.by(sortBy).ascending()
                 : Sort.by(sortBy).descending();
@@ -103,7 +93,7 @@ public class ProductServiceImpl implements ProductService{
         ProductResponse productResponse = new ProductResponse();
         productResponse.setContent(productDTOS);
         productResponse.setPageNumber(pageProducts.getNumber());
-        productResponse.setPageNumber(pageProducts.getSize());
+        productResponse.setPageSize(pageProducts.getSize());
         productResponse.setTotalElements(pageProducts.getTotalElements());
         productResponse.setTotalPages(pageProducts.getTotalPages());
         productResponse.setLastPage(pageProducts.isLast());
@@ -116,11 +106,13 @@ public class ProductServiceImpl implements ProductService{
         Category category = categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new ResourceNotFoundException("Category","categoryId",categoryId));
 
+        if (pageNumber < 0 || pageSize < 1 || pageSize > 100 || !java.util.Set.of("productId","productName","price","specialPrice","quantity","discount").contains(sortBy))
+            throw new APIException("Invalid pagination or sort field");
         Sort sortByAndOrder = sortOrder.equalsIgnoreCase("asc")
                 ? Sort.by(sortBy).ascending()
                 : Sort.by(sortBy).descending();
         Pageable pageDetails = PageRequest.of(pageNumber,pageSize,sortByAndOrder);
-        Page<Product> pageProducts = productRepository.findByCategoryOrderByPriceAsc(category,pageDetails);
+        Page<Product> pageProducts = productRepository.findByCategory(category,pageDetails);
 
         List<Product> productList = pageProducts.getContent();
 
@@ -134,7 +126,7 @@ public class ProductServiceImpl implements ProductService{
         ProductResponse productResponse = new ProductResponse();
         productResponse.setContent(productDTOS);
         productResponse.setPageNumber(pageProducts.getNumber());
-        productResponse.setPageNumber(pageProducts.getSize());
+        productResponse.setPageSize(pageProducts.getSize());
         productResponse.setTotalElements(pageProducts.getTotalElements());
         productResponse.setTotalPages(pageProducts.getTotalPages());
         productResponse.setLastPage(pageProducts.isLast());
@@ -143,6 +135,8 @@ public class ProductServiceImpl implements ProductService{
 
     @Override
     public ProductResponse getProductsByKeyword(String keyword,Integer pageNumber, Integer pageSize, String sortBy, String sortOrder) {
+        if (pageNumber < 0 || pageSize < 1 || pageSize > 100 || !java.util.Set.of("productId","productName","price","specialPrice","quantity","discount").contains(sortBy))
+            throw new APIException("Invalid pagination or sort field");
         Sort sortByAndOrder = sortOrder.equalsIgnoreCase("asc")
                 ? Sort.by(sortBy).ascending()
                 : Sort.by(sortBy).descending();
@@ -160,7 +154,7 @@ public class ProductServiceImpl implements ProductService{
         ProductResponse productResponse = new ProductResponse();
         productResponse.setContent(productDTOS);
         productResponse.setPageNumber(pageProducts.getNumber());
-        productResponse.setPageNumber(pageProducts.getSize());
+        productResponse.setPageSize(pageProducts.getSize());
         productResponse.setTotalElements(pageProducts.getTotalElements());
         productResponse.setTotalPages(pageProducts.getTotalPages());
         productResponse.setLastPage(pageProducts.isLast());
@@ -170,55 +164,61 @@ public class ProductServiceImpl implements ProductService{
     @Override
     public ProductDTO updateProduct(ProductDTO productDTO, Long productId) {
 
-        Product savedProduct = productRepository.findById(productId)
+        Product savedProduct = productRepository.findLockedByProductId(productId)
                 .orElseThrow(() -> new ResourceNotFoundException("Product","productId",productId));
+        authorize(savedProduct);
         Product product = modelMapper.map(productDTO,Product.class);
         savedProduct.setProductName(product.getProductName());
         savedProduct.setDescription(product.getDescription());
         savedProduct.setQuantity(product.getQuantity());
         savedProduct.setDiscount(product.getDiscount());
         savedProduct.setPrice(product.getPrice());
-        savedProduct.setSpecialPrice(product.getSpecialPrice());
+        price(savedProduct);
 
         productRepository.save(savedProduct);
-        List<Cart> carts = cartRepository.findCartByProductId(productId);
-
-        List<CartDTO> cartDTOS = carts.stream().map(cart -> {
-            CartDTO cartDTO = modelMapper.map(cart,CartDTO.class);
-            List<ProductDTO> products = cart.getCartItems().stream()
-                    .map(p ->modelMapper.map(p.getProduct(),ProductDTO.class))
-                    .toList();
-            cartDTO.setProducts(products);
-            return cartDTO;
-        }).toList();
-        cartDTOS.forEach(cart ->cartService.updateProductInCarts(cart.getCartId(),productId));
         return modelMapper.map(savedProduct,ProductDTO.class);
     }
 
     @Override
     public ProductDTO deleteProduct(Long productId) {
-        Product product = productRepository.findById(productId)
+        Product product = productRepository.findLockedByProductId(productId)
                 .orElseThrow(() -> new ResourceNotFoundException("Product","productId",productId));
-        List<Cart> carts = cartRepository.findCartByProductId(productId);
-        carts.forEach((car ->cartService.deleteProductFromCart(car.getCartId(),productId)));
-
+        authorize(product);
         productRepository.delete(product);
         return modelMapper.map(product,ProductDTO.class);
     }
 
     @Override
     public ProductDTO updateProductImage(Long productId, MultipartFile image) throws IOException {
-        Product product = productRepository.findById(productId)
+        Product product = productRepository.findLockedByProductId(productId)
                 .orElseThrow(() -> new ResourceNotFoundException("Product","ProductId",productId));
-        //upload image to server
-        // get the file name of uploaded image
+        authorize(product);
         String fileName = fileService.uploadImage(path,image);
 
-        // udate the new file name to the product
         product.setImage(fileName);
         Product updatedProduct = productRepository.save(product);
         return modelMapper.map(updatedProduct,ProductDTO.class);
     }
 
+    private void authorize(Product product) {
+        var actor = auth.loggedInUser();
+        if (actor.getRoles().stream().anyMatch(r -> r.getRoleName().name().equals("ROLE_ADMIN"))) return;
+        if (product.getUser() == null || !product.getUser().getUserId().equals(actor.getUserId()))
+            throw new org.springframework.security.access.AccessDeniedException("Product belongs to another seller");
+    }
 
+    private void price(Product product) {
+        var price = product.getPrice();
+        var discount = product.getDiscount();
+        if (price == null || price.signum() <= 0 || price.scale() > 2
+                || discount == null || discount.signum() < 0 || discount.scale() > 2
+                || discount.compareTo(java.math.BigDecimal.valueOf(100)) >= 0
+                || product.getQuantity() == null || product.getQuantity() < 0) {
+            throw new APIException("Check price, discount (0 to below 100) and stock");
+        }
+        var net = price.subtract(price.multiply(discount).movePointLeft(2))
+                .setScale(2, java.math.RoundingMode.HALF_UP);
+        if (net.signum() <= 0) throw new APIException("Price rounds to zero");
+        product.setSpecialPrice(net);
+    }
 }

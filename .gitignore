@@ -31,3 +31,8 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Local credentials and uploaded images
+.env
+.env.*
+/images/

@@ -12,8 +12,9 @@ import java.util.Set;
 @Setter
 public class SignupRequest {
     @NotBlank
+    @Size(max=20)
     private String username;
-    @Email
+    @NotBlank @Size(max=30) @Email
     private String email;
     @NotBlank
     @Size(min = 6 , max = 40)

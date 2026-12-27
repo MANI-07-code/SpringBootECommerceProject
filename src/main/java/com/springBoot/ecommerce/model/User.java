@@ -37,7 +37,7 @@ public class User {
 
     @NotBlank
     @Size(max= 120)
-    private String password;
+    @lombok.ToString.Exclude private String password;
 
     public User(String password, String email, String userName) {
         this.password = password;
@@ -46,7 +46,7 @@ public class User {
     }
 
 
-    @ManyToMany(cascade = {CascadeType.PERSIST,CascadeType.MERGE},fetch = FetchType.EAGER)
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(name = "user_role",
            joinColumns = @JoinColumn(name = "user_id"),
     inverseJoinColumns = @JoinColumn(name = "role_id"))

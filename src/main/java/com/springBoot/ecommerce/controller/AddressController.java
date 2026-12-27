@@ -35,14 +35,14 @@ public class AddressController {
     public ResponseEntity<List<AddressDTO>> getAllAddress(){
         List<AddressDTO> addressList = addressService.getAllAddresses();
 
-        return new ResponseEntity<>(addressList,HttpStatus.FOUND);
+        return new ResponseEntity<>(addressList,HttpStatus.OK);
     }
 
     @GetMapping("/address/{addressId}")
     public ResponseEntity<AddressDTO> getAddressById(@PathVariable Long addressId){
 
         AddressDTO address = addressService.getAddressById(addressId);
-        return new ResponseEntity<>(address,HttpStatus.FOUND);
+        return new ResponseEntity<>(address,HttpStatus.OK);
     }
 
     @GetMapping("user/addresses")
@@ -50,12 +50,12 @@ public class AddressController {
         User user = authUtil.loggedInUser();
         List<AddressDTO> addressDTOList = addressService.getAddressesByUser(user);
 
-        return new ResponseEntity<>(addressDTOList,HttpStatus.FOUND);
+        return new ResponseEntity<>(addressDTOList,HttpStatus.OK);
     }
 
     @PutMapping(("/address/{addressId}"))
     public ResponseEntity<AddressDTO> updateAddressById(@PathVariable Long addressId
-    ,@RequestBody AddressDTO newaddress){
+    ,@Valid @RequestBody AddressDTO newaddress){
 
         AddressDTO addressDTO = addressService.updateAddressById(addressId,newaddress);
 

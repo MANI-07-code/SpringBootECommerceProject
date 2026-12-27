@@ -20,8 +20,9 @@ public class Category {
     private Long categoryId;
     @NotBlank
     @Size(min =5,message = "Category name must contain atleast 5 characters")
+    @Column(unique=true)
     private String categoryName;
-    @OneToMany(mappedBy ="category",cascade = CascadeType.ALL)
+    @OneToMany(mappedBy ="category")
     private List<Product> products;
 }
 

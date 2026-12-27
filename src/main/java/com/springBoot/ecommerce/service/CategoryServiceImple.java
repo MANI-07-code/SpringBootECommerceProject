@@ -14,13 +14,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
-
 import java.util.List;
 
-
 @Service
+@org.springframework.transaction.annotation.Transactional
 public class CategoryServiceImple implements CategoryService{
-//    private List<Category> categories = new ArrayList<>();
 
     private CategoryRepository categoryRepository;
     CategoryServiceImple(CategoryRepository categoryRepository){
@@ -31,6 +29,8 @@ public class CategoryServiceImple implements CategoryService{
 
     @Override
     public CategoryResponse getAllCategories(Integer pageNumber , Integer pageSize,String sortBy,String sortOrder){
+        if (pageNumber < 0 || pageSize < 1 || pageSize > 100 || !java.util.Set.of("categoryId","categoryName").contains(sortBy))
+            throw new APIException("Invalid pagination or sort field");
         Sort sortByAndOrder = sortOrder.equalsIgnoreCase("asc")
                 ? Sort.by(sortBy).ascending()
                 : Sort.by(sortBy).descending();
@@ -56,6 +56,7 @@ public class CategoryServiceImple implements CategoryService{
      @Override
      public CategoryDTO createCategory(CategoryDTO categoryDTO){
         Category category = modelMapper.map(categoryDTO,Category.class);
+        category.setCategoryId(null);
         Category savedCategoryFromDB = categoryRepository.findByCategoryName(category.getCategoryName());
         if(savedCategoryFromDB !=null){
             throw new APIException("Category with the name "+ category.getCategoryName()+"already exists!!");
@@ -64,11 +65,7 @@ public class CategoryServiceImple implements CategoryService{
 
         return modelMapper.map(savedCategory, CategoryDTO.class);
 
-
      }
-
-
-
 
     @Override
     public CategoryDTO deleteCategory(Long categoryId){
@@ -79,24 +76,19 @@ public class CategoryServiceImple implements CategoryService{
         CategoryDTO categoryDTO = modelMapper.map(category,CategoryDTO.class);
 
         categoryRepository.delete(category);
-//         Category category = categories.stream()
-//                 .filter(c -> c.getCategoryId().equals(categoryId))
-//                 .findFirst().orElseThrow(() -> new ResourceNotFoundException("category","categoryId",categoryId));
-//
-//         categories.remove(category);
          return categoryDTO;
     }
 
     @Override
     public CategoryDTO updateCategory(CategoryDTO categoryDTO,Long categoryId) {
         Category category = modelMapper.map(categoryDTO,Category.class);
+        category.setCategoryId(null);
 
         Category savedCategory = categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new ResourceNotFoundException("category","categoryId",categoryId));
         category.setCategoryId(categoryId);
         savedCategory = categoryRepository.save(category);
         return modelMapper.map(savedCategory,CategoryDTO.class);
-
 
     }
 }

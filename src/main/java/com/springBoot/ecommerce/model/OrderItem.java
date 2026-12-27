@@ -9,21 +9,22 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Table(name = "order_Items")
+@Table(name = "order_items")
 public class OrderItem {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long orderItemId;
 
-    @ManyToOne
+    @ManyToOne(fetch=FetchType.LAZY)
     @JoinColumn(name = "product_id")
     private Product product;
-    @ManyToOne
+    @ManyToOne(fetch=FetchType.LAZY)
     @JoinColumn(name = "order_id")
     private Order order;
 
     private Integer quantity;
-    private Double discount;
-    private  Double orderedProductPrice;
+    private String productName;
+    private java.math.BigDecimal discount;
+    private  java.math.BigDecimal orderedProductPrice;
 
 }

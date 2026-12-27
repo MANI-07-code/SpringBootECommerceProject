@@ -1,11 +1,11 @@
 package com.springBoot.ecommerce.service;
 
-import com.springBoot.ecommerce.payload.OrderDTO;
-import com.springBoot.ecommerce.payload.OrderRequestDTO;
-import jakarta.transaction.Transactional;
+import com.springBoot.ecommerce.payload.*;
+import java.util.List;
 
 public interface OrderService {
-
-    @Transactional
-    OrderDTO placeOrder(String emailId, String paymentMethod, OrderRequestDTO orderRequestDTO);
+    OrderDTO placeOrder(String email, String method, OrderRequestDTO request, String key);
+    List<OrderDTO> history(String email);
+    OrderDTO refresh(String email, Long id);
+    void webhook(String linkId);
 }

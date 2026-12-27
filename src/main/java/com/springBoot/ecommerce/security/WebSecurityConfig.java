@@ -9,7 +9,6 @@ import org.springframework.security.authentication.dao.DaoAuthenticationProvider
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
 import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -28,6 +27,14 @@ public class WebSecurityConfig {
     private AuthEntryPointJwt unauthorizedHandler;
 
     @Bean
+    
+    public org.springframework.boot.web.servlet.FilterRegistrationBean<AuthTokenFilter> preventDoubleRegistration(AuthTokenFilter filter) {
+        var registration = new org.springframework.boot.web.servlet.FilterRegistrationBean<>(filter);
+        registration.setEnabled(false);
+        return registration;
+    }
+
+    @Bean
     public AuthTokenFilter authenticationJwtTokenFilter(){
         return new AuthTokenFilter();
     }
@@ -38,8 +45,6 @@ public class WebSecurityConfig {
        authenticationProvider.setPasswordEncoder(passwordEncoder());
        return authenticationProvider;
     }
-
-
 
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration authConfig){
@@ -52,11 +57,22 @@ public class WebSecurityConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception{
-        http.csrf(csrf -> csrf.disable())
+        http.csrf(csrf -> csrf.csrfTokenRepository(
+                new org.springframework.security.web.csrf.CookieCsrfTokenRepository())
+                .ignoringRequestMatchers("/api/payments/webhook"))
                 .exceptionHandling(exception ->exception.authenticationEntryPoint(unauthorizedHandler))
                 .sessionManagement(session ->session.sessionCreationPolicy(
                         SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
+                .authorizeHttpRequests(auth -> auth
+                    .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.ERROR).permitAll()
+                    .requestMatchers("/api/auth/csrf", "/api/auth/signin", "/api/auth/signup",
+                            "/api/payments/webhook", "/actuator/health").permitAll()
+                    .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/public/**").permitAll()
+                    .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/carts", "/api/addresses").hasRole("ADMIN")
+                    .requestMatchers("/api/admin/categories/*/product","/api/admin/products/*","/api/products/*/image").hasAnyRole("ADMIN","SELLER")
+                    .requestMatchers("/api/admin/**", "/api/public/**", "/api/products/*/image").hasRole("ADMIN")
+                    .requestMatchers("/api/**").authenticated()
+                    .anyRequest().denyAll());
             http.authenticationProvider(authenticationProvider());
             http.addFilterBefore(authenticationJwtTokenFilter(), UsernamePasswordAuthenticationFilter.class);
 
@@ -64,14 +80,6 @@ public class WebSecurityConfig {
                     HeadersConfigurer.FrameOptionsConfig::sameOrigin
             ));
             return http.build();
-    }
-
-
-
-    @Bean
-    public WebSecurityCustomizer webSecurityCustomizer(){
-        return (web -> web.ignoring().requestMatchers("/swagger -resources/**",
-                "/swagger-ui.html"));
     }
 
 }

@@ -1,28 +1,39 @@
 package com.springBoot.ecommerce.controller;
 
-import com.springBoot.ecommerce.payload.OrderDTO;
-import com.springBoot.ecommerce.payload.OrderRequestDTO;
-import com.springBoot.ecommerce.service.OrderService;
+import com.springBoot.ecommerce.payload.*;
+import com.springBoot.ecommerce.service.*;
 import com.springBoot.ecommerce.util.AuthUtil;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import jakarta.validation.Valid;
+import java.util.List;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api")
+@RequiredArgsConstructor
 public class OrderController {
+    private final OrderService orders;
+    private final AuthUtil auth;
+    private final PaymentLinks links;
 
-    @Autowired
-    private OrderService orderService;
-
-    @Autowired
-    private AuthUtil authUtil;
     @PostMapping("/order/users/payments/{paymentMethod}")
-    public ResponseEntity<OrderDTO> orderProduct(@PathVariable String paymentMethod,
-                                                 @RequestBody OrderRequestDTO orderRequestDTO){
-        String emailId = authUtil.loggedInEmail();
-        OrderDTO orderDTO =  orderService.placeOrder(emailId,paymentMethod,orderRequestDTO);
-        return  new ResponseEntity<>(orderDTO, HttpStatus.CREATED);
+    public OrderDTO orderProduct(@PathVariable String paymentMethod, @Valid @RequestBody OrderRequestDTO request,
+                                 @RequestHeader("Idempotency-Key") String key) {
+        return orders.placeOrder(auth.loggedInEmail(),paymentMethod,request,key);
+    }
+
+    @GetMapping("/orders")
+    public List<OrderDTO> history() {
+        return orders.history(auth.loggedInEmail());
+    }
+
+    @PostMapping("/orders/{id}/refresh")
+    public OrderDTO refresh(@PathVariable Long id) {
+        return orders.refresh(auth.loggedInEmail(),id);
+    }
+
+    @PostMapping("/payments/webhook")
+    public void webhook(@RequestHeader("X-Razorpay-Signature") String signature, @RequestBody byte[] body) {
+        orders.webhook(links.verifiedLinkId(body,signature));
     }
 }

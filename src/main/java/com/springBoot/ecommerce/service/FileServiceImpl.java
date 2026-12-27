@@ -15,28 +15,15 @@ public class FileServiceImpl implements FileService{
     @Override
     public String uploadImage(String path, MultipartFile file) throws IOException {
 
-        //File names of current / original file
-        String originalFileName = file.getOriginalFilename();
-
-        // Generate a unique file name
-        String randomId = UUID.randomUUID().toString();
-        //mat.jpg -fileName
-        //1234 - randomId
-        //fileName = 1234.jpg
-
-        String fileName = randomId.concat(originalFileName.substring(originalFileName.lastIndexOf('.')));
-        // Path+"/" + fileName
-        // pathSeperator ;, seperator /
-        String filePath = path+ File.separator + fileName;
-
-        // check if path exist and created
-        File folder = new File(path);
-        if(!folder.exists())
-            folder.mkdir();
-
-        //upload to server
-        Files.copy(file.getInputStream(), Paths.get(filePath));
-
+        byte[] data = file.getBytes();
+        String ext;
+        if (data.length > 8 && java.util.HexFormat.of().formatHex(data,0,8).equals("89504e470d0a1a0a")
+                && "image/png".equals(file.getContentType())) ext = ".png";
+        else if (data.length > 3 && java.util.HexFormat.of().formatHex(data,0,3).equals("ffd8ff")
+                && "image/jpeg".equals(file.getContentType())) ext = ".jpg";
+        else throw new com.springBoot.ecommerce.Exceptions.APIException("Expected PNG or JPEG");
+        String fileName = UUID.randomUUID() + ext;
+        Files.write(Files.createDirectories(Paths.get(path)).resolve(fileName),data);
         return fileName;
     }
 }

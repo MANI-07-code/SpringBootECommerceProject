@@ -28,6 +28,7 @@ public class JwtUtils {
 
     @Value("${spring.ecom.app.jwtCookieName}")
     private  String jwtCookie;
+    @Value("${shop.secure}") private boolean secure;
 
 //    public String getJwtFromHeader(HttpServletRequest request) {
 //        String bearerToken = request.getHeader("Authorization");
@@ -52,13 +53,13 @@ public class JwtUtils {
         String jwt = generateTokenFromUsername(userPrincipal.getUsername());
         ResponseCookie cookie = ResponseCookie.from(jwtCookie,jwt)
                 .path("/api")
-                .maxAge(24*60*60)
-                .httpOnly(false)
+                .maxAge(jwtExpirationMs / 1000)
+                .httpOnly(true).secure(secure).sameSite("Strict")
                 .build();
         return cookie;
     }
     public  ResponseCookie cleanCookie(){
-        ResponseCookie cookie = ResponseCookie.from(jwtCookie,null)
+        ResponseCookie cookie = ResponseCookie.from(jwtCookie,"").maxAge(0).httpOnly(true).secure(secure).sameSite("Strict")
                 .path("/api")
                 .build();
         return cookie;
@@ -87,7 +88,6 @@ public class JwtUtils {
 
     public boolean validateJwtToken(String authToken) {
         try {
-            System.out.println("Validate");
             Jwts.parser().verifyWith((SecretKey) key()).build().parseSignedClaims(authToken);
             return true;
         } catch (MalformedJwtException e) {
