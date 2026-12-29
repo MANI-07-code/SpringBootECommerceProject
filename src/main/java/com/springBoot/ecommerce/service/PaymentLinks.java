@@ -59,6 +59,25 @@ public class PaymentLinks {
         return matches.get(0);
     }
 
+    public Link cancel(String link) {
+        if (!link.matches("plink_[A-Za-z0-9]+")) throw new APIException("Invalid link");
+        return request("payment_links/"+link+"/cancel","{}",Link.class);
+    }
+
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown=true)
+    public record Refund(String id,String payment_id,String currency,long amount,String status,String receipt) {}
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown=true)
+    public record Refunds(List<Refund> items) {}
+
+    public Refund refund(String payment,String receipt,long amount,boolean first) {
+        if (payment==null || !payment.matches("pay_[A-Za-z0-9]+")) throw new APIException("Missing payment");
+        String path = "payments/"+payment+"/refund";
+        if (first) return request(path,json.writeValueAsString(Map.of("amount",amount,"receipt",receipt)),Refund.class);
+        return request(path+"s",null,Refunds.class).items().stream()
+                .filter(item -> receipt.equals(item.receipt())).findFirst()
+                .orElseThrow(() -> new APIException("Refund unresolved"));
+    }
+
     public static long paise(BigDecimal total) {
         return total.movePointRight(2).longValueExact();
     }

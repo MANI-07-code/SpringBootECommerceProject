@@ -89,6 +89,7 @@ public class OrderTransactions {
         OrderItem line = new OrderItem();
         line.setOrder(order);
         line.setProduct(p);
+        line.setSellerSnapshot(p.getUser()==null ? null : p.getUser().getUserId());
         line.setProductName(p.getProductName());
         line.setOrderedProductPrice(p.getSpecialPrice());
         line.setDiscount(p.getDiscount());

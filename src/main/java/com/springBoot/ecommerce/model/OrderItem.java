@@ -22,6 +22,7 @@ public class OrderItem {
     @JoinColumn(name = "order_id")
     private Order order;
 
+    private Long sellerSnapshot;
     private Integer quantity;
     private String productName;
     private java.math.BigDecimal discount;
