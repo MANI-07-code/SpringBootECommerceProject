@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-@SpringBootTest(properties={"shop.redis=true","spring.data.redis.port=16391","spring.data.redis.database=12","spring.data.redis.host=127.0.0.1"})
+@SpringBootTest(properties={"shop.redis=true","spring.data.redis.port=${SHOP_REDIS_PORT:16391}","spring.data.redis.database=12","spring.data.redis.host=127.0.0.1"})
 @ActiveProfiles("test")
 class CacheIT extends IsolatedDatabase {
     @Autowired CategoryService categories;
@@ -40,7 +40,7 @@ class CacheIT extends IsolatedDatabase {
 
     @Test void revocationUsesRedisAndSurvivesEviction() {
         var cookies = sessions.login("cached");
-        String sid = jwt.claims(cookies.access().getValue()).get("sid",String.class);
+        String sid = jwt.claims(cookies.access().getValue()).sessionId();
         assertTrue(sessions.active("cached",sid));
         sessions.logout(cookies.refresh().getValue(),sid);
         String key = "shop:revoked:"+sid;

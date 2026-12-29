@@ -30,8 +30,8 @@ public class AuthTokenFilter extends OncePerRequestFilter {
             String jwt = parseJwt(request);
             if (jwt != null) {
                 var claims = jwtUtils.claims(jwt);
-                String username = claims.getSubject();
-                String sid = claims.get("sid",String.class);
+                String username = claims.username();
+                String sid = claims.sessionId();
                 if (!sessions.active(username,sid)) throw new IllegalArgumentException("Inactive session");
                 request.setAttribute("sessionId",sid);
 
