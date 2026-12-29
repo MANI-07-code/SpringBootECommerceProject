@@ -1,0 +1,68 @@
+name: Shop verification
+on:
+  push:
+    branches: [codex/phase-2-advanced-backend]
+  pull_request:
+    branches: [master, codex/phase-1-verification]
+permissions:
+  contents: read
+concurrency:
+  group: shop-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: true
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: H2 and offline providers
+        run: |
+          mvn -B clean verify
+          mkdir -p reports/h2
+          cp target/surefire-reports/*.txt reports/h2/
+      - name: Generate isolated credentials
+        run: |
+          for name in SHOP_ROOT_PASSWORD SHOP_TEST_PASSWORD JWT_SECRET; do
+            value=$(openssl rand -hex 16)
+            if [ "$name" = JWT_SECRET ]; then value=$(openssl rand -base64 48); fi
+            echo "::add-mask::$value"
+            echo "$name=$value" >> "$GITHUB_ENV"
+          done
+      - name: Start isolated infrastructure
+        run: docker compose up -d --wait --wait-timeout 240 mysql redis kafka
+      - name: Redis and Kafka delivery
+        run: |
+          mvn -B '-Dtest=CacheIT,KafkaIT' test
+          mkdir -p reports/infra
+          cp target/surefire-reports/*IT.txt reports/infra/
+      - name: MySQL fresh schema and upgrade
+        env:
+          SHOP_TEST_PORT: '13391'
+        run: |
+          mvn -B '-Dtest=UpgradeIT,*Tests' test
+          mkdir -p reports/mysql
+          cp target/surefire-reports/*Tests.txt target/surefire-reports/*UpgradeIT.txt reports/mysql/
+      - name: Compose smoke test
+        run: |
+          docker compose --profile app up --build -d --wait --wait-timeout 240
+          curl -fsS http://127.0.0.1:18091/actuator/health
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shop-test-results
+          path: |
+            reports/
+            target/surefire-reports/*.txt
+      - name: Remove disposable stack
+        if: always() && env.SHOP_ROOT_PASSWORD != ''
+        run: docker compose --profile app down -v
+      - name: Scan source for secrets
+        run: docker run --rm -v "$PWD:/src:ro" zricethezav/gitleaks:v8.24.3 dir /src --redact --no-banner
+      - name: Scan packaged dependencies
+        if: always()
+        run: docker run --rm -v "$PWD/target:/scan:ro" aquasec/trivy:latest fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 /scan
