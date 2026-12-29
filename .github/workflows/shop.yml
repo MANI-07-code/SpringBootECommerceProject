@@ -62,8 +62,54 @@ jobs:
       - name: Remove disposable stack
         if: always() && env.SHOP_ROOT_PASSWORD != ''
         run: docker compose --profile app down -v
-      - name: Scan source for secrets
-        run: docker run --rm -v "$PWD:/src:ro" zricethezav/gitleaks:v8.24.3 dir /src --redact --no-banner
-      - name: Scan packaged dependencies
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Scan tracked source with Gitleaks
+        run: |
+          set -euo pipefail
+          mkdir -p security-reports "$RUNNER_TEMP/shop-source"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/shop-source"
+          docker run --rm -v "$RUNNER_TEMP/shop-source:/src:ro" \
+            zricethezav/gitleaks@sha256:e1b35e12a8c6fa8901f060459cfb6b2fc4c484d3afbe3b029733a3bbfab07055 \
+            dir /src --redact --no-banner --log-level info 2>&1 | tee "$RUNNER_TEMP/leaks.log"
+          python3 - <<'PY'
+          import json, os, pathlib, re
+          log = (pathlib.Path(os.environ["RUNNER_TEMP"])/"leaks.log").read_text()
+          match = re.search(r"scanned ~?([0-9]+) bytes", log)
+          if not match or int(match[1]) == 0 or "no leaks found" not in log:
+              raise SystemExit("No evidence of nonempty source scan")
+          pathlib.Path("security-reports/secrets.json").write_text(json.dumps(
+              {"scanner":"gitleaks", "bytes":int(match[1]), "findings":0}))
+          PY
+      - name: Generate and validate the CycloneDX dependency graph
         if: always()
-        run: docker run --rm -v "$PWD/target:/scan:ro" aquasec/trivy:latest fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 /scan
+        run: |
+          set -euo pipefail
+          mvn -B org.cyclonedx:cyclonedx-maven-plugin:2.9.3:makeBom \
+            -DincludeTestScope=false -DoutputFormat=json -DschemaVersion=1.6
+          python3 scripts/check_scan.py target/bom.json
+      - name: Scan all Maven packages and enforce coverage and severity
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p security-reports
+          test -s target/bom.json
+          docker run --rm -v "$PWD/target:/scan:ro" \
+            aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            sbom --scanners vuln --no-progress --format json --list-all-pkgs /scan/bom.json > target/trivy.json
+          python3 -B scripts/check_scan_test.py target/bom.json target/trivy.json
+          python3 scripts/check_scan.py target/bom.json target/trivy.json security-reports/dependencies.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shop-security
+          if-no-files-found: error
+          path: security-reports/*.json
