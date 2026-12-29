@@ -82,6 +82,11 @@ public class UserDetailsImpl implements UserDetails {
     }
 
     @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
+    }
+
+    @Override
     public boolean equals(Object o) {
         if (this == o)
             return true;
