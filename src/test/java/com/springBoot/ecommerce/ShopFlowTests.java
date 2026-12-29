@@ -28,7 +28,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @ActiveProfiles("test")
-class ShopFlowTests {
+class ShopFlowTests extends IsolatedDatabase {
     @Autowired WebApplicationContext context;
     @Autowired ProductRepository products;
     @Autowired UserRepository users;
@@ -223,5 +223,117 @@ class ShopFlowTests {
         Long other = customer(name+"y");
         assertThrows(APIException.class,()->orders.placeOrder(email(),"COD",new OrderRequestDTO(other),"key"));
         assertEquals(1,stock());
+    }
+
+    @Test void rejectOversizeBcryptInputsAndInvalidCookie() throws Exception {
+        String oversized = "\u20ac".repeat(25);
+        for (String action : List.of("signup","signin")) {
+            postAs(name,"/auth/"+action,"{\"username\":\"test\",\"email\":\"test@example.org\","
+                    +"\"password\":\""+oversized+"\"}",400);
+        }
+        mvc.perform(get("/api/orders").cookie(new Cookie("shop_session","invalid.jwt.token")))
+                .andExpect(status().isUnauthorized());
+        var stored = users.findByUserName(name).orElseThrow();
+        assertTrue(context.getBean(org.springframework.security.crypto.password.PasswordEncoder.class)
+                .matches("samplePass13",stored.getPassword()));
+    }
+
+    @Test void duplicateCheckoutIsSerialized() throws Exception {
+        add(name);
+        var barrier = new CyclicBarrier(2);
+        var pool = Executors.newFixedThreadPool(2);
+        try {
+            Callable<Long> checkout = () -> {
+                barrier.await(15,TimeUnit.SECONDS);
+                return orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"same").orderId();
+            };
+            var a = pool.submit(checkout);
+            var b = pool.submit(checkout);
+            assertEquals(a.get(30,TimeUnit.SECONDS),b.get(30,TimeUnit.SECONDS));
+            assertEquals(0,stock());
+            assertEquals(1,orders.history(email()).size());
+            assertThrows(APIException.class, () ->
+                    orders.placeOrder(email(),"RAZORPAY",new OrderRequestDTO(address),"same"));
+        } finally {
+            pool.shutdownNow();
+        }
+    }
+
+    @Test void failedAttemptKeepsReservationUntilCancellation() throws Exception {
+        var order = pending();
+        String ref = reference();
+        when(links.fetch(anyString())).thenReturn(link(ref,"created",0),link(ref,"cancelled",0));
+        assertThrows(APIException.class,()->orders.refresh("other@example.org",order.orderId()));
+        assertEquals("PAYMENT_PENDING",orders.refresh(email(),order.orderId()).orderStatus());
+        assertEquals(0,stock());
+        orders.webhook(order.payment().linkId());
+        orders.webhook(order.payment().linkId());
+        assertEquals(1,stock());
+        verify(links,times(2)).fetch(order.payment().linkId());
+        mvc.perform(get("/api/orders").with(user(name)))
+                .andExpect(jsonPath("$[0].payment.status").value("CANCELLED"));
+    }
+
+    @Test void malformedCreationRollsBack() throws Exception {
+        add(name);
+        when(links.create(anyString(),any())).thenAnswer(call -> new PaymentLinks.Link(
+                "plink_123","javascript:bad",call.getArgument(0),"INR",17999,0,"created"));
+        assertThrows(APIException.class,()->orders.placeOrder(email(),"RAZORPAY",new OrderRequestDTO(address),"link"));
+        assertEquals(1,stock());
+        assertTrue(orders.history(email()).isEmpty());
+    }
+
+    @Test void schemaRelationshipsAndUniqueKeys() throws Exception {
+        try (var connection = context.getBean(javax.sql.DataSource.class).getConnection()) {
+            var meta = connection.getMetaData();
+            boolean upper = meta.storesUpperCaseIdentifiers();
+            var foreignKeys = new TreeSet<String>();
+            var uniqueKeys = new TreeSet<String>();
+            for (String table : List.of("user_role","users","roles","addresses","products","category",
+                    "carts","cart_items","orders","order_items","payments")) {
+                String physical = upper ? table.toUpperCase(Locale.ROOT) : table;
+                try (var keys = meta.getImportedKeys(connection.getCatalog(),connection.getSchema(),physical)) {
+                    while (keys.next()) {
+                        foreignKeys.add(table+"."+keys.getString("FKCOLUMN_NAME").toLowerCase(Locale.ROOT)
+                                +"->"+keys.getString("PKTABLE_NAME").toLowerCase(Locale.ROOT));
+                    }
+                }
+                Map<String,Set<String>> indexes = new HashMap<>();
+                try (var keys = meta.getIndexInfo(connection.getCatalog(),connection.getSchema(),physical,true,false)) {
+                    while (keys.next()) {
+                        String column = keys.getString("COLUMN_NAME");
+                        if (column != null) indexes.computeIfAbsent(keys.getString("INDEX_NAME"), k -> new TreeSet<>())
+                                .add(column.toLowerCase(Locale.ROOT));
+                    }
+                }
+                indexes.values().forEach(cols -> uniqueKeys.add(table+"."+String.join(",",cols)));
+            }
+            assertEquals(Set.of("user_role.user_id->users","user_role.role_id->roles","addresses.user_id->users",
+                    "products.category_id->category","products.seller_id->users","carts.user_id->users",
+                    "cart_items.cart_id->carts","cart_items.product_id->products","orders.payment_id->payments",
+                    "order_items.order_id->orders","order_items.product_id->products"),foreignKeys);
+            for (String index : List.of("users.email","users.user_name","roles.role_name","category.category_name",
+                    "payments.link_id","orders.email,request_key","orders.payment_id","carts.user_id",
+                    "cart_items.cart_id,product_id","user_role.role_id,user_id")) {
+                assertTrue(uniqueKeys.contains(index), () -> index+" missing from "+uniqueKeys);
+            }
+        }
+    }
+
+    @Test void databaseEnforcesCartAndOrderReferences() throws Exception {
+        var jdbc = new org.springframework.jdbc.core.JdbcTemplate(context.getBean(javax.sql.DataSource.class));
+        try (var connection = jdbc.getDataSource().getConnection()) {
+            assertEquals(System.getenv("SHOP_TEST_PORT") == null ? "H2" : "MySQL",
+                    connection.getMetaData().getDatabaseProductName());
+        }
+        add(name);
+        assertThrows(org.springframework.dao.DataIntegrityViolationException.class, () ->
+                jdbc.update("insert into cart_items(cart_id, product_id, quantity) "
+                        +"select cart_id, product_id, quantity from cart_items where product_id=?",product));
+        var order = orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"database");
+        assertEquals(0,new BigDecimal("179.99").compareTo(order.totalAmount()));
+        assertThrows(org.springframework.dao.DataIntegrityViolationException.class, () ->
+                jdbc.update("delete from products where product_id=?",product));
+        assertEquals(1,orders.history(email()).get(0).orderItems().size());
     }
 }
