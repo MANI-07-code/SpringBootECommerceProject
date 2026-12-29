@@ -65,7 +65,7 @@ public class WebSecurityConfig {
                         SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                     .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.ERROR).permitAll()
-                    .requestMatchers("/api/auth/csrf", "/api/auth/signin", "/api/auth/signup",
+                    .requestMatchers("/api/auth/csrf", "/api/auth/signin", "/api/auth/refresh", "/api/auth/signout", "/api/auth/signup",
                             "/api/payments/webhook", "/actuator/health").permitAll()
                     .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/public/**").permitAll()
                     .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/carts", "/api/addresses").hasRole("ADMIN")

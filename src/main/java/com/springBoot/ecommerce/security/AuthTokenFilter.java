@@ -18,6 +18,7 @@ import java.io.IOException;
 public class AuthTokenFilter extends OncePerRequestFilter {
     @Autowired
     private JwtUtils jwtUtils;
+    @Autowired private Sessions sessions;
 
     @Autowired
     private UserDetailsService userDetailsService;
@@ -30,8 +31,12 @@ public class AuthTokenFilter extends OncePerRequestFilter {
         logger.debug("AuthTokenFilter called for URI: {}", request.getRequestURI());
         try {
             String jwt = parseJwt(request);
-            if (jwt != null && jwtUtils.validateJwtToken(jwt)) {
-                String username = jwtUtils.getUserNameFromJwtToken(jwt);
+            if (jwt != null) {
+                var claims = jwtUtils.claims(jwt);
+                String username = claims.getSubject();
+                String sid = claims.get("sid",String.class);
+                if (!sessions.active(username,sid)) throw new IllegalArgumentException("Inactive session");
+                request.setAttribute("sessionId",sid);
 
                 UserDetails userDetails = userDetailsService.loadUserByUsername(username);
 

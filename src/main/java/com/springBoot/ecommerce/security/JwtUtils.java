@@ -1,5 +1,4 @@
 package com.springBoot.ecommerce.security;
-import com.springBoot.ecommerce.security.service.UserDetailsImpl;
 import io.jsonwebtoken.*;
         import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -37,8 +36,8 @@ public class JwtUtils {
         }
     }
 
-    public ResponseCookie generateJwtCookie(UserDetailsImpl userPrincipal){
-        String jwt = generateTokenFromUsername(userPrincipal.getUsername());
+    public ResponseCookie generateJwtCookie(String user,String sid){
+        String jwt = generateTokenFromUsername(user,sid);
         ResponseCookie cookie = ResponseCookie.from(jwtCookie,jwt)
                 .path("/api")
                 .maxAge(jwtExpirationMs / 1000)
@@ -53,33 +52,25 @@ public class JwtUtils {
         return cookie;
     }
 
-    public String generateTokenFromUsername(String username) {
+    public String generateTokenFromUsername(String username,String sid) {
         //String username = userDetails.getUsername();
         return Jwts.builder()
-                .subject(username)
+                .subject(username).claim("sid",sid).id(java.util.UUID.randomUUID().toString())
                 .issuedAt(new Date())
                 .expiration(new Date((new Date()).getTime() + jwtExpirationMs))
                 .signWith(key())
                 .compact();
     }
 
-    public String getUserNameFromJwtToken(String token) {
+    public Claims claims(String token) {
         return Jwts.parser()
                 .verifyWith((SecretKey) key())
                 .build().parseSignedClaims(token)
-                .getPayload().getSubject();
+                .getPayload();
     }
 
     private Key key() {
         return Keys.hmacShaKeyFor(Decoders.BASE64.decode(jwtSecret));
     }
 
-    public boolean validateJwtToken(String authToken) {
-        try {
-            Jwts.parser().verifyWith((SecretKey) key()).build().parseSignedClaims(authToken);
-            return true;
-        } catch (JwtException | IllegalArgumentException invalid) {
-            return false;
-        }
-    }
 }

@@ -46,7 +46,10 @@ class ShopFlowTests extends IsolatedDatabase {
         Cookie cookie = response.getCookie("XSRF-TOKEN");
         assertNotNull(cookie);
         return request -> {
-            request.setCookies(cookie);
+            var cookies = new ArrayList<Cookie>();
+            if (request.getCookies()!=null) Collections.addAll(cookies,request.getCookies());
+            cookies.add(cookie);
+            request.setCookies(cookies.toArray(Cookie[]::new));
             request.addHeader(token.get("header").asString(),token.get("token").asString());
             return request;
         };
@@ -336,4 +339,30 @@ class ShopFlowTests extends IsolatedDatabase {
                 jdbc.update("delete from products where product_id=?",product));
         assertEquals(1,orders.history(email()).get(0).orderItems().size());
     }
+
+    @Autowired com.springBoot.ecommerce.security.Sessions sessions;
+
+    @Test void replayInvalidatesNewCookieAndLogoutRevokes() throws Exception {
+        var pair = sessions.login(name);
+        var rotated = sessions.rotate(pair.refresh().getValue()).orElseThrow();
+        Cookie access = new Cookie("shop_session",rotated.access().getValue());
+        mvc.perform(get("/api/orders").cookie(access)).andExpect(status().isOk());
+        mvc.perform(post("/api/auth/refresh").cookie(new Cookie("shop_refresh",rotated.refresh().getValue())))
+                .andExpect(status().isForbidden());
+        assertTrue(sessions.rotate(pair.refresh().getValue()).isEmpty());
+        assertTrue(sessions.rotate(rotated.refresh().getValue()).isEmpty());
+        mvc.perform(get("/api/orders").cookie(access)).andExpect(status().isUnauthorized());
+
+        var fresh = sessions.login(name);
+        Cookie cookie = new Cookie("shop_session",fresh.access().getValue());
+        mvc.perform(post("/api/auth/signout").with(csrfHeader()).cookie(cookie)).andExpect(status().isOk());
+        mvc.perform(get("/api/orders").cookie(cookie)).andExpect(status().isUnauthorized());
+        assertTrue(sessions.rotate(fresh.refresh().getValue()).isEmpty());
+    }
+
+    @Test void fixedWindowRejectsEleventhLogin() {
+        for (int i=0;i<10;i++) assertTrue(sessions.allow(name,"signin"));
+        assertFalse(sessions.allow(name,"signin"));
+    }
+
 }
