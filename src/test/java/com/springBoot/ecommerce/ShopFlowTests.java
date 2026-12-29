@@ -365,4 +365,29 @@ class ShopFlowTests extends IsolatedDatabase {
         assertFalse(sessions.allow(name,"signin"));
     }
 
+
+    @Autowired org.springframework.jdbc.core.JdbcTemplate db;
+    @Autowired OrderServiceImpl coordinator;
+
+    @Test void lostCreationResponseIsResolvedByReference() throws Exception {
+        add(name);
+        when(links.create(anyString(),any())).thenAnswer(call -> {
+            assertFalse(org.springframework.transaction.support.TransactionSynchronizationManager.isActualTransactionActive());
+            assertEquals(1,db.queryForObject("select count(*) from payment_intent where reference_id=?",
+                    Integer.class,(String)call.getArgument(0)));
+            throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.BAD_GATEWAY);
+        });
+        assertThrows(org.springframework.web.server.ResponseStatusException.class,()->orders.placeOrder(email(),"RAZORPAY",
+                new OrderRequestDTO(address),"ambiguous"));
+        String ref = reference();
+        var pending = orders.placeOrder(email(),"RAZORPAY",new OrderRequestDTO(address),"ambiguous");
+        verify(links,times(1)).create(anyString(),any());
+        assertEquals(0,stock());
+        when(links.find(ref)).thenReturn(link(ref,"paid",17999));
+        db.update("update payment_intent set due=0 where order_id=?",pending.orderId());
+        coordinator.reconcileDue();
+        assertEquals("CONFIRMED",orders.history(email()).get(0).orderStatus());
+        assertEquals("CLOSED",db.queryForObject("select state from payment_intent where order_id=?",String.class,pending.orderId()));
+    }
+
 }
