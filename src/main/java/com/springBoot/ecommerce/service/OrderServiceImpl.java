@@ -6,6 +6,7 @@ import com.springBoot.ecommerce.model.*;
 import com.springBoot.ecommerce.payload.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import static com.springBoot.ecommerce.events.OrderEvent.Kind.*;
 import java.util.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -22,6 +23,7 @@ public class OrderServiceImpl implements OrderService {
     private final OrderRepository orders;
     private final PaymentRepository payments;
     private final PaymentLinks links;
+    private final com.springBoot.ecommerce.events.Journal journal;
 
     @com.springBoot.ecommerce.catalog.CatalogWrite
     public OrderDTO placeOrder(String email, String method, OrderRequestDTO request, String key) {
@@ -73,6 +75,8 @@ public class OrderServiceImpl implements OrderService {
         }
         order.setPayment(payments.save(payment));
         orders.save(order);
+        journal.record(order,"user:"+user.getUserId(),OrderCreated);
+        if (method.equals("COD")) journal.emit(order.getOrderId(),OrderConfirmed);
         cart.getCartItems().clear();
         cart.setTotalPrice(BigDecimal.ZERO);
         return view(order);
@@ -137,6 +141,8 @@ public class OrderServiceImpl implements OrderService {
         if ("paid".equals(link.status()) && link.amount_paid() == link.amount()) {
             order.setOrderStatus("CONFIRMED");
             pay.setPgStatus("PAID");
+            journal.emit(id,PaymentCompleted);
+            journal.record(order,"provider",OrderConfirmed);
         } else if (Set.of("expired","cancelled").contains(link.status()) && link.amount_paid() == 0) {
             order.getOrderItems().stream().sorted(Comparator.comparing(i -> i.getProduct().getProductId()))
                     .forEach(i -> {
@@ -144,6 +150,8 @@ public class OrderServiceImpl implements OrderService {
                         p.setQuantity(Math.addExact(p.getQuantity(),i.getQuantity()));
                     });
             order.setOrderStatus("CANCELLED");
+            journal.emit(id,PaymentFailed);
+            journal.record(order,"provider",OrderCancelled);
             pay.setPgStatus(link.status().toUpperCase(Locale.ROOT));
         }
         return order;
