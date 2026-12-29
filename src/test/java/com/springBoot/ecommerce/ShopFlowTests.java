@@ -478,4 +478,50 @@ class ShopFlowTests extends IsolatedDatabase {
         assertEquals(1,stock());
     }
 
+
+    @Test void exhaustedPaymentPollsRequireReviewWithoutRestocking() throws Exception {
+        var order = pending();
+        String linkId = order.payment().linkId();
+        when(links.fetch(linkId)).thenThrow(new APIException("Unavailable"));
+        for (int i=0;i<7;i++) {
+            db.update("update payment_intent set due=0 where order_id=?",order.orderId());
+            coordinator.reconcileDue();
+        }
+        verify(links,times(6)).fetch(linkId);
+        assertEquals("MANUAL",db.queryForObject("select state from payment_intent where order_id=?",String.class,order.orderId()));
+        assertEquals(0,stock());
+    }
+
+    @Test void customerCancelsOnlyAfterProviderAcknowledgement() throws Exception {
+        var order = pending();
+        String ref = reference();
+        String path = "/orders/"+order.orderId()+"/cancel";
+        when(links.cancel(order.payment().linkId())).thenReturn(link("different","cancelled",0),link(ref,"cancelled",0));
+        postAs(name,path,"",400);
+        assertEquals(0,stock());
+        postAs(name,path,"",200);
+        orders.webhook(order.payment().linkId());
+        assertEquals(1,stock());
+    }
+
+    @Test void failedRefundRemainsRecordedAndCannotBeResubmitted() throws Exception {
+        var order = pending();
+        String payment = "pay_fail"+product;
+        var paid = new PaymentLinks.Link(order.payment().linkId(),"https://example.org",reference(),"INR",
+                17999,17999,"paid",List.of(new PaymentLinks.Settlement(payment,17999,"captured")));
+        when(links.fetch(order.payment().linkId())).thenReturn(paid);
+        orders.webhook(order.payment().linkId());
+        String path = "/orders/"+order.orderId()+"/cancel";
+        postAs(name,path,"",200);
+        String receipt = db.queryForObject("select receipt from refund_request where order_id=?",String.class,order.orderId());
+        when(links.refund(payment,receipt,17999,true)).thenReturn(
+                new PaymentLinks.Refund("rfnd_fail"+product,payment,"INR",17999,"failed",receipt));
+        refunds.process();
+        postAs(name,path,"",200);
+        refunds.process();
+        verify(links,times(1)).refund(payment,receipt,17999,true);
+        assertEquals("REFUND_FAILED",orders.history(email()).get(0).payment().status());
+        assertEquals(1,stock());
+    }
+
 }

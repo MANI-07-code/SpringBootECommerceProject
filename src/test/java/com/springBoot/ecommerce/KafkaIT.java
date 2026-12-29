@@ -28,7 +28,15 @@ class KafkaIT extends IsolatedDatabase {
         db.update("insert into outbox(event_id,order_id,event_type,occurred,state,attempts,due) values(?,?,'OrderConfirmed',1,'READY',0,0)",event,id);
         var first = queue.claim(DeliveryQueue.Queue.outbox).orElseThrow();
         assertTrue(queue.claim(DeliveryQueue.Queue.outbox).isEmpty());
-        queue.finish(first,false,false);
+        db.update("update outbox set due=0 where event_id=?",event);
+        var offline = org.mockito.Mockito.mock(KafkaTemplate.class);
+        org.mockito.Mockito.when(offline.send(org.mockito.Mockito.anyString(),org.mockito.Mockito.anyString(),
+                org.mockito.Mockito.anyString())).thenReturn(java.util.concurrent.CompletableFuture.failedFuture(
+                new IllegalStateException("broker unavailable")));
+        var failed = new KafkaOrders(offline,queue,new tools.jackson.databind.ObjectMapper(),inbox);
+        org.springframework.test.util.ReflectionTestUtils.setField(failed,"topic","shop.it.orders.v1");
+        failed.publish();
+        assertEquals("READY",db.queryForObject("select state from outbox where event_id=?",String.class,event));
         assertTrue(queue.claim(DeliveryQueue.Queue.outbox).isEmpty());
         db.update("update outbox set due=0 where event_id=?",event);
         var crashed = queue.claim(DeliveryQueue.Queue.outbox).orElseThrow();

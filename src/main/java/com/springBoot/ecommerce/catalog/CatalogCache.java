@@ -30,7 +30,7 @@ public class CatalogCache implements CachingConfigurer {
         return RedisCacheManager.builder(writer).withInitialCacheConfigurations(Map.of(
                 "product",config(ProductDTO.class,30), "getAllCategories",config(CategoryResponse.class,180),
                 "getAllProducts",pages,"getProductsByCategory",pages,"getProductsByKeyword",pages))
-                .disableCreateOnMissingCache().build();
+                .transactionAware().disableCreateOnMissingCache().build();
     }
 
     @Override

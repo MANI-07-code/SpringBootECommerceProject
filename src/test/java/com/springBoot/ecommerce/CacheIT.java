@@ -33,4 +33,36 @@ class CacheIT extends IsolatedDatabase {
         categories.getAllCategories(0,10,"categoryId","asc");
         verify(repository,times(2)).findAll(any(org.springframework.data.domain.Pageable.class));
     }
+
+    @Autowired com.springBoot.ecommerce.security.Sessions sessions;
+    @Autowired com.springBoot.ecommerce.security.JwtUtils jwt;
+    @Autowired org.springframework.transaction.PlatformTransactionManager manager;
+
+    @Test void revocationUsesRedisAndSurvivesEviction() {
+        var cookies = sessions.login("cached");
+        String sid = jwt.claims(cookies.access().getValue()).get("sid",String.class);
+        assertTrue(sessions.active("cached",sid));
+        sessions.logout(cookies.refresh().getValue(),sid);
+        String key = "shop:revoked:"+sid;
+        assertTrue(redis.hasKey(key));
+        assertTrue(redis.getExpire(key)>0);
+        redis.delete(key);
+        assertFalse(sessions.active("cached",sid));
+    }
+
+    @Test void rolledBackEditKeepsPreviousCache() {
+        var category = new CategoryDTO();
+        category.setCategoryName("keep"+System.nanoTime());
+        var saved = categories.createCategory(category);
+        categories.getAllCategories(0,10,"categoryId","asc");
+        new org.springframework.transaction.support.TransactionTemplate(manager).executeWithoutResult(tx -> {
+            category.setCategoryName("rollback"+System.nanoTime());
+            categories.updateCategory(category,saved.getCategoryId());
+            tx.setRollbackOnly();
+        });
+        assertFalse(redis.keys("shop:v1:getAllCategories*").isEmpty());
+        categories.getAllCategories(0,10,"categoryId","asc");
+        verify(repository,times(1)).findAll(any(org.springframework.data.domain.Pageable.class));
+    }
+
 }
