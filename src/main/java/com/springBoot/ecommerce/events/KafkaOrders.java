@@ -19,21 +19,22 @@ import tools.jackson.databind.ObjectMapper;
 @RequiredArgsConstructor
 @Slf4j
 public class KafkaOrders {
-    public static final String TOPIC = "shop.orders.v1";
+    @org.springframework.beans.factory.annotation.Value("${shop.topic:shop.orders.v1}")
+    private String topic;
     private final KafkaTemplate<String,String> kafka;
     private final DeliveryQueue queue;
     private final ObjectMapper json;
     private final Inbox inbox;
 
-    @Bean NewTopic ordersTopic() { return TopicBuilder.name(TOPIC).partitions(3).replicas(1).build(); }
-    @Bean NewTopic deadTopic() { return TopicBuilder.name(TOPIC+".dlt").partitions(3).replicas(1).build(); }
+    @Bean NewTopic ordersTopic() { return TopicBuilder.name(topic).partitions(3).replicas(1).build(); }
+    @Bean NewTopic deadTopic() { return TopicBuilder.name(topic+".dlt").partitions(3).replicas(1).build(); }
 
     @Bean DefaultErrorHandler errors() {
         return new DefaultErrorHandler((record,ex) -> {
             String location = record.topic()+"-"+record.partition()+"-"+record.offset();
             // Do not propagate raw poison payloads, exception messages or headers.
             try {
-                kafka.send(TOPIC+".dlt",location,"rejected:"+location).get(10,TimeUnit.SECONDS);
+                kafka.send(topic+".dlt",location,"rejected:"+location).get(10,TimeUnit.SECONDS);
                 log.warn("event_rejected location={}",location);
             } catch (Exception failure) {
                 if (failure instanceof InterruptedException) Thread.currentThread().interrupt();
@@ -42,7 +43,7 @@ public class KafkaOrders {
         },new FixedBackOff(500,3));
     }
 
-    @KafkaListener(topics=TOPIC,groupId="shop-notifications-v1")
+    @KafkaListener(topics="${shop.topic:shop.orders.v1}",groupId="${shop.group:shop-notifications-v1}")
     public void receive(org.apache.kafka.clients.consumer.ConsumerRecord<String,String> record) {
         OrderEvent event = json.readValue(record.value(),OrderEvent.class);
         if (!Long.toString(event.orderId()).equals(record.key())) throw new IllegalArgumentException("Order key mismatch");
@@ -56,7 +57,7 @@ public class KafkaOrders {
             if (next.isEmpty()) return;
             var job = next.get();
             try {
-                kafka.send(TOPIC,String.valueOf(job.event().orderId()),json.writeValueAsString(job.event()))
+                kafka.send(topic,String.valueOf(job.event().orderId()),json.writeValueAsString(job.event()))
                         .get(10,TimeUnit.SECONDS);
                 queue.finish(job,true,false);
                 log.info("published eventId={} attempt={}",job.event().eventId(),job.attempt());

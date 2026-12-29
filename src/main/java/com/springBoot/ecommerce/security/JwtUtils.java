@@ -69,6 +69,9 @@ public class JwtUtils {
                 .getPayload();
     }
 
+    @jakarta.annotation.PostConstruct
+    void checkSigningKey() { key(); }
+
     private Key key() {
         return Keys.hmacShaKeyFor(Decoders.BASE64.decode(jwtSecret));
     }

@@ -441,4 +441,41 @@ class ShopFlowTests extends IsolatedDatabase {
                 Integer.class,order.orderId()));
     }
 
+
+    @Test void mixedSellersRequireAdmin() throws Exception {
+        add(name);
+        long category = postAs("admin","/public/categories","{\"categoryName\":\"more"+name+"\"}",201)
+                .get("categoryId").asLong();
+        long second = postAs("admin","/admin/categories/"+category+"/product","""
+                {"productName":"Pencil","description":"Pencil HB","price":4,"quantity":3,"discount":0}
+                """,201).get("productId").asLong();
+        db.update("update products set seller_id=? where product_id=?",users.findByUserName(name).orElseThrow().getUserId(),second);
+        postAs(name,"/carts/products/"+second+"/quantity/1","",201);
+        var order = orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"mixed");
+        String path = "/api/orders/"+order.orderId()+"/status/PROCESSING";
+        for (String seller : List.of(name,"admin")) {
+            mvc.perform(post(path).with(user(seller).roles("SELLER")).with(csrfHeader())).andExpect(status().isForbidden());
+        }
+        mvc.perform(post(path).with(user("admin").roles("ADMIN")).with(csrfHeader())).andExpect(status().isOk());
+    }
+
+    @Test void expiredFamilyCannotRotate() {
+        var pair = sessions.login(name);
+        db.update("update auth_session set expires=1 where username=?",name);
+        assertTrue(sessions.rotate(pair.refresh().getValue()).isEmpty());
+    }
+
+    @Test void rollbackDoesNotPublish() throws Exception {
+        int before = db.queryForObject("select count(*) from outbox",Integer.class);
+        var template = new org.springframework.transaction.support.TransactionTemplate(
+                context.getBean(org.springframework.transaction.PlatformTransactionManager.class));
+        add(name);
+        template.executeWithoutResult(tx -> {
+            orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"rollback");
+            tx.setRollbackOnly();
+        });
+        assertEquals(before,db.queryForObject("select count(*) from outbox",Integer.class));
+        assertEquals(1,stock());
+    }
+
 }

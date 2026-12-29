@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.*;
 
-@SpringBootTest(properties={"shop.kafka=true","spring.kafka.bootstrap-servers=127.0.0.1:19091",
+@SpringBootTest(properties={"shop.kafka=true","shop.topic=shop.it.orders.v1","shop.group=shop-it-v1","spring.kafka.bootstrap-servers=127.0.0.1:19091",
         "spring.kafka.listener.auto-startup=true"})
 @ActiveProfiles("test")
 class KafkaIT extends IsolatedDatabase {
@@ -32,8 +32,8 @@ class KafkaIT extends IsolatedDatabase {
         assertTrue(queue.claim(DeliveryQueue.Queue.outbox).isEmpty());
         db.update("update outbox set due=0 where event_id=?",event);
         var crashed = queue.claim(DeliveryQueue.Queue.outbox).orElseThrow();
-        kafka.send(KafkaOrders.TOPIC,String.valueOf(id),"invalid").get();
-        kafka.send(KafkaOrders.TOPIC,String.valueOf(id),new tools.jackson.databind.ObjectMapper()
+        kafka.send("shop.it.orders.v1",String.valueOf(id),"invalid").get();
+        kafka.send("shop.it.orders.v1",String.valueOf(id),new tools.jackson.databind.ObjectMapper()
                 .writeValueAsString(crashed.event())).get();
         db.update("update outbox set due=0 where event_id=?",event);
         relay.publish();
