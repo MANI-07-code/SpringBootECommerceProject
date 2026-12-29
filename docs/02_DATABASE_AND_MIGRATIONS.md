@@ -1,11 +1,17 @@
 # Versioned database changes
 
-Flyway reads src/main/resources/db/migration in numeric order. V1 models the Phase 1 tables. V2 adds checks and indexes. Hibernate validates mappings. Enable SHOP_MIGRATE only for a provisioned target after review. Startup also seeds missing roles.
+Flyway reads src/main/resources/db/migration in numeric order. V1 models the Phase 1 tables. V2 adds checks and indexes. V3 adds order history and delivery queues, V4 sessions and throttling, V5 payment intents and V6 seller snapshots and refunds. Hibernate validates mappings. Enable SHOP_MIGRATE only for a provisioned target after review. Startup also seeds missing roles.
 
 ~~~
 users -> carts -> cart_items -> products -> category
 users -> addresses       products -> seller (users)
 orders -> payments       orders -> order_items -> products
+~~~
+
+## Implementation excerpt
+
+~~~
+ALTER TABLE products ADD CONSTRAINT stock_nonnegative CHECK (quantity >= 0);
 ~~~
 
 ## Failure and trade-off

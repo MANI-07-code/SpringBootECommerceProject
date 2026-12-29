@@ -6,6 +6,13 @@ ProductServiceImpl.detail and the three paginated product methods use Spring Cac
 GET /api/public/products/42 -> shop:v1:product::42 -> SQL on miss
 ~~~
 
+## Implementation excerpt
+
+~~~
+@Cacheable("product")
+public ProductDTO detail(Long id)
+~~~
+
 ## Failure and trade-off
 
 CatalogWrite evicts all pages after a successful service call. Cache advice surrounds the service transaction. A failed commit throws before eviction. A cache outage or racing read can retain stale data until expiry. Broad SCAN eviction costs more than per-product deletion but avoids maintaining reverse page indexes. Keep the annotated write at the outer service boundary. Checkout reads locked SQL rows.

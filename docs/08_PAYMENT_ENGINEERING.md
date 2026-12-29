@@ -7,6 +7,12 @@ reserveCheckout -> commit -> POST payment_links -> apply -> commit
 lost response -> lookup by reference -> reconcile -> confirmed or cancelled
 ~~~
 
+## Implementation excerpt
+
+~~~
+var reservation = tx.reserveCheckout(email,method,request,key);
+~~~
+
 ## Failure and trade-off
 
 A timeout can mean the provider succeeded. Keep stock reserved and resolve by reference rather than issue another create. A definite local rejection compensates stock and restores missing cart lines. Repeated checkout keys reuse the existing order. Open links are polled every two minutes. Six unresolved scheduled failures require manual review. Check the reference and provider settlement before retrying via authenticated refresh. No timer alone releases stock.

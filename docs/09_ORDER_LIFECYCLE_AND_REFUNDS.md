@@ -8,6 +8,12 @@ PAYMENT_PENDING or CONFIRMED -> CANCELLED
 REQUESTED -> CHECKING -> COMPLETED / FAILED / MANUAL
 ~~~
 
+## Implementation excerpt
+
+~~~
+if (!target.equals(NEXT.get(order.getOrderStatus()))) throw new APIException("Invalid order transition");
+~~~
+
 ## Failure and trade-off
 
 RefundWorker claims one full refund using the order primary key and an immutable receipt. It never takes a customer amount. An uncertain POST is followed by reads by payment and receipt, never another automatic POST. Missing provider IDs, mismatches and exhausted retries require investigation. An external refund outside this application requires operator reconciliation. Partial refunds and returns are separate future workflows.

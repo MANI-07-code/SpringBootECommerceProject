@@ -8,6 +8,12 @@ POST /api/auth/refresh -> consume digest -> rotate -> 204
 POST /api/auth/signout -> revoke family -> expire cookies
 ~~~
 
+## Implementation excerpt
+
+~~~
+update refresh_token set consumed=true where digest=? and consumed=false
+~~~
+
 ## Failure and trade-off
 
 Sessions.rotate locks the family and consumes one token. A second use revokes the whole family and returns an empty result so the transaction commits before HTTP 401. Two simultaneous browser refreshes can trigger this protection. Coordinate refresh in the client. Redis caches revoked IDs when enabled. SQL is consulted even on a cache miss, at the cost of an extra read.

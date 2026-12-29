@@ -6,6 +6,12 @@ Inbox saves a notification for confirmation, payment, cancellation, shipping or 
 Kafka -> Inbox -> notification -> claim -> Brevo.send -> DONE / READY / MANUAL
 ~~~
 
+## Implementation excerpt
+
+~~~
+"headers",Map.of("idempotencyKey",event.eventId().toString()),
+~~~
+
 ## Failure and trade-off
 
 429 and 5xx are retried. Ambiguous transport failures and permanent errors require review. DONE means provider acceptance only. A crash after acceptance can cause another attempt. The UUID idempotency key helps within Brevo's limited batch window. Check the provider dashboard before retrying a manual row.

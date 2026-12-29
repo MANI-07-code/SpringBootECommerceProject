@@ -12,7 +12,15 @@ $env:JWT_SECRET = [Convert]::ToBase64String($key)
 mvn clean verify
 docker compose --profile app up -d --build --wait
 curl.exe -fsS http://127.0.0.1:18091/actuator/health
+pwsh -NoProfile -File scripts/smoke-shop.ps1
 docker compose --profile app stop
+~~~
+
+## Implementation excerpt
+
+~~~
+depends_on:
+  mysql: {condition: service_healthy}
 ~~~
 
 ## Failure and trade-off
@@ -21,7 +29,7 @@ Generate credentials once per new volume. Keep them in a password manager or ign
 
 ## Reproduce and debug
 
-Use docker compose --profile app ps. MySQL, Redis, Kafka and app ports are 13391, 16391, 19091 and 18091. The shop.yml workflow builds on JDK 21, starts isolated services, runs migration and message tests, uploads text summaries and scans the repository and jar. CI removes only the runner stack.
+The smoke script creates a synthetic customer and COD order and verifies duplicate checkout, refreshed stock and queued confirmation with mail disabled. Use docker compose --profile app ps. MySQL, Redis, Kafka and app ports are 13391, 16391, 19091 and 18091. The shop.yml workflow builds on JDK 21, starts isolated services, runs migration and message tests, uploads text summaries and scans the repository and jar. CI removes only the runner stack.
 
 ## Interview practice
 

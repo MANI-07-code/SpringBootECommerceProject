@@ -6,13 +6,19 @@ Journal emits a compact OrderEvent. KafkaOrders sends JSON to shop.orders.v1 usi
 {"version":1,"eventId":"<uuid>","orderId":42,"type":"OrderConfirmed","occurred":1700000000000}
 ~~~
 
+## Implementation excerpt
+
+~~~
+kafka.send(topic,String.valueOf(job.event().orderId()),json.writeValueAsString(job.event()))
+~~~
+
 ## Failure and trade-off
 
 A broker acknowledgement can be lost. The durable event ID survives retries. Invalid JSON or a mismatched order key is retried and routed to shop.orders.v1.dlt as a source location. Inspect the original partition and offset before topic retention expires. Single broker replication is for local development.
 
 ## Reproduce and debug
 
-Run KafkaIT against a fresh broker. Inspect the group offsets and DLT with kafka-consumer-groups.sh and kafka-console-consumer.sh inside the Kafka service. Debug KafkaOrders.receive and Inbox.accept.
+Run KafkaIT against a fresh broker. Its topic is shop.it.orders.v1 with a dedicated shop-it-v1 group. Inspect the group offsets and DLT with kafka-consumer-groups.sh and kafka-console-consumer.sh inside the Kafka service. Debug KafkaOrders.receive and Inbox.accept.
 
 ## Interview practice
 

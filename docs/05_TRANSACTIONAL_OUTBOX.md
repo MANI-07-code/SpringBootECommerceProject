@@ -7,6 +7,13 @@ business change + outbox -> commit -> claim -> send -> acknowledge
 Kafka -> Inbox.accept -> processed_event + notification -> commit
 ~~~
 
+## Implementation excerpt
+
+~~~
+@Transactional(propagation=Propagation.MANDATORY)
+public class Journal
+~~~
+
 ## Failure and trade-off
 
 A crash after publish can resend the same ID. Inbox reserves the unique key and saves work atomically. Six attempts with exponential delays and jitter lead to MANUAL. Check the broker and business state before resetting a manual row. Cleanup keeps completed events 14 days, completed mail 30 days and processed IDs at least 90 days. Never replay older events without separate deduplication.
