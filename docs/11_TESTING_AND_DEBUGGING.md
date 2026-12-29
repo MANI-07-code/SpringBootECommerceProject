@@ -18,7 +18,7 @@ assertEquals(0,latest.migrate().migrationsExecuted);
 
 ## Failure and trade-off
 
-Use the environment variables exported in chapter 12. UpgradeIT requires a fresh shop_upgrade schema and should run once per disposable stack. For later runs omit UpgradeIT or use a new isolated stack. Never substitute an existing schema. The Windows scripts/test-mysql.ps1 runner covers the main suite independently.
+See [Phase 2 verification](../PHASE_2_VERIFICATION.md) for a second stack on alternate loopback ports and the separate Python security tests. Use the environment variables exported in chapter 12. UpgradeIT requires a fresh shop_upgrade schema and should run once per disposable stack. For later runs omit UpgradeIT or use a new isolated stack. Never substitute an existing schema. The Windows scripts/test-mysql.ps1 runner covers the main suite independently.
 
 ## Reproduce and debug
 

@@ -1,10 +1,10 @@
 # Spring Boot E-Commerce API
 
-A Java 17, Spring Boot 4.1.1 and MySQL backend. Shoppers can browse products, maintain an address book and cart, and place orders using cash on delivery or Razorpay **test** payment links. Sellers manage their own products. Administrators manage categories and can inspect carts and addresses.
+A Java 17, Spring Boot 4.1.4 and MySQL backend. Shoppers can browse products, maintain an address book and cart, and place orders using cash on delivery or Razorpay **test** payment links. Sellers manage their own products. Administrators manage categories and can inspect carts and addresses.
 
 ## Phase 2
 
-[Learning handbook](Phase-2-Handbook.pdf) | [System maps](docs/DIAGRAMS.md) | [API changes](docs/10_API_DOCUMENTATION.md)
+[Verification results and security review](PHASE_2_VERIFICATION.md) | [Learning handbook](Phase-2-Handbook.pdf) | [System maps](docs/DIAGRAMS.md) | [API changes](docs/10_API_DOCUMENTATION.md)
 
 This modular monolith uses Flyway, Redis, Kafka, SQL-backed sessions and an outbox. See the [architecture](docs/01_ARCHITECTURE.md), [test instructions](docs/11_TESTING_AND_DEBUGGING.md) and [Compose guide](docs/12_DOCKER_AND_CI.md). The Phase 1 guide describes the previous version.
 

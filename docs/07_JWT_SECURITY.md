@@ -1,5 +1,7 @@
 # Rotating sessions and revocation
 
+JwtUtils uses Nimbus to verify signed access tokens. The configured key size determines the allowed HMAC algorithm. The parser rejects tokens longer than 4096 characters, invalid signatures, missing expiration, future not-before claims and absent username or session ID. AccessTokenTests exercises these boundaries.
+
 AuthController issues a ten-minute signed JWT and a random 32-byte opaque refresh cookie. Sessions stores only a SHA-256 digest of each random refresh value. The family expires after fourteen days. Both cookies are HttpOnly and SameSite Strict, with Secure enabled by default. Existing BCrypt password hashing and role checks remain.
 
 ~~~
