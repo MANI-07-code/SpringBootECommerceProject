@@ -46,7 +46,10 @@ class ShopFlowTests extends IsolatedDatabase {
         Cookie cookie = response.getCookie("XSRF-TOKEN");
         assertNotNull(cookie);
         return request -> {
-            request.setCookies(cookie);
+            var cookies = new ArrayList<Cookie>();
+            if (request.getCookies()!=null) Collections.addAll(cookies,request.getCookies());
+            cookies.add(cookie);
+            request.setCookies(cookies.toArray(Cookie[]::new));
             request.addHeader(token.get("header").asString(),token.get("token").asString());
             return request;
         };
@@ -336,4 +339,189 @@ class ShopFlowTests extends IsolatedDatabase {
                 jdbc.update("delete from products where product_id=?",product));
         assertEquals(1,orders.history(email()).get(0).orderItems().size());
     }
+
+    @Autowired com.springBoot.ecommerce.security.Sessions sessions;
+
+    @Test void replayInvalidatesNewCookieAndLogoutRevokes() throws Exception {
+        var pair = sessions.login(name);
+        var rotated = sessions.rotate(pair.refresh().getValue()).orElseThrow();
+        Cookie access = new Cookie("shop_session",rotated.access().getValue());
+        mvc.perform(get("/api/orders").cookie(access)).andExpect(status().isOk());
+        mvc.perform(post("/api/auth/refresh").cookie(new Cookie("shop_refresh",rotated.refresh().getValue())))
+                .andExpect(status().isForbidden());
+        assertTrue(sessions.rotate(pair.refresh().getValue()).isEmpty());
+        assertTrue(sessions.rotate(rotated.refresh().getValue()).isEmpty());
+        mvc.perform(get("/api/orders").cookie(access)).andExpect(status().isUnauthorized());
+
+        var fresh = sessions.login(name);
+        Cookie cookie = new Cookie("shop_session",fresh.access().getValue());
+        mvc.perform(post("/api/auth/signout").with(csrfHeader()).cookie(cookie)).andExpect(status().isOk());
+        mvc.perform(get("/api/orders").cookie(cookie)).andExpect(status().isUnauthorized());
+        assertTrue(sessions.rotate(fresh.refresh().getValue()).isEmpty());
+    }
+
+    @Test void fixedWindowRejectsEleventhLogin() {
+        for (int i=0;i<10;i++) assertTrue(sessions.allow(name,"signin"));
+        assertFalse(sessions.allow(name,"signin"));
+    }
+
+
+    @Autowired org.springframework.jdbc.core.JdbcTemplate db;
+    @Autowired OrderServiceImpl coordinator;
+
+    @Test void lostCreationResponseIsResolvedByReference() throws Exception {
+        add(name);
+        when(links.create(anyString(),any())).thenAnswer(call -> {
+            assertFalse(org.springframework.transaction.support.TransactionSynchronizationManager.isActualTransactionActive());
+            assertEquals(1,db.queryForObject("select count(*) from payment_intent where reference_id=?",
+                    Integer.class,(String)call.getArgument(0)));
+            throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.BAD_GATEWAY);
+        });
+        assertThrows(org.springframework.web.server.ResponseStatusException.class,()->orders.placeOrder(email(),"RAZORPAY",
+                new OrderRequestDTO(address),"ambiguous"));
+        String ref = reference();
+        var pending = orders.placeOrder(email(),"RAZORPAY",new OrderRequestDTO(address),"ambiguous");
+        verify(links,times(1)).create(anyString(),any());
+        assertEquals(0,stock());
+        when(links.find(ref)).thenReturn(link(ref,"paid",17999));
+        db.update("update payment_intent set due=0 where order_id=?",pending.orderId());
+        coordinator.reconcileDue();
+        assertEquals("CONFIRMED",orders.history(email()).get(0).orderStatus());
+        assertEquals("CLOSED",db.queryForObject("select state from payment_intent where order_id=?",String.class,pending.orderId()));
+    }
+
+
+    @Autowired RefundWorker refunds;
+
+    @Test void enforceFulfilmentAndOwnership() throws Exception {
+        add(name);
+        var order = orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"state");
+        String base = "/api/orders/"+order.orderId();
+        mvc.perform(post(base+"/status/PROCESSING").with(user(name).roles("SELLER")).with(csrfHeader()))
+                .andExpect(status().isForbidden());
+        postAs("admin","/orders/"+order.orderId()+"/status/SHIPPED","",400);
+        for (String state : List.of("PROCESSING","SHIPPED","DELIVERED")) {
+            mvc.perform(post(base+"/status/"+state).with(user("admin").roles("ADMIN")).with(csrfHeader()))
+                    .andExpect(status().isOk());
+        }
+        postAs(name,"/orders/"+order.orderId()+"/cancel","",400);
+        mvc.perform(get(base+"/history").with(user(name))).andExpect(jsonPath("$.length()").value(4));
+        assertEquals(0,stock());
+    }
+
+    @Test void ownerCancelsCodOnce() throws Exception {
+        add(name);
+        var order = orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"cod");
+        String path = "/orders/"+order.orderId()+"/cancel";
+        postAs("admin",path,"",400);
+        for (int i=0;i<2;i++) postAs(name,path,"",200);
+        assertEquals(1,stock());
+        assertEquals("VOID",orders.history(email()).get(0).payment().status());
+    }
+
+    @Test void paidCancellationReconcilesLostRefundResponse() throws Exception {
+        var order = pending();
+        var paid = new PaymentLinks.Link(order.payment().linkId(),"https://example.org",reference(),"INR",
+                17999,17999,"paid",List.of(new PaymentLinks.Settlement("pay_Test"+product,17999,"captured")));
+        when(links.fetch(anyString())).thenReturn(paid);
+        orders.webhook(order.payment().linkId());
+        for (int i=0;i<2;i++) postAs(name,"/orders/"+order.orderId()+"/cancel","",200);
+        assertEquals(1,stock());
+        String receipt = db.queryForObject("select receipt from refund_request where order_id=?",String.class,order.orderId());
+        when(links.refund("pay_Test"+product,receipt,17999,true)).thenThrow(new APIException("Timeout"));
+        when(links.refund("pay_Test"+product,receipt,17999,false)).thenReturn(
+                new PaymentLinks.Refund("rfnd_test"+product,"pay_Test"+product,"INR",17999,"processed",receipt));
+        refunds.process();
+        db.update("update refund_request set due=0 where order_id=?",order.orderId());
+        refunds.process();
+        refunds.process();
+        verify(links,times(1)).refund("pay_Test"+product,receipt,17999,true);
+        assertEquals("REFUNDED",orders.history(email()).get(0).payment().status());
+        assertEquals(1,db.queryForObject("select count(*) from outbox where order_id=? and event_type='RefundCompleted'",
+                Integer.class,order.orderId()));
+    }
+
+
+    @Test void mixedSellersRequireAdmin() throws Exception {
+        add(name);
+        long category = postAs("admin","/public/categories","{\"categoryName\":\"more"+name+"\"}",201)
+                .get("categoryId").asLong();
+        long second = postAs("admin","/admin/categories/"+category+"/product","""
+                {"productName":"Pencil","description":"Pencil HB","price":4,"quantity":3,"discount":0}
+                """,201).get("productId").asLong();
+        db.update("update products set seller_id=? where product_id=?",users.findByUserName(name).orElseThrow().getUserId(),second);
+        postAs(name,"/carts/products/"+second+"/quantity/1","",201);
+        var order = orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"mixed");
+        String path = "/api/orders/"+order.orderId()+"/status/PROCESSING";
+        for (String seller : List.of(name,"admin")) {
+            mvc.perform(post(path).with(user(seller).roles("SELLER")).with(csrfHeader())).andExpect(status().isForbidden());
+        }
+        mvc.perform(post(path).with(user("admin").roles("ADMIN")).with(csrfHeader())).andExpect(status().isOk());
+    }
+
+    @Test void expiredFamilyCannotRotate() {
+        var pair = sessions.login(name);
+        db.update("update auth_session set expires=1 where username=?",name);
+        assertTrue(sessions.rotate(pair.refresh().getValue()).isEmpty());
+    }
+
+    @Test void rollbackDoesNotPublish() throws Exception {
+        int before = db.queryForObject("select count(*) from outbox",Integer.class);
+        var template = new org.springframework.transaction.support.TransactionTemplate(
+                context.getBean(org.springframework.transaction.PlatformTransactionManager.class));
+        add(name);
+        template.executeWithoutResult(tx -> {
+            orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"rollback");
+            tx.setRollbackOnly();
+        });
+        assertEquals(before,db.queryForObject("select count(*) from outbox",Integer.class));
+        assertEquals(1,stock());
+    }
+
+
+    @Test void exhaustedPaymentPollsRequireReviewWithoutRestocking() throws Exception {
+        var order = pending();
+        String linkId = order.payment().linkId();
+        when(links.fetch(linkId)).thenThrow(new APIException("Unavailable"));
+        for (int i=0;i<7;i++) {
+            db.update("update payment_intent set due=0 where order_id=?",order.orderId());
+            coordinator.reconcileDue();
+        }
+        verify(links,times(6)).fetch(linkId);
+        assertEquals("MANUAL",db.queryForObject("select state from payment_intent where order_id=?",String.class,order.orderId()));
+        assertEquals(0,stock());
+    }
+
+    @Test void customerCancelsOnlyAfterProviderAcknowledgement() throws Exception {
+        var order = pending();
+        String ref = reference();
+        String path = "/orders/"+order.orderId()+"/cancel";
+        when(links.cancel(order.payment().linkId())).thenReturn(link("different","cancelled",0),link(ref,"cancelled",0));
+        postAs(name,path,"",400);
+        assertEquals(0,stock());
+        postAs(name,path,"",200);
+        orders.webhook(order.payment().linkId());
+        assertEquals(1,stock());
+    }
+
+    @Test void failedRefundRemainsRecordedAndCannotBeResubmitted() throws Exception {
+        var order = pending();
+        String payment = "pay_fail"+product;
+        var paid = new PaymentLinks.Link(order.payment().linkId(),"https://example.org",reference(),"INR",
+                17999,17999,"paid",List.of(new PaymentLinks.Settlement(payment,17999,"captured")));
+        when(links.fetch(order.payment().linkId())).thenReturn(paid);
+        orders.webhook(order.payment().linkId());
+        String path = "/orders/"+order.orderId()+"/cancel";
+        postAs(name,path,"",200);
+        String receipt = db.queryForObject("select receipt from refund_request where order_id=?",String.class,order.orderId());
+        when(links.refund(payment,receipt,17999,true)).thenReturn(
+                new PaymentLinks.Refund("rfnd_fail"+product,payment,"INR",17999,"failed",receipt));
+        refunds.process();
+        postAs(name,path,"",200);
+        refunds.process();
+        verify(links,times(1)).refund(payment,receipt,17999,true);
+        assertEquals("REFUND_FAILED",orders.history(email()).get(0).payment().status());
+        assertEquals(1,stock());
+    }
+
 }

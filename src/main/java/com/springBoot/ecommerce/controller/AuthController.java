@@ -31,20 +31,18 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/auth")
+@lombok.RequiredArgsConstructor
 public class AuthController {
-    @Autowired
-    private JwtUtils jwtUtils;
+    private final com.springBoot.ecommerce.security.Sessions sessions;
+    private final AuthenticationManager authenticationManager;
+    private final PasswordEncoder encoder;
+    private final UserRepository userRepository;
+    private final RoleRepository roleRepository;
 
-    @Autowired
-    private AuthenticationManager authenticationManager;
-
-    @Autowired
-    PasswordEncoder encoder;
-
-    @Autowired
-    UserRepository userRepository;
-    @Autowired
-    RoleRepository roleRepository;
+    private void limit(jakarta.servlet.http.HttpServletRequest request,String action) {
+        if (!sessions.allow(request.getRemoteAddr(),action))
+            throw new org.springframework.web.server.ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS);
+    }
 
     @GetMapping("/csrf")
     public Map<String,String> csrf(org.springframework.security.web.csrf.CsrfToken token) {
@@ -52,7 +50,8 @@ public class AuthController {
     }
 
     @PostMapping("/signin")
-    public ResponseEntity<?> authenticateUser(@Valid @RequestBody LoginRequest loginRequest) {
+    public ResponseEntity<?> authenticateUser(@Valid @RequestBody LoginRequest loginRequest, jakarta.servlet.http.HttpServletRequest request) {
+        limit(request,"signin");
         Authentication authentication;
         try {
             authentication = authenticationManager
@@ -68,7 +67,7 @@ public class AuthController {
 
         UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
 
-        ResponseCookie jwtCookie = jwtUtils.generateJwtCookie(userDetails);
+        var cookies = sessions.login(userDetails.getUsername());
 
         List<String> roles = userDetails.getAuthorities().stream()
                 .map(item -> item.getAuthority())
@@ -77,12 +76,13 @@ public class AuthController {
         UserInfoResponse response = new UserInfoResponse(userDetails.getId(), userDetails.getUsername(), roles);
 
         return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE,
-                        jwtCookie.toString())
+                        cookies.access().toString(),cookies.refresh().toString())
                 .body(response);
     }
 
     @PostMapping("/signup")
-    public ResponseEntity<?> registerUser(@Valid @RequestBody SignupRequest signupRequest) {
+    public ResponseEntity<?> registerUser(@Valid @RequestBody SignupRequest signupRequest, jakarta.servlet.http.HttpServletRequest request) {
+        limit(request,"signup");
         if (userRepository.existsByUserName(signupRequest.getUsername())) {
             return ResponseEntity
                     .badRequest()
@@ -128,13 +128,21 @@ public class AuthController {
 
         }
 
-        @PostMapping("/signout")
-    public ResponseEntity<?> signoutUser(){
-        ResponseCookie cookie = jwtUtils.cleanCookie();
-            return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE,
-                            cookie.toString())
-                    .body(new MessageResponse("you've been signed out !"));
-
-        }
+    @PostMapping("/refresh")
+    public ResponseEntity<?> refresh(@CookieValue(name="shop_refresh",required=false) String raw,
+                                     jakarta.servlet.http.HttpServletRequest request) {
+        limit(request,"refresh");
+        var pair = sessions.rotate(raw);
+        if (pair.isEmpty()) return ResponseEntity.status(401).build();
+        return ResponseEntity.noContent().header(HttpHeaders.SET_COOKIE,pair.get().access().toString(),
+                pair.get().refresh().toString()).build();
     }
 
+    @PostMapping("/signout")
+    public ResponseEntity<?> signoutUser(@CookieValue(name="shop_refresh",required=false) String raw,
+                                          jakarta.servlet.http.HttpServletRequest request) {
+        var pair = sessions.logout(raw,(String)request.getAttribute("sessionId"));
+        return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE,pair.access().toString(),pair.refresh().toString())
+                .body(new MessageResponse("Signed out"));
+    }
+}

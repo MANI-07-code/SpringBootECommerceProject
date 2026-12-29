@@ -42,6 +42,7 @@ public class ProductServiceImpl implements ProductService{
     private String path;
 
     @Override
+    @com.springBoot.ecommerce.catalog.CatalogWrite
     public ProductDTO addProduct(Long categoryId, ProductDTO productDTO) {
 
         Category category = categoryRepository.findById(categoryId)
@@ -72,6 +73,7 @@ public class ProductServiceImpl implements ProductService{
     }
 
     @Override
+    @org.springframework.cache.annotation.Cacheable("getAllProducts")
     public ProductResponse getAllProducts(Integer pageNumber, Integer pageSize, String sortBy, String sortOrder){
 
         if (pageNumber < 0 || pageSize < 1 || pageSize > 100 || !java.util.Set.of("productId","productName","price","specialPrice","quantity","discount").contains(sortBy))
@@ -101,6 +103,7 @@ public class ProductServiceImpl implements ProductService{
     }
 
     @Override
+    @org.springframework.cache.annotation.Cacheable("getProductsByCategory")
     public ProductResponse getProductsByCategory(Long categoryId,Integer pageNumber, Integer pageSize, String sortBy, String sortOrder){
 
         Category category = categoryRepository.findById(categoryId)
@@ -134,6 +137,7 @@ public class ProductServiceImpl implements ProductService{
     }
 
     @Override
+    @org.springframework.cache.annotation.Cacheable("getProductsByKeyword")
     public ProductResponse getProductsByKeyword(String keyword,Integer pageNumber, Integer pageSize, String sortBy, String sortOrder) {
         if (pageNumber < 0 || pageSize < 1 || pageSize > 100 || !java.util.Set.of("productId","productName","price","specialPrice","quantity","discount").contains(sortBy))
             throw new APIException("Invalid pagination or sort field");
@@ -162,6 +166,7 @@ public class ProductServiceImpl implements ProductService{
     }
 
     @Override
+    @com.springBoot.ecommerce.catalog.CatalogWrite
     public ProductDTO updateProduct(ProductDTO productDTO, Long productId) {
 
         Product savedProduct = productRepository.findLockedByProductId(productId)
@@ -180,6 +185,7 @@ public class ProductServiceImpl implements ProductService{
     }
 
     @Override
+    @com.springBoot.ecommerce.catalog.CatalogWrite
     public ProductDTO deleteProduct(Long productId) {
         Product product = productRepository.findLockedByProductId(productId)
                 .orElseThrow(() -> new ResourceNotFoundException("Product","productId",productId));
@@ -189,6 +195,7 @@ public class ProductServiceImpl implements ProductService{
     }
 
     @Override
+    @com.springBoot.ecommerce.catalog.CatalogWrite
     public ProductDTO updateProductImage(Long productId, MultipartFile image) throws IOException {
         Product product = productRepository.findLockedByProductId(productId)
                 .orElseThrow(() -> new ResourceNotFoundException("Product","ProductId",productId));
@@ -220,5 +227,11 @@ public class ProductServiceImpl implements ProductService{
                 .setScale(2, java.math.RoundingMode.HALF_UP);
         if (net.signum() <= 0) throw new APIException("Price rounds to zero");
         product.setSpecialPrice(net);
+    }
+
+    @org.springframework.cache.annotation.Cacheable("product")
+    public ProductDTO detail(Long id) {
+        return modelMapper.map(productRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Product","productId",id)),ProductDTO.class);
     }
 }

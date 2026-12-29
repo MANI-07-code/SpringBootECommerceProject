@@ -28,6 +28,7 @@ public class CategoryServiceImple implements CategoryService{
     private ModelMapper modelMapper;
 
     @Override
+    @org.springframework.cache.annotation.Cacheable("getAllCategories")
     public CategoryResponse getAllCategories(Integer pageNumber , Integer pageSize,String sortBy,String sortOrder){
         if (pageNumber < 0 || pageSize < 1 || pageSize > 100 || !java.util.Set.of("categoryId","categoryName").contains(sortBy))
             throw new APIException("Invalid pagination or sort field");
@@ -54,7 +55,8 @@ public class CategoryServiceImple implements CategoryService{
     }
 
      @Override
-     public CategoryDTO createCategory(CategoryDTO categoryDTO){
+     @com.springBoot.ecommerce.catalog.CatalogWrite
+    public CategoryDTO createCategory(CategoryDTO categoryDTO){
         Category category = modelMapper.map(categoryDTO,Category.class);
         category.setCategoryId(null);
         Category savedCategoryFromDB = categoryRepository.findByCategoryName(category.getCategoryName());
@@ -68,6 +70,7 @@ public class CategoryServiceImple implements CategoryService{
      }
 
     @Override
+    @com.springBoot.ecommerce.catalog.CatalogWrite
     public CategoryDTO deleteCategory(Long categoryId){
 
         Category category = categoryRepository.findById(categoryId)
@@ -80,6 +83,7 @@ public class CategoryServiceImple implements CategoryService{
     }
 
     @Override
+    @com.springBoot.ecommerce.catalog.CatalogWrite
     public CategoryDTO updateCategory(CategoryDTO categoryDTO,Long categoryId) {
         Category category = modelMapper.map(categoryDTO,Category.class);
         category.setCategoryId(null);

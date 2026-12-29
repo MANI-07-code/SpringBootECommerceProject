@@ -18,13 +18,13 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 @Configuration
 @EnableWebSecurity
+@lombok.RequiredArgsConstructor
 public class WebSecurityConfig {
 
-    @Autowired
-    UserDetailsServiceImpl userDetailsService;
-
-    @Autowired
-    private AuthEntryPointJwt unauthorizedHandler;
+    private final UserDetailsServiceImpl userDetailsService;
+    private final AuthEntryPointJwt unauthorizedHandler;
+    private final JwtUtils jwtUtils;
+    private final Sessions sessions;
 
     @Bean
     
@@ -36,7 +36,7 @@ public class WebSecurityConfig {
 
     @Bean
     public AuthTokenFilter authenticationJwtTokenFilter(){
-        return new AuthTokenFilter();
+        return new AuthTokenFilter(jwtUtils,sessions,userDetailsService);
     }
 
     @Bean
@@ -65,7 +65,7 @@ public class WebSecurityConfig {
                         SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                     .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.ERROR).permitAll()
-                    .requestMatchers("/api/auth/csrf", "/api/auth/signin", "/api/auth/signup",
+                    .requestMatchers("/api/auth/csrf", "/api/auth/signin", "/api/auth/refresh", "/api/auth/signout", "/api/auth/signup",
                             "/api/payments/webhook", "/actuator/health").permitAll()
                     .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/public/**").permitAll()
                     .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/carts", "/api/addresses").hasRole("ADMIN")
