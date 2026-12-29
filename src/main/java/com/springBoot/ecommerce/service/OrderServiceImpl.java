@@ -61,7 +61,8 @@ public class OrderServiceImpl implements OrderService {
             String reference = UUID.randomUUID().toString();
             var link = links.create(reference,order.getTotalAmount());
             check(link, reference, order);
-            if (!"created".equals(link.status()) || link.short_url() == null)
+            if (!"created".equals(link.status()) || link.amount_paid() != 0
+                    || !validCheckoutUrl(link.short_url()))
                 throw new APIException("Payment link unavailable");
             payment.setReferenceId(reference);
             payment.setLinkId(link.id());
@@ -92,8 +93,19 @@ public class OrderServiceImpl implements OrderService {
         order.setTotalAmount(order.getTotalAmount().add(p.getSpecialPrice().multiply(BigDecimal.valueOf(count))));
     }
 
+    private boolean validCheckoutUrl(String value) {
+        if (value == null || value.length() > 255) return false;
+        try {
+            var uri = java.net.URI.create(value);
+            return "https".equalsIgnoreCase(uri.getScheme()) && uri.getHost() != null && uri.getUserInfo() == null;
+        } catch (IllegalArgumentException invalid) {
+            return false;
+        }
+    }
+
     private void check(PaymentLinks.Link link, String reference, Order order) {
-        if (link.id() == null || !reference.equals(link.reference_id()) || !"INR".equals(link.currency())
+        if (link == null || link.id() == null || !link.id().matches("plink_[A-Za-z0-9]+")
+                || link.status() == null || !reference.equals(link.reference_id()) || !"INR".equals(link.currency())
                 || link.amount() != PaymentLinks.paise(order.getTotalAmount()))
             throw new APIException("Payment details do not match");
     }

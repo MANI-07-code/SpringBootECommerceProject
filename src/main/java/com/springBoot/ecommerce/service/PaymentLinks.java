@@ -62,7 +62,7 @@ public class PaymentLinks {
     }
 
     public String verifiedLinkId(byte[] raw, String signature) {
-        if (webhookSecret.isBlank() || !signature.matches("[a-fA-F0-9]{64}"))
+        if (webhookSecret.isBlank() || signature == null || !signature.matches("[a-fA-F0-9]{64}"))
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         try {
             Mac mac = Mac.getInstance("HmacSHA256");
@@ -72,6 +72,12 @@ public class PaymentLinks {
         } catch (GeneralSecurityException e) {
             throw new IllegalStateException(e);
         }
-        return json.readTree(raw).at("/payload/payment_link/entity/id").asString("");
+        try {
+            String id = json.readTree(raw).at("/payload/payment_link/entity/id").asString("");
+            if (id.matches("plink_[A-Za-z0-9]+")) return id;
+        } catch (tools.jackson.core.JacksonException invalid) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid webhook JSON");
+        }
+        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Missing payment link");
     }
 }
