@@ -21,6 +21,9 @@ public class ProductController {
     @Autowired
     private ProductService productService;
 
+    @GetMapping("/public/products/{id}")
+    public ProductDTO detail(@PathVariable Long id) { return productService.detail(id); }
+
     @PostMapping("/admin/categories/{categoryId}/product")
     public ResponseEntity<ProductDTO> addProduct(@Valid @RequestBody ProductDTO product,
                                       @PathVariable Long categoryId){

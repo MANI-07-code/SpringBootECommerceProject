@@ -7,6 +7,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 
 public interface ProductService {
+    ProductDTO detail(Long id);
 
     ProductDTO addProduct(Long CategoryId, ProductDTO product);
 

@@ -23,6 +23,7 @@ public class OrderServiceImpl implements OrderService {
     private final PaymentRepository payments;
     private final PaymentLinks links;
 
+    @com.springBoot.ecommerce.catalog.CatalogWrite
     public OrderDTO placeOrder(String email, String method, OrderRequestDTO request, String key) {
         method = method.toUpperCase(Locale.ROOT);
         if (!Set.of("COD","RAZORPAY").contains(method) || !key.matches("[A-Za-z0-9_-]{1,80}"))
@@ -114,11 +115,13 @@ public class OrderServiceImpl implements OrderService {
         return orders.findByEmailOrderByOrderIdDesc(email).stream().map(this::view).toList();
     }
 
+    @com.springBoot.ecommerce.catalog.CatalogWrite
     public void webhook(String linkId) {
         Long id = orders.idByLink(linkId).orElseThrow(() -> new APIException("Unknown link"));
         reconcile(id,null);
     }
 
+    @com.springBoot.ecommerce.catalog.CatalogWrite
     public OrderDTO refresh(String email, Long id) {
         return view(reconcile(id,email));
     }
