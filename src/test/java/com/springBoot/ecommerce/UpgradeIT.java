@@ -8,8 +8,8 @@ import static org.junit.jupiter.api.Assertions.*;
 class UpgradeIT {
     @Test void upgradePopulatedVersionOne() throws Exception {
         String port = System.getenv("SHOP_TEST_PORT");
-        assertEquals("13391", port);
-        String url = "jdbc:mysql://127.0.0.1:13391/shop_upgrade?sslMode=REQUIRED";
+        assertTrue(java.util.Set.of("13391","13393").contains(port));
+        String url = "jdbc:mysql://127.0.0.1:"+port+"/shop_upgrade?sslMode=REQUIRED";
         String password = System.getenv("SHOP_TEST_PASSWORD");
         var config = Flyway.configure().dataSource(url, "shop_it", password);
         config.target("1").load().migrate();

@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.*;
 
-@SpringBootTest(properties={"shop.kafka=true","shop.topic=shop.it.orders.v1","shop.group=shop-it-v1","spring.kafka.bootstrap-servers=127.0.0.1:19091",
+@SpringBootTest(properties={"shop.kafka=true","shop.topic=shop.it.orders.v1","shop.group=shop-it-v1","spring.kafka.bootstrap-servers=127.0.0.1:${SHOP_KAFKA_PORT:19091}",
         "spring.kafka.listener.auto-startup=true"})
 @ActiveProfiles("test")
 class KafkaIT extends IsolatedDatabase {

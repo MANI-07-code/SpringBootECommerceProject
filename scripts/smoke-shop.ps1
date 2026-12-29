@@ -1,6 +1,7 @@
 # Run only on the dedicated shop-phase2 Compose stack. Creates one synthetic COD order.
 $ErrorActionPreference = 'Stop'
-$base = 'http://127.0.0.1:18091/api'
+$port = if ($env:SHOP_HTTP_PORT) { [int]$env:SHOP_HTTP_PORT } else { 18091 }
+$base = "http://127.0.0.1:$port/api"
 $session = New-Object Microsoft.PowerShell.Commands.WebRequestSession
 $name = 'it' + [guid]::NewGuid().ToString('N').Substring(0,10)
 function Invoke-ShopSql([string]$statement) {
