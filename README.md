@@ -21,6 +21,7 @@ On macOS or Linux use `sh mvnw test`. In IntelliJ, debug `ShopFlowTests.cartAndC
 3. Run these commands in PowerShell from the project directory.
 
 ~~~powershell
+$env:DDL_MODE = "update" # fresh schema only
 $env:DB_USER = "shop"
 $env:DB_PASSWORD = [System.Net.NetworkCredential]::new("", (Read-Host "DB password" -AsSecureString)).Password
 $key = New-Object byte[] 32
@@ -32,7 +33,7 @@ $env:COOKIE_SECURE = "false"
 .\mvnw.cmd spring-boot:run
 ~~~
 
-Use COOKIE_SECURE=false only for local HTTP. Default DB_URL is jdbc:mysql://localhost:3306/shop. Default DDL_MODE is update for learning on a new schema. Visit GET /actuator/health. The application creates role rows on startup. No administrator credentials are seeded.
+Use COOKIE_SECURE=false only for local HTTP. Default DB_URL is jdbc:mysql://localhost:3306/shop. Default DDL_MODE is validate. Set DDL_MODE=update only to initialize an empty development schema. Visit GET /actuator/health. The application creates role rows on startup. No administrator credentials are seeded.
 
 ## Try one order
 
