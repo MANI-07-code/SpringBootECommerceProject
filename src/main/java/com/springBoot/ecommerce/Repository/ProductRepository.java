@@ -18,5 +18,7 @@ public interface ProductRepository extends JpaRepository<Product,Long> {
 
     Page<Product> findByProductNameLikeIgnoreCase(String keyword, Pageable pageDetails);
 
+    boolean existsByCategoryAndProductName(Category category, String productName);
+
     Product findByProductName(String productName);
 }

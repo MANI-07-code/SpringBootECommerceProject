@@ -30,7 +30,8 @@ public class CategoryServiceImple implements CategoryService{
     @Override
     @org.springframework.cache.annotation.Cacheable("getAllCategories")
     public CategoryResponse getAllCategories(Integer pageNumber , Integer pageSize,String sortBy,String sortOrder){
-        if (pageNumber < 0 || pageSize < 1 || pageSize > 100 || !java.util.Set.of("categoryId","categoryName").contains(sortBy))
+        if (pageNumber < 0 || pageSize < 1 || pageSize > 100 || (long)pageNumber * pageSize > Integer.MAX_VALUE
+                || !(sortOrder.equalsIgnoreCase("asc") || sortOrder.equalsIgnoreCase("desc")) || !java.util.Set.of("categoryId","categoryName").contains(sortBy))
             throw new APIException("Invalid pagination or sort field");
         Sort sortByAndOrder = sortOrder.equalsIgnoreCase("asc")
                 ? Sort.by(sortBy).ascending()
@@ -85,13 +86,10 @@ public class CategoryServiceImple implements CategoryService{
     @Override
     @com.springBoot.ecommerce.catalog.CatalogWrite
     public CategoryDTO updateCategory(CategoryDTO categoryDTO,Long categoryId) {
-        Category category = modelMapper.map(categoryDTO,Category.class);
-        category.setCategoryId(null);
-
         Category savedCategory = categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new ResourceNotFoundException("category","categoryId",categoryId));
-        category.setCategoryId(categoryId);
-        savedCategory = categoryRepository.save(category);
+        savedCategory.setCategoryName(categoryDTO.getCategoryName());
+        categoryRepository.save(savedCategory);
         return modelMapper.map(savedCategory,CategoryDTO.class);
 
     }

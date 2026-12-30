@@ -48,16 +48,7 @@ public class ProductServiceImpl implements ProductService{
         Category category = categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new ResourceNotFoundException("Category", "categoryId", categoryId));
 
-        boolean isProductNotPresent = true;
-        List<Product> products = category.getProducts();
-        for (Product product : products) {
-            if (product.getProductName().equals(productDTO.getProductName())) {
-                isProductNotPresent = false;
-                break;
-            }
-        }
-
-        if (isProductNotPresent) {
+        if (!productRepository.existsByCategoryAndProductName(category,productDTO.getProductName())) {
             Product product = modelMapper.map(productDTO, Product.class);
             product.setProductId(null);
             product.setUser(auth.loggedInUser());
@@ -76,12 +67,7 @@ public class ProductServiceImpl implements ProductService{
     @org.springframework.cache.annotation.Cacheable("getAllProducts")
     public ProductResponse getAllProducts(Integer pageNumber, Integer pageSize, String sortBy, String sortOrder){
 
-        if (pageNumber < 0 || pageSize < 1 || pageSize > 100 || !java.util.Set.of("productId","productName","price","specialPrice","quantity","discount").contains(sortBy))
-            throw new APIException("Invalid pagination or sort field");
-        Sort sortByAndOrder = sortOrder.equalsIgnoreCase("asc")
-                ? Sort.by(sortBy).ascending()
-                : Sort.by(sortBy).descending();
-        Pageable pageDetails = PageRequest.of(pageNumber,pageSize,sortByAndOrder);
+        Pageable pageDetails = page(pageNumber,pageSize,sortBy,sortOrder);
         Page<Product> pageProducts = productRepository.findAll(pageDetails);
 
         List<Product> products = pageProducts.getContent();
@@ -109,12 +95,7 @@ public class ProductServiceImpl implements ProductService{
         Category category = categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new ResourceNotFoundException("Category","categoryId",categoryId));
 
-        if (pageNumber < 0 || pageSize < 1 || pageSize > 100 || !java.util.Set.of("productId","productName","price","specialPrice","quantity","discount").contains(sortBy))
-            throw new APIException("Invalid pagination or sort field");
-        Sort sortByAndOrder = sortOrder.equalsIgnoreCase("asc")
-                ? Sort.by(sortBy).ascending()
-                : Sort.by(sortBy).descending();
-        Pageable pageDetails = PageRequest.of(pageNumber,pageSize,sortByAndOrder);
+        Pageable pageDetails = page(pageNumber,pageSize,sortBy,sortOrder);
         Page<Product> pageProducts = productRepository.findByCategory(category,pageDetails);
 
         List<Product> productList = pageProducts.getContent();
@@ -139,12 +120,7 @@ public class ProductServiceImpl implements ProductService{
     @Override
     @org.springframework.cache.annotation.Cacheable("getProductsByKeyword")
     public ProductResponse getProductsByKeyword(String keyword,Integer pageNumber, Integer pageSize, String sortBy, String sortOrder) {
-        if (pageNumber < 0 || pageSize < 1 || pageSize > 100 || !java.util.Set.of("productId","productName","price","specialPrice","quantity","discount").contains(sortBy))
-            throw new APIException("Invalid pagination or sort field");
-        Sort sortByAndOrder = sortOrder.equalsIgnoreCase("asc")
-                ? Sort.by(sortBy).ascending()
-                : Sort.by(sortBy).descending();
-        Pageable pageDetails = PageRequest.of(pageNumber,pageSize,sortByAndOrder);
+        Pageable pageDetails = page(pageNumber,pageSize,sortBy,sortOrder);
         Page<Product> pageProducts = productRepository.findByProductNameLikeIgnoreCase("%"+keyword+"%",pageDetails);
 
         List<Product> productList = pageProducts.getContent();
@@ -205,6 +181,15 @@ public class ProductServiceImpl implements ProductService{
         product.setImage(fileName);
         Product updatedProduct = productRepository.save(product);
         return modelMapper.map(updatedProduct,ProductDTO.class);
+    }
+
+    private Pageable page(int number, int size, String field, String direction) {
+        if (number < 0 || size < 1 || size > 100 || (long)number * size > Integer.MAX_VALUE
+                || !java.util.Set.of("productId","productName","price","specialPrice","quantity","discount").contains(field)
+                || !("asc".equalsIgnoreCase(direction) || "desc".equalsIgnoreCase(direction)))
+            throw new APIException("Invalid pagination or sort");
+        Sort sort = Sort.by(Sort.Direction.fromString(direction),field);
+        return PageRequest.of(number,size,field.equals("productId") ? sort : sort.and(Sort.by("productId")));
     }
 
     private void authorize(Product product) {

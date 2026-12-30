@@ -16,6 +16,11 @@ public class FulfilmentController {
     private final AuthUtil auth;
     private final PaymentLinks links;
 
+    @GetMapping
+    public OrderDTO details(@PathVariable long id) {
+        return tx.lookup(id,auth.loggedInEmail()).order();
+    }
+
     @PostMapping("/status/{target}")
     public String advance(@PathVariable long id,@PathVariable String target) {
         return lifecycle.advance(id,target);

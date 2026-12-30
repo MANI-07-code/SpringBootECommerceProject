@@ -118,6 +118,58 @@ class ShopFlowTests extends IsolatedDatabase {
         mvc.perform(get("/api/auth/username").cookie(session)).andExpect(status().isUnauthorized());
     }
 
+    @Test void adminCanManageAnUnreferencedCatalog() throws Exception {
+        String label = "edit"+name;
+        long category = postAs("admin","/public/categories",json.writeValueAsString(Map.of("categoryName",label)),201)
+                .get("categoryId").asLong();
+        mvc.perform(put("/api/public/categories/"+category).with(user("admin").roles("ADMIN")).with(csrfHeader())
+                .contentType("application/json").content(json.writeValueAsString(Map.of("categoryName",label+"2"))))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.categoryName").value(label+"2"));
+        var item = new HashMap<String,Object>(Map.of("productName",label,"description","Desk lamp",
+                "quantity",3,"price",250,"discount",10));
+        long id = postAs("admin","/admin/categories/"+category+"/product",json.writeValueAsString(item),201)
+                .get("productId").asLong();
+        item.put("price",200);
+        mvc.perform(put("/api/admin/products/"+id).with(user("admin").roles("ADMIN")).with(csrfHeader())
+                .contentType("application/json").content(json.writeValueAsString(item)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.specialPrice").value(180.0));
+        mvc.perform(get("/api/public/categories/"+category+"/products"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.content[0].productId").value(id));
+        for (String path : List.of("products/"+id,"categories/"+category)) {
+            mvc.perform(delete("/api/admin/"+path).with(user("admin").roles("ADMIN")).with(csrfHeader()))
+                    .andExpect(status().isOk());
+        }
+        assertFalse(products.existsById(id));
+    }
+
+    @Test void catalogAndOwnedOrderDetails() throws Exception {
+        for (String url : List.of("/api/public/products","/api/public/categories"))
+            mvc.perform(get(url).param("sortOrder","invalid")).andExpect(status().isBadRequest());
+        mvc.perform(get("/api/public/products/keyword/Notebook").param("pageSize","1")
+                .param("sortBy","price").param("sortOrder","asc"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.content.length()").value(1));
+        add(name);
+        var placed = orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"details");
+        var url = "/api/orders/"+placed.orderId();
+        mvc.perform(get(url).with(user(name))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalAmount").value(179.99));
+        mvc.perform(get(url).with(user("admin"))).andExpect(status().isBadRequest());
+    }
+
+    @Test void rejectTruncatedImageAndStripTrailingData(@org.junit.jupiter.api.io.TempDir java.nio.file.Path dir) throws Exception {
+        var service = new FileServiceImpl();
+        var output = new java.io.ByteArrayOutputStream();
+        javax.imageio.ImageIO.write(new java.awt.image.BufferedImage(4,4,1),"png",output);
+        byte[] png = output.toByteArray();
+        var bad = new org.springframework.mock.web.MockMultipartFile("image","bad.png","image/png",Arrays.copyOf(png,12));
+        assertThrows(APIException.class, () -> service.uploadImage(dir.toString(),bad));
+        output.write(new byte[500]);
+        var good = new org.springframework.mock.web.MockMultipartFile("image","good.png","image/png",output.toByteArray());
+        var stored = dir.resolve(service.uploadImage(dir.toString(),good));
+        assertTrue(java.nio.file.Files.size(stored) < output.size());
+        assertEquals(4,javax.imageio.ImageIO.read(stored.toFile()).getWidth());
+    }
+
     @Test void ownAddressOnly() throws Exception {
         mvc.perform(get("/api/address/"+address).with(user("admin"))).andExpect(status().isNotFound());
         mvc.perform(get("/api/user/addresses").with(user(name))).andExpect(status().isOk());
