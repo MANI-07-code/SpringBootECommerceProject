@@ -23,6 +23,8 @@ public class OrderItem {
     private Order order;
 
     private Long sellerSnapshot;
+    // Older snapshots may be V6 backfills. Only new checkouts can attest provenance.
+    private boolean sellerVerified;
     private Integer quantity;
     private String productName;
     private java.math.BigDecimal discount;

@@ -22,6 +22,7 @@ public class OrderTransactions {
     private final ProductRepository products;
     private final OrderRepository orders;
     private final PaymentRepository payments;
+    private final RefundPolicy refundPolicy;
     private final org.springframework.jdbc.core.JdbcTemplate db;
     public record Reservation(OrderDTO order,String createReference) {}
     public record Lookup(OrderDTO order,String reference) {}
@@ -90,6 +91,7 @@ public class OrderTransactions {
         line.setOrder(order);
         line.setProduct(p);
         line.setSellerSnapshot(p.getUser()==null ? null : p.getUser().getUserId());
+        line.setSellerVerified(line.getSellerSnapshot()!=null);
         line.setProductName(p.getProductName());
         line.setOrderedProductPrice(p.getSpecialPrice());
         line.setDiscount(p.getDiscount());
@@ -110,7 +112,7 @@ public class OrderTransactions {
 
     private void check(PaymentLinks.Link link, String reference, Order order) {
         if (link == null || link.id() == null || !link.id().matches("plink_[A-Za-z0-9]+")
-                || link.status() == null || !reference.equals(link.reference_id()) || !"INR".equals(link.currency())
+                || link.status() == null || reference == null || reference.isBlank() || !reference.equals(link.reference_id()) || !"INR".equals(link.currency())
                 || link.amount() != PaymentLinks.paise(order.getTotalAmount()))
             throw new APIException("Payment details do not match");
     }
@@ -147,7 +149,7 @@ public class OrderTransactions {
         if ("paid".equals(link.status()) && link.amount_paid() == link.amount()) {
             order.setOrderStatus("CONFIRMED");
             pay.setPgStatus("PAID");
-            db.update("update payment_intent set provider_payment=? where order_id=?",link.paymentId(),id);
+            refundPolicy.recordCapture(order,link);
             journal.emit(id,PaymentCompleted);
             journal.record(order,"provider",OrderConfirmed);
         } else if (Set.of("expired","cancelled").contains(link.status()) && link.amount_paid() == 0) {

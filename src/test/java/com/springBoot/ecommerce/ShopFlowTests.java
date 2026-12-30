@@ -508,6 +508,84 @@ class ShopFlowTests extends IsolatedDatabase {
     }
 
 
+    private long confirmedRazorpay(boolean captured) throws Exception {
+        var order = pending();
+        var settlements = captured ? List.of(new PaymentLinks.Settlement("pay_A"+product,17999,"captured"))
+                : List.<PaymentLinks.Settlement>of();
+        String ref = reference();
+        when(links.fetch(order.payment().linkId())).thenReturn(new PaymentLinks.Link(order.payment().linkId(),
+                "https://example.org",ref,"INR",17999,17999,"paid",settlements));
+        orders.webhook(order.payment().linkId());
+        return order.orderId();
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(strings={"missingIntent","missingCapture","incompleteReference","amount","method","mismatchedCapture"})
+    void unsafePaymentRequiresReview(String fault) throws Exception {
+        long id = confirmedRazorpay(!fault.equals("missingCapture"));
+        String updatePayment = " where payment_id=(select payment_id from orders where order_id=?)";
+        switch (fault) {
+            case "missingIntent" -> db.update("delete from payment_intent where order_id=?",id);
+            case "incompleteReference" -> db.update("update payments set reference_id=null"+updatePayment,id);
+            case "amount" -> db.update("update payment_intent set amount=1 where order_id=?",id);
+            case "method" -> db.update("update payments set payment_method='COD'"+updatePayment,id);
+            case "mismatchedCapture" -> db.update("update payment_intent set provider_payment='pay_other' where order_id=?",id);
+        }
+        for (int i=0;i<2;i++) postAs(name,"/orders/"+id+"/cancel","",200);
+        refunds.process();
+        assertEquals(1,stock());
+        assertEquals("MANUAL",db.queryForObject("select state from refund_request where order_id=?",String.class,id));
+        assertEquals("UNVERIFIED_PAYMENT",db.queryForObject("select action_code from reconciliation_audit where order_id=? order by seq desc limit 1",String.class,id));
+        verify(links,never()).refund(any(),any(),anyLong(),anyBoolean());
+    }
+
+    @Test void missingIntentAfterClaimSchedulingDoesNotStrandRefund() throws Exception {
+        long id = confirmedRazorpay(true);
+        postAs(name,"/orders/"+id+"/cancel","",200);
+        db.update("delete from payment_intent where order_id=?",id);
+        refunds.process();
+        assertEquals("MANUAL",db.queryForObject("select state from refund_request where order_id=?",String.class,id));
+        verify(links,never()).refund(any(),any(),anyLong(),anyBoolean());
+    }
+
+    @Test void previousRefundOrDispatchCannotStartAnotherTransfer() throws Exception {
+        long id = confirmedRazorpay(true);
+        postAs(name,"/orders/"+id+"/cancel","",200);
+        db.update("update capture_evidence set dispatched=true where order_id=?",id);
+        refunds.process();
+        assertEquals("MANUAL",db.queryForObject("select state from refund_request where order_id=?",String.class,id));
+        db.update("update refund_request set state='COMPLETED' where order_id=?",id);
+        db.update("update payments set pg_status='REFUNDED' where payment_id=(select payment_id from orders where order_id=?)",id);
+        postAs(name,"/orders/"+id+"/cancel","",200);
+        refunds.process();
+        verify(links,never()).refund(any(),any(),anyLong(),anyBoolean());
+        assertEquals("COMPLETED",db.queryForObject("select state from refund_request where order_id=?",String.class,id));
+        assertEquals(1,stock());
+    }
+
+    @Test void onlyCheckoutSellerRetainsFulfilmentAfterTransfer() throws Exception {
+        add(name);
+        long id = orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"transfer").orderId();
+        db.update("update products set seller_id=? where product_id=?",users.findByUserName(name).orElseThrow().getUserId(),product);
+        String path = "/api/orders/"+id+"/status/PROCESSING";
+        mvc.perform(post(path).with(user(name).roles("SELLER")).with(csrfHeader())).andExpect(status().isForbidden());
+        mvc.perform(post(path).with(user("admin").roles("SELLER")).with(csrfHeader())).andExpect(status().isOk());
+    }
+
+    @Test void legacyLineNeedsAdminEvenWhenSnapshotMatches() throws Exception {
+        add(name);
+        long id = orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"legacy").orderId();
+        db.update("update order_items set seller_verified=false where order_id=?",id);
+        String path = "/api/orders/"+id+"/status/PROCESSING";
+        mvc.perform(post(path).with(user("admin").roles("SELLER")).with(csrfHeader())).andExpect(status().isForbidden());
+        String list = "/api/admin/reconciliation?after="+(id-1);
+        mvc.perform(get(list).with(user(name).roles("SELLER"))).andExpect(status().isForbidden());
+        mvc.perform(get(list).with(user(name))).andExpect(status().isForbidden());
+        mvc.perform(get(list).with(user("admin").roles("ADMIN"))).andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].orderId").value(id)).andExpect(jsonPath("$[0].sellerReview").value(true));
+        mvc.perform(post(path).with(user("admin").roles("ADMIN")).with(csrfHeader())).andExpect(status().isOk());
+    }
+
     @Test void mixedSellersRequireAdmin() throws Exception {
         add(name);
         long category = postAs("admin","/public/categories","{\"categoryName\":\"more"+name+"\"}",201)

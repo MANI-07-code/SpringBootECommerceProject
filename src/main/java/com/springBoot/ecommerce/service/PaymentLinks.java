@@ -27,7 +27,7 @@ public class PaymentLinks {
         public String paymentId() {
             if (payments==null || payments.size()!=1) return null;
             var item = payments.get(0);
-            return item.amount()==amount && "captured".equals(item.status()) ? item.payment_id() : null;
+            return item!=null && item.amount()==amount && "captured".equals(item.status()) ? item.payment_id() : null;
         }
     }
     @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown=true)
@@ -73,9 +73,10 @@ public class PaymentLinks {
         if (payment==null || !payment.matches("pay_[A-Za-z0-9]+")) throw new APIException("Missing payment");
         String path = "payments/"+payment+"/refund";
         if (first) return request(path,json.writeValueAsString(Map.of("amount",amount,"receipt",receipt)),Refund.class);
-        return request(path+"s",null,Refunds.class).items().stream()
-                .filter(item -> receipt.equals(item.receipt())).findFirst()
-                .orElseThrow(() -> new APIException("Refund unresolved"));
+        var matches = request(path+"s",null,Refunds.class).items().stream()
+                .filter(item -> receipt.equals(item.receipt())).toList();
+        if (matches.size()!=1) throw new APIException("Refund unresolved");
+        return matches.get(0);
     }
 
     public static long paise(BigDecimal total) {

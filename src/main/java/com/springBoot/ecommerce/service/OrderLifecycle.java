@@ -23,6 +23,7 @@ public class OrderLifecycle {
     private final OrderTransactions tx;
     private final AuthUtil auth;
     private final Journal journal;
+    private final RefundPolicy refundPolicy;
     private final JdbcTemplate db;
     private static final Map<String,String> NEXT = Map.of("CONFIRMED","PROCESSING","PROCESSING","SHIPPED","SHIPPED","DELIVERED");
 
@@ -39,7 +40,7 @@ public class OrderLifecycle {
         var order = lock(id);
         Long actor = auth.loggedInUserId();
         if (!role("ADMIN") && (!role("SELLER") || order.getOrderItems().isEmpty() ||
-                order.getOrderItems().stream().anyMatch(i -> !actor.equals(i.getSellerSnapshot()))))
+                order.getOrderItems().stream().anyMatch(i -> !i.isSellerVerified() || !actor.equals(i.getSellerSnapshot()))))
             throw new AccessDeniedException("Order unavailable");
         if (!target.equals(NEXT.get(order.getOrderStatus()))) throw new APIException("Invalid order transition");
         order.setOrderStatus(target);
@@ -63,9 +64,12 @@ public class OrderLifecycle {
             // One full refund per order. Never accept an amount from a customer.
             if (db.queryForObject("select count(*) from refund_request where order_id=?",Integer.class,id)>0)
                 throw new APIException("Already refunded or requested");
-            db.update("insert into refund_request(order_id,receipt,amount,state,due,attempts) values(?,?,?,'REQUESTED',0,0)",
-                    id,UUID.randomUUID().toString(),order.getTotalAmount());
-            order.getPayment().setPgStatus("REFUND_PENDING");
+            boolean verified = refundPolicy.verifiedPayment(order,order.getTotalAmount()) != null;
+            // A local receipt identifies this request, never a payment at the provider.
+            db.update("insert into refund_request(order_id,receipt,amount,state,due,attempts) values(?,?,?,?,0,0)",
+                    id,UUID.randomUUID().toString(),order.getTotalAmount(),verified ? "REQUESTED" : "MANUAL");
+            refundPolicy.audit(id,verified ? "REFUND_REQUESTED" : "UNVERIFIED_PAYMENT");
+            order.getPayment().setPgStatus(verified ? "REFUND_PENDING" : "REFUND_REVIEW");
         } else if ("DUE".equals(order.getPayment().getPgStatus())) order.getPayment().setPgStatus("VOID");
         else throw new APIException("Payment needs review");
         tx.restore(order);
