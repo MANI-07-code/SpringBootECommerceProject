@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Stop'
 $port = if ($env:SHOP_HTTP_PORT) { [int]$env:SHOP_HTTP_PORT } else { 18094 }
 $base = "http://127.0.0.1:$port/api"
-if ($port -ne 18094 -or $env:COMPOSE_PROJECT_NAME -ne 'shop-phase3') { throw 'Use only the Phase 3 Compose project' }
+if ($port -ne 18094 -or $env:COMPOSE_PROJECT_NAME -notin @('shop-phase3','shop-phase3b')) { throw 'Use only the Phase 3 Compose project' }
 $session = New-Object Microsoft.PowerShell.Commands.WebRequestSession
 $name = 'it' + [guid]::NewGuid().ToString('N').Substring(0,10)
 function Invoke-ShopSql([string]$statement) {
