@@ -1,6 +1,6 @@
 # Spring Boot E-Commerce API
 
-A Java 17, Spring Boot 4.1.1 and MySQL backend. Shoppers can browse products, maintain an address book and cart, and place orders using cash on delivery or Razorpay **test** payment links. Sellers manage their own products. Administrators manage categories and can inspect carts and addresses.
+A Java 17, Spring Boot 4.1.4 and MySQL backend. Shoppers can browse products, maintain an address book and cart, and place orders using cash on delivery or Razorpay **test** payment links. Sellers manage their own products. Administrators manage categories and can inspect carts and addresses.
 
 This branch completes the existing API. There is no storefront or live payment processing.
 
@@ -16,28 +16,18 @@ On macOS or Linux use `sh mvnw test`. In IntelliJ, debug `ShopFlowTests.cartAndC
 
 ## Run locally on Windows
 
-1. Create an empty MySQL database named `shop` and grant a local application account access to that database. Use a fresh schema because IDs, monetary columns and payment mappings changed. Do not apply Hibernate update to your old data. Back it up and plan a separate migration.
-2. Replace all credentials exposed in previous Git history. The application expects a fresh Base64 JWT signing key. The snippet sets process-local values and asks for your database password.
-3. Run these commands in PowerShell from the project directory.
+Start with the [security setup guide](SECURITY_SETUP_GUIDE.md). From the project root in PowerShell 7, use a fresh session without database, provider or Spring overrides.
 
 ~~~powershell
-$env:DDL_MODE = "update" # fresh schema only
-$env:DB_USER = "shop"
-$env:DB_PASSWORD = [System.Net.NetworkCredential]::new("", (Read-Host "DB password" -AsSecureString)).Password
-$key = New-Object byte[] 32
-$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
-$rng.GetBytes($key)
-$rng.Dispose()
-$env:JWT_SECRET = [Convert]::ToBase64String($key)
-$env:COOKIE_SECURE = "false"
-.\mvnw.cmd spring-boot:run
+pwsh -NoProfile -File scripts/check-local-environment.ps1
+pwsh -NoProfile -File scripts/test-mysql.ps1 -Practice
 ~~~
 
-Use COOKIE_SECURE=false only for local HTTP. Default DB_URL is jdbc:mysql://localhost:3306/shop. Default DDL_MODE is validate. Set DDL_MODE=update only to initialize an empty development schema. Visit GET /actuator/health. The application creates role rows on startup. No administrator credentials are seeded.
+Use the temporary URL printed by the runner. Press Enter to finish. For a persistent local installation, follow chapters 16–18. The launcher binds to loopback and validates the dedicated schema. Do not run historical setup snippets against existing data.
 
 ## Try one order
 
-Use Postman with cookies enabled and the same host throughout. Start at http://localhost:8080. Before each POST, PUT or DELETE, GET /api/auth/csrf. Retain cookies and set the header named by `header` to the returned `token`. JSON requests use Content-Type application/json.
+Use Postman with cookies enabled and the same host throughout. Start at http://127.0.0.1:8080 for the persistent launcher or the printed practice URL. Before each POST, PUT or DELETE, GET /api/auth/csrf. Retain cookies and set the header named by `header` to the returned `token`. JSON requests use Content-Type application/json.
 
 1. POST /api/auth/signup with username, email and password. Public signup always assigns ROLE_USER.
 2. In your local database only, grant an administrator role to a verified demo account, replacing the example email below. Sign in using POST /api/auth/signin with username and password.
