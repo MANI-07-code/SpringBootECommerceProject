@@ -41,6 +41,7 @@ jobs:
       - name: Start isolated infrastructure
         run: |
           docker compose --profile app config --quiet
+          docker compose build mysql redis kafka
           docker compose up -d --wait --wait-timeout 240 mysql redis kafka
       - name: Redis and Kafka delivery
         env:
@@ -64,20 +65,20 @@ jobs:
           docker compose --profile app up --build -d --wait --wait-timeout 240
           curl -fsS http://127.0.0.1:18094/actuator/health
           pwsh -NoProfile -File scripts/smoke-shop.ps1
-      - name: Scan running application and migration images
+      - name: Scan all five Compose images
         run: |
           set -euo pipefail
           mkdir -p image-reports
           failed=0
-          for service in app migrate; do
+          for service in app migrate redis kafka mysql; do
             container=$(docker compose --profile app ps -aq "$service")
             image=$(docker inspect --format '{{.Image}}' "$container")
             echo "Scanning $service $image"
             docker image save "$image" -o "$RUNNER_TEMP/shop.tar"
             docker run --rm -v "$RUNNER_TEMP/shop.tar:/shop.tar:ro" -v shop-trivy:/root/.cache \
               aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
-              image --input /shop.tar --scanners vuln --no-progress --list-all-pkgs --format json > "image-reports/$service.json"
-            python3 scripts/check_image.py "image-reports/$service.json" || failed=1
+              image --timeout 12m --input /shop.tar --scanners vuln --no-progress --list-all-pkgs --format json > "image-reports/$service.json"
+            python3 scripts/check_image.py "image-reports/$service.json" "$service" || failed=1
           done
           exit "$failed"
       - uses: actions/upload-artifact@v4

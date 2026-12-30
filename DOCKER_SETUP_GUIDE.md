@@ -23,6 +23,8 @@ The helper creates missing DPAPI files under %LOCALAPPDATA%\SpringBootECommerceP
 | Spring Boot | 18094 | app:18091, shopimages |
 | Migration job | none | exits 0 after Flyway validation |
 
+Use current Docker Compose v2 with inline Dockerfile support. Build on a trusted network with access to Alpine and Oracle Linux package repositories. The infrastructure builds pin upstream image digests and update OS packages without replacing the database server. The derived MySQL image runs as mysql and omits MySQL Shell and gosu. The mysql and mysqladmin clients remain available. Redis and Kafka run as redis and appuser. Use fresh volumes with matching ownership and avoid changing permissions on existing data. To refresh cached OS packages, rebuild with docker compose --profile app build --no-cache and rescan before use.
+
 The app runs as UID 10001. The build context permits only the packaged jar. MySQL starts first. The migration job uses shop_it on shop_app and must exit successfully. The application waits for MySQL, Redis, Kafka and that exit. Its shop_runtime identity requires SSL and has only SELECT, INSERT, UPDATE and DELETE on shop_app. The integration identity can also manage shop_test and both shop_upgrade and shop_v6. Infrastructure is loopback-bound, with plaintext Kafka and no Redis authentication. Use a trusted machine. The stack is not a production security boundary.
 
 ## Smoke and shutdown

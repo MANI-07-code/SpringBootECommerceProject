@@ -1,7 +1,14 @@
 name: shop-phase3
 services:
   mysql:
-    image: mysql:8.0
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM mysql:8.0@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
+        # The server package provides mysql and mysqladmin. Start unprivileged.
+        RUN rpm -e mysql-shell && rm /usr/local/bin/gosu && \
+            microdnf --disablerepo='mysql*' --setopt=install_weak_deps=0 upgrade -y && microdnf clean all
+        USER mysql
     environment:
       MYSQL_ROOT_PASSWORD: ${SHOP_ROOT_PASSWORD:?set disposable root password}
       SHOP_RUNTIME_PASSWORD: ${SHOP_RUNTIME_PASSWORD:?missing runtime password}
@@ -17,7 +24,12 @@ services:
       timeout: 3s
       retries: 40
   redis:
-    image: redis:8.8-alpine
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM redis:8.8-alpine@sha256:4b830f6ad71812b89ad3b7763b41db50258020b466deed3be33cfd60b40a0180
+        RUN apk upgrade --no-cache
+        USER redis
     command: ["redis-server","--maxmemory","96mb","--maxmemory-policy","allkeys-lru"]
     ports: ["127.0.0.1:${SHOP_REDIS_PORT:-16394}:6379"]
     mem_limit: 160m
@@ -27,7 +39,13 @@ services:
       timeout: 3s
       retries: 20
   kafka:
-    image: apache/kafka:4.3.2
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM apache/kafka:4.3.2@sha256:852a0d49fc4e656b022e7f23785411802c9a088c78a7c5e39f33969de9c227a7
+        USER root
+        RUN apk upgrade --no-cache
+        USER appuser
     mem_limit: 896m
     ports: ["127.0.0.1:${SHOP_KAFKA_PORT:-19094}:19091"]
     environment:
