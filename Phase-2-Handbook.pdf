@@ -1,0 +1,5673 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+/Title (Phase 2 \174 Advanced backend engineering and security verification)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 20
+/Kids [ 4 0 R 10 0 R 14 0 R 18 0 R 22 0 R 26 0 R 30 0 R 34 0 R 38 0 R 42 0 R 46 0 R 50 0 R 54 0 R 58 0 R 62 0 R 67 0 R 71 0 R 75 0 R 79 0 R 84 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+/Outlines 91 0 R
+>>
+endobj
+4 0 obj
+<<
+/Contents 5 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font 6 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+5 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ]
+/Length 705
+>>
+stream
+Gatn#9lldX&;KZOMESDI6]_j$5*FE0>pl1"Ahqi1.YL.j_BWQ'r9q7\E5T&#)ok8)h3GeEm]us,#]L>j70@M#_q?=:66S"50V:X["d@a5K,CcpI$2j4NPVN1Xr!]#bb#h-)Fs#Wh@H`mCFQ%W>nd2)"ff'[S0(pC1Xt"DL@FWEo#1-p1o4U`rn*L$ZB0aJ/5&<\&5*Z4ZmW\4dR,ep8K'kN^q8q!lh!#):.8AX0\;`#o;/V>ik0-?a[Or@;@@cFgBT1=pQ.U)IUX"r>r\ESU+E1#W1WKP),lkW.lLW==hkP#*i1>mY8G6@<Kq5q.4J!5"0qm5Lk)J&"NpFO`t4Y?!O\h?<FKZfh\%V+JYk$M2:q%l>?BYZ0InFp_7KQkAS"/ZM;e.A_EE1e8;AXH"sO1(;%<+5m%uA"m+]\d_Up_(+Fe5S`h?Cgr:j'IEUZW]Jp4kF(F'JCK!.57`"oj4@/fO#3mH34MlspD#9nrf%N2$#5UO\udj's$N>XAkq$7=1<u\-JYZPu-m%dlhE%OLoedhk[A(h$Sk]gJRV[b\64n)3V>"I1Dh0&oo^25QIT]Na;X1C1s#I<?mB>s'D=K22i!d4]^YAo>q6<OV4hUrLJ9;udlLb%7l]rC'+'H5(p00_Su8J"6/gZ1;cZhX_HTJ/?/iCe?\g#.LjfAFiNofU![I%8Ieo3$5sb6F5_pCm!RMCS~>
+endstream
+endobj
+6 0 obj
+<<
+/F1 7 0 R
+/F2 8 0 R
+/F3 9 0 R
+>>
+endobj
+7 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+8 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+9 0 obj
+<<
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+/Name /F3
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+10 0 obj
+<<
+/Contents 11 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font <<
+/F1 7 0 R
+/F1-0 12 0 R
+/F2 8 0 R
+/F2-0 13 0 R
+/F3 9 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+11 0 obj
+<<
+/Length 6243
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.066667 .172549 .266667 rg
+n
+0 740 m
+595 740 l
+595 740 595 740 595 740 c
+595 842 l
+595 842 595 842 595 842 c
+0 842 l
+0 842 0 842 0 842 c
+0 740 l
+0 740 0 740 0 740 c
+h
+f*
+.588235 .92549 .843137 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 42 805 Tm (ENGINEERING HANDBOOK      /      CONTENTS) Tj T* ET
+1 1 1 rg
+BT /F2 23 Tf 27.6 TL ET
+BT 1 0 0 1 42 763 Tm (Reading guide) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 43 685 Tm (01) Tj T* ET
+.066667 .172549 .266667 rg
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 81 685 Tm (A modular shop in one process) Tj T* ET
+.317647 .407843 .47451 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 525 685 Tm (04) Tj T* ET
+.882353 .921569 .92549 RG
+1 w
+n 42 672 m 553 672 l S
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 43 647 Tm (02) Tj T* ET
+.066667 .172549 .266667 rg
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 81 647 Tm (Versioned database changes) Tj T* ET
+.317647 .407843 .47451 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 525 647 Tm (05) Tj T* ET
+.882353 .921569 .92549 RG
+1 w
+n 42 634 m 553 634 l S
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 43 609 Tm (03) Tj T* ET
+.066667 .172549 .266667 rg
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 81 609 Tm (Cache-aside catalog) Tj T* ET
+.317647 .407843 .47451 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 525 609 Tm (06) Tj T* ET
+.882353 .921569 .92549 RG
+1 w
+n 42 596 m 553 596 l S
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 43 571 Tm (04) Tj T* ET
+.066667 .172549 .266667 rg
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 81 571 Tm (Kafka order stream) Tj T* ET
+.317647 .407843 .47451 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 525 571 Tm (07) Tj T* ET
+.882353 .921569 .92549 RG
+1 w
+n 42 558 m 553 558 l S
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 43 533 Tm (05) Tj T* ET
+.066667 .172549 .266667 rg
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 81 533 Tm (Atomic writes and at-least-once delivery) Tj T* ET
+.317647 .407843 .47451 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 525 533 Tm (08) Tj T* ET
+.882353 .921569 .92549 RG
+1 w
+n 42 520 m 553 520 l S
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 43 495 Tm (06) Tj T* ET
+.066667 .172549 .266667 rg
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 81 495 Tm (Asynchronous Brevo delivery) Tj T* ET
+.317647 .407843 .47451 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 525 495 Tm (09) Tj T* ET
+.882353 .921569 .92549 RG
+1 w
+n 42 482 m 553 482 l S
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 43 457 Tm (07) Tj T* ET
+.066667 .172549 .266667 rg
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 81 457 Tm (Rotating sessions and revocation) Tj T* ET
+.317647 .407843 .47451 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 525 457 Tm (10) Tj T* ET
+.882353 .921569 .92549 RG
+1 w
+n 42 444 m 553 444 l S
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 43 419 Tm (08) Tj T* ET
+.066667 .172549 .266667 rg
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 81 419 Tm (Durable checkout and reconciliation) Tj T* ET
+.317647 .407843 .47451 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 525 419 Tm (11) Tj T* ET
+.882353 .921569 .92549 RG
+1 w
+n 42 406 m 553 406 l S
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 43 381 Tm (09) Tj T* ET
+.066667 .172549 .266667 rg
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 81 381 Tm (Fulfillment, cancellation and refunds) Tj T* ET
+.317647 .407843 .47451 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 525 381 Tm (12) Tj T* ET
+.882353 .921569 .92549 RG
+1 w
+n 42 368 m 553 368 l S
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 43 343 Tm (10) Tj T* ET
+.066667 .172549 .266667 rg
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 81 343 Tm (HTTP contracts) Tj T* ET
+.317647 .407843 .47451 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 525 343 Tm (13) Tj T* ET
+.882353 .921569 .92549 RG
+1 w
+n 42 330 m 553 330 l S
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 43 305 Tm (11) Tj T* ET
+.066667 .172549 .266667 rg
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 81 305 Tm (Test layers and debugging) Tj T* ET
+.317647 .407843 .47451 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 525 305 Tm (14) Tj T* ET
+.882353 .921569 .92549 RG
+1 w
+n 42 292 m 553 292 l S
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 43 267 Tm (12) Tj T* ET
+.066667 .172549 .266667 rg
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 81 267 Tm (Container and CI runbook) Tj T* ET
+.317647 .407843 .47451 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 525 267 Tm (15) Tj T* ET
+.882353 .921569 .92549 RG
+1 w
+n 42 254 m 553 254 l S
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 43 229 Tm (13) Tj T* ET
+.066667 .172549 .266667 rg
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 81 229 Tm (Design decisions and limits) Tj T* ET
+.317647 .407843 .47451 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 525 229 Tm (16) Tj T* ET
+.882353 .921569 .92549 RG
+1 w
+n 42 216 m 553 216 l S
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 43 191 Tm (14) Tj T* ET
+.066667 .172549 .266667 rg
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 81 191 Tm (Interview drills) Tj T* ET
+.317647 .407843 .47451 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 525 191 Tm (17) Tj T* ET
+.882353 .921569 .92549 RG
+1 w
+n 42 178 m 553 178 l S
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 43 153 Tm (15) Tj T* ET
+.066667 .172549 .266667 rg
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 81 153 Tm (Practice roadmap) Tj T* ET
+.317647 .407843 .47451 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 525 153 Tm (18) Tj T* ET
+.882353 .921569 .92549 RG
+1 w
+n 42 140 m 553 140 l S
+0 .466667 .423529 rg
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 42 95 Tm (Start on page 3 for the maps, or chapter 12 to run the stack.) Tj T* ET
+.670588 .776471 .8 RG
+1 w
+n 42 48 m 553 48 l S
+.317647 .407843 .47451 rg
+BT /F2 8 Tf 9.6 TL ET
+BT 1 0 0 1 42 28 Tm (SPRING BOOT     /     E-COMMERCE                                     PHASE  02) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 520 28 Tm (02 / 18) Tj T* ET
+ 
+
+Q
+q
+0.0 0.0 595 842 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+0 0.466667 0.423529 rg
+BT
+/F2-0 11 Tf
+13.2 TL
+ET
+BT
+1 0 0 1 43 119 Tm
+(\053) Tj
+T*
+ET
+0.066667 0.172549 0.266667 rg
+BT
+/F2-0 12 Tf
+14.4 TL
+ET
+BT
+1 0 0 1 81 119 Tm
+(Security verification and release evidence) Tj
+T*
+ET
+0.317647 0.407843 0.47451 rg
+BT
+/F2-0 11 Tf
+13.2 TL
+ET
+BT
+1 0 0 1 525 119 Tm
+(19) Tj
+T*
+ET
+1 1 1 rg
+n
+510 18 55 23 re
+f*
+0 0.466667 0.423529 rg
+BT
+/F2-0 9 Tf
+10.8 TL
+ET
+BT
+1 0 0 1 520 28 Tm
+(02 \057 20) Tj
+T*
+ET
+Q
+
+endstream
+endobj
+12 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+13 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+14 0 obj
+<<
+/Contents 15 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font <<
+/F1 7 0 R
+/F1-0 16 0 R
+/F2 8 0 R
+/F2-0 17 0 R
+/F3 9 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+15 0 obj
+<<
+/Length 11167
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.066667 .172549 .266667 rg
+n
+0 740 m
+595 740 l
+595 740 595 740 595 740 c
+595 842 l
+595 842 595 842 595 842 c
+0 842 l
+0 842 0 842 0 842 c
+0 740 l
+0 740 0 740 0 740 c
+h
+f*
+.588235 .92549 .843137 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 42 805 Tm (ENGINEERING HANDBOOK      /      MAPS) Tj T* ET
+1 1 1 rg
+BT /F2 23 Tf 27.6 TL ET
+BT 1 0 0 1 42 763 Tm (The system at a glance) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 42 690 Tm (01     REQUEST PATH) Tj T* ET
+.917647 .960784 .956863 rg
+n
+48 622 m
+193 622 l
+196.3168 622 199 624.6832 199 628 c
+199 668 l
+199 671.3168 196.3168 674 193 674 c
+48 674 l
+44.6832 674 42 671.3168 42 668 c
+42 628 l
+42 624.6832 44.6832 622 48 622 c
+h
+f*
+0 .466667 .423529 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 51 653 Tm (Browser) Tj T* ET
+.109804 .207843 .282353 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 51 635 Tm (CSRF + cookies) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 203 644 Tm (->) Tj T* ET
+.917647 .960784 .956863 rg
+n
+225 622 m
+370 622 l
+373.3168 622 376 624.6832 376 628 c
+376 668 l
+376 671.3168 373.3168 674 370 674 c
+225 674 l
+221.6832 674 219 671.3168 219 668 c
+219 628 l
+219 624.6832 221.6832 622 225 622 c
+h
+f*
+0 .466667 .423529 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 228 653 Tm (Spring Security) Tj T* ET
+.109804 .207843 .282353 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 228 635 Tm (JWT + family) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 380 644 Tm (->) Tj T* ET
+.917647 .960784 .956863 rg
+n
+402 622 m
+547 622 l
+550.3168 622 553 624.6832 553 628 c
+553 668 l
+553 671.3168 550.3168 674 547 674 c
+402 674 l
+398.6832 674 396 671.3168 396 668 c
+396 628 l
+396 624.6832 398.6832 622 402 622 c
+h
+f*
+0 .466667 .423529 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 405 653 Tm (Controllers) Tj T* ET
+.109804 .207843 .282353 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 405 635 Tm (Validated DTOs) Tj T* ET
+.670588 .776471 .8 RG
+1 w
+n 297 622 m 297 608 l S
+.917647 .960784 .956863 rg
+n
+48 556 m
+193 556 l
+196.3168 556 199 558.6832 199 562 c
+199 602 l
+199 605.3168 196.3168 608 193 608 c
+48 608 l
+44.6832 608 42 605.3168 42 602 c
+42 562 l
+42 558.6832 44.6832 556 48 556 c
+h
+f*
+0 .466667 .423529 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 51 587 Tm (Catalog) Tj T* ET
+.109804 .207843 .282353 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 51 569 Tm (Redis cache-aside) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 203 578 Tm (->) Tj T* ET
+.917647 .960784 .956863 rg
+n
+225 556 m
+370 556 l
+373.3168 556 376 558.6832 376 562 c
+376 602 l
+376 605.3168 373.3168 608 370 608 c
+225 608 l
+221.6832 608 219 605.3168 219 602 c
+219 562 l
+219 558.6832 221.6832 556 225 556 c
+h
+f*
+0 .466667 .423529 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 228 587 Tm (Order service) Tj T* ET
+.109804 .207843 .282353 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 228 569 Tm (MySQL row locks) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 380 578 Tm (->) Tj T* ET
+.917647 .960784 .956863 rg
+n
+402 556 m
+547 556 l
+550.3168 556 553 558.6832 553 562 c
+553 602 l
+553 605.3168 550.3168 608 547 608 c
+402 608 l
+398.6832 608 396 605.3168 396 602 c
+396 562 l
+396 558.6832 398.6832 556 402 556 c
+h
+f*
+0 .466667 .423529 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 405 587 Tm (Payment links) Tj T* ET
+.109804 .207843 .282353 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 405 569 Tm (Test mode only) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 42 486 Tm (02     DATABASE RELATIONSHIPS) Tj T* ET
+.917647 .960784 .956863 rg
+n
+48 418 m
+193 418 l
+196.3168 418 199 420.6832 199 424 c
+199 464 l
+199 467.3168 196.3168 470 193 470 c
+48 470 l
+44.6832 470 42 467.3168 42 464 c
+42 424 l
+42 420.6832 44.6832 418 48 418 c
+h
+f*
+0 .466667 .423529 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 51 449 Tm (users / roles) Tj T* ET
+.109804 .207843 .282353 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 51 431 Tm (user_role join table) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 203 440 Tm (->) Tj T* ET
+.917647 .960784 .956863 rg
+n
+225 418 m
+370 418 l
+373.3168 418 376 420.6832 376 424 c
+376 464 l
+376 467.3168 373.3168 470 370 470 c
+225 470 l
+221.6832 470 219 467.3168 219 464 c
+219 424 l
+219 420.6832 221.6832 418 225 418 c
+h
+f*
+0 .466667 .423529 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 228 449 Tm (carts / addresses) Tj T* ET
+.109804 .207843 .282353 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 228 431 Tm (Owner by user ID) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 380 440 Tm (->) Tj T* ET
+.917647 .960784 .956863 rg
+n
+402 418 m
+547 418 l
+550.3168 418 553 420.6832 553 424 c
+553 464 l
+553 467.3168 550.3168 470 547 470 c
+402 470 l
+398.6832 470 396 467.3168 396 464 c
+396 424 l
+396 420.6832 398.6832 418 402 418 c
+h
+f*
+0 .466667 .423529 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 405 449 Tm (cart_items) Tj T* ET
+.109804 .207843 .282353 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 405 431 Tm (Cart + product) Tj T* ET
+.670588 .776471 .8 RG
+1 w
+n 297 418 m 297 404 l S
+.917647 .960784 .956863 rg
+n
+48 352 m
+193 352 l
+196.3168 352 199 354.6832 199 358 c
+199 398 l
+199 401.3168 196.3168 404 193 404 c
+48 404 l
+44.6832 404 42 401.3168 42 398 c
+42 358 l
+42 354.6832 44.6832 352 48 352 c
+h
+f*
+0 .466667 .423529 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 51 383 Tm (orders) Tj T* ET
+.109804 .207843 .282353 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 51 365 Tm (Status and snapshots) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 203 374 Tm (->) Tj T* ET
+.917647 .960784 .956863 rg
+n
+225 352 m
+370 352 l
+373.3168 352 376 354.6832 376 358 c
+376 398 l
+376 401.3168 373.3168 404 370 404 c
+225 404 l
+221.6832 404 219 401.3168 219 398 c
+219 358 l
+219 354.6832 221.6832 352 225 352 c
+h
+f*
+0 .466667 .423529 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 228 383 Tm (order_items) Tj T* ET
+.109804 .207843 .282353 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 228 365 Tm (Product + seller ID) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 380 374 Tm (->) Tj T* ET
+.917647 .960784 .956863 rg
+n
+402 352 m
+547 352 l
+550.3168 352 553 354.6832 553 358 c
+553 398 l
+553 401.3168 550.3168 404 547 404 c
+402 404 l
+398.6832 404 396 401.3168 396 398 c
+396 358 l
+396 354.6832 398.6832 352 402 352 c
+h
+f*
+0 .466667 .423529 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 405 383 Tm (products) Tj T* ET
+.109804 .207843 .282353 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 405 365 Tm (Category and seller) Tj T* ET
+.670588 .776471 .8 RG
+1 w
+n 297 352 m 297 338 l S
+.917647 .960784 .956863 rg
+n
+48 286 m
+193 286 l
+196.3168 286 199 288.6832 199 292 c
+199 332 l
+199 335.3168 196.3168 338 193 338 c
+48 338 l
+44.6832 338 42 335.3168 42 332 c
+42 292 l
+42 288.6832 44.6832 286 48 286 c
+h
+f*
+0 .466667 .423529 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 51 317 Tm (payments) Tj T* ET
+.109804 .207843 .282353 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 51 299 Tm (One per order) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 203 308 Tm (->) Tj T* ET
+.917647 .960784 .956863 rg
+n
+225 286 m
+370 286 l
+373.3168 286 376 288.6832 376 292 c
+376 332 l
+376 335.3168 373.3168 338 370 338 c
+225 338 l
+221.6832 338 219 335.3168 219 332 c
+219 292 l
+219 288.6832 221.6832 286 225 286 c
+h
+f*
+0 .466667 .423529 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 228 317 Tm (payment_intent) Tj T* ET
+.109804 .207843 .282353 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 228 299 Tm (Stable reference) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 380 308 Tm (->) Tj T* ET
+.917647 .960784 .956863 rg
+n
+402 286 m
+547 286 l
+550.3168 286 553 288.6832 553 292 c
+553 332 l
+553 335.3168 550.3168 338 547 338 c
+402 338 l
+398.6832 338 396 335.3168 396 332 c
+396 292 l
+396 288.6832 398.6832 286 402 286 c
+h
+f*
+0 .466667 .423529 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 405 317 Tm (refund_request) Tj T* ET
+.109804 .207843 .282353 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 405 299 Tm (One full refund) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 42 215 Tm (03     EVENT DELIVERY) Tj T* ET
+.917647 .960784 .956863 rg
+n
+48 147 m
+193 147 l
+196.3168 147 199 149.6832 199 153 c
+199 193 l
+199 196.3168 196.3168 199 193 199 c
+48 199 l
+44.6832 199 42 196.3168 42 193 c
+42 153 l
+42 149.6832 44.6832 147 48 147 c
+h
+f*
+0 .466667 .423529 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 51 178 Tm (Order journal) Tj T* ET
+.109804 .207843 .282353 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 51 160 Tm (SQL outbox + history) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 203 169 Tm (->) Tj T* ET
+.917647 .960784 .956863 rg
+n
+225 147 m
+370 147 l
+373.3168 147 376 149.6832 376 153 c
+376 193 l
+376 196.3168 373.3168 199 370 199 c
+225 199 l
+221.6832 199 219 196.3168 219 193 c
+219 153 l
+219 149.6832 221.6832 147 225 147 c
+h
+f*
+0 .466667 .423529 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 228 178 Tm (Publisher) Tj T* ET
+.109804 .207843 .282353 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 228 160 Tm (Lease and retry) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 380 169 Tm (->) Tj T* ET
+.917647 .960784 .956863 rg
+n
+402 147 m
+547 147 l
+550.3168 147 553 149.6832 553 153 c
+553 193 l
+553 196.3168 550.3168 199 547 199 c
+402 199 l
+398.6832 199 396 196.3168 396 193 c
+396 153 l
+396 149.6832 398.6832 147 402 147 c
+h
+f*
+0 .466667 .423529 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 405 178 Tm (Kafka) Tj T* ET
+.109804 .207843 .282353 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 405 160 Tm (Order ID key) Tj T* ET
+.670588 .776471 .8 RG
+1 w
+n 297 147 m 297 133 l S
+.917647 .960784 .956863 rg
+n
+48 81 m
+193 81 l
+196.3168 81 199 83.6832 199 87 c
+199 127 l
+199 130.3168 196.3168 133 193 133 c
+48 133 l
+44.6832 133 42 130.3168 42 127 c
+42 87 l
+42 83.6832 44.6832 81 48 81 c
+h
+f*
+0 .466667 .423529 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 51 112 Tm (Inbox) Tj T* ET
+.109804 .207843 .282353 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 51 94 Tm (Processed event ID) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 203 103 Tm (->) Tj T* ET
+.917647 .960784 .956863 rg
+n
+225 81 m
+370 81 l
+373.3168 81 376 83.6832 376 87 c
+376 127 l
+376 130.3168 373.3168 133 370 133 c
+225 133 l
+221.6832 133 219 130.3168 219 127 c
+219 87 l
+219 83.6832 221.6832 81 225 81 c
+h
+f*
+0 .466667 .423529 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 228 112 Tm (notification) Tj T* ET
+.109804 .207843 .282353 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 228 94 Tm (Durable delivery job) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 380 103 Tm (->) Tj T* ET
+.917647 .960784 .956863 rg
+n
+402 81 m
+547 81 l
+550.3168 81 553 83.6832 553 87 c
+553 127 l
+553 130.3168 550.3168 133 547 133 c
+402 133 l
+398.6832 133 396 130.3168 396 127 c
+396 87 l
+396 83.6832 398.6832 81 402 81 c
+h
+f*
+0 .466667 .423529 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 405 112 Tm (Brevo) Tj T* ET
+.109804 .207843 .282353 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 405 94 Tm (Disabled by default) Tj T* ET
+.670588 .776471 .8 RG
+1 w
+n 42 48 m 553 48 l S
+.317647 .407843 .47451 rg
+BT /F2 8 Tf 9.6 TL ET
+BT 1 0 0 1 42 28 Tm (SPRING BOOT     /     E-COMMERCE                                     PHASE  02) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 520 28 Tm (03 / 18) Tj T* ET
+ 
+
+Q
+q
+0.0 0.0 595 842 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+1 1 1 rg
+n
+510 18 55 23 re
+f*
+0 0.466667 0.423529 rg
+BT
+/F2-0 9 Tf
+10.8 TL
+ET
+BT
+1 0 0 1 520 28 Tm
+(03 \057 20) Tj
+T*
+ET
+Q
+
+endstream
+endobj
+16 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+17 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+18 0 obj
+<<
+/Contents 19 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font <<
+/F1 7 0 R
+/F1-0 20 0 R
+/F2 8 0 R
+/F2-0 21 0 R
+/F3 9 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+19 0 obj
+<<
+/Length 6714
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.066667 .172549 .266667 rg
+n
+0 740 m
+595 740 l
+595 740 595 740 595 740 c
+595 842 l
+595 842 595 842 595 842 c
+0 842 l
+0 842 0 842 0 842 c
+0 740 l
+0 740 0 740 0 740 c
+h
+f*
+.588235 .92549 .843137 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 42 805 Tm (ENGINEERING HANDBOOK      /      CHAPTER   01) Tj T* ET
+1 1 1 rg
+BT /F2 23 Tf 27.6 TL ET
+BT 1 0 0 1 42 763 Tm (A modular shop in one process) Tj T* ET
+q
+1 0 0 1 42 652.808 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 52.392 Tm /F1 11.8 Tf 16.048 TL (One Spring Boot application handles HTTP requests and scheduled work. Keeping the existing) Tj T* (model and services lets checkout, stock and the event journal share a local transaction. Spring) Tj T* (dependency injection separates provider adapters from business rules. MySQL owns orders,) Tj T* (stock and sessions. Redis stores disposable views and revocation markers.) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 626.808 m
+553 626.808 l
+553 626.808 553 626.808 553 626.808 c
+553 640.908 l
+553 640.908 553 640.908 553 640.908 c
+42 640.908 l
+42 640.908 42 640.908 42 640.908 c
+42 626.808 l
+42 626.808 42 626.808 42 626.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 629.808 Tm (Client -> Security filter -> Controller -> Service -> MySQL) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 612.808 m
+553 612.808 l
+553 612.808 553 612.808 553 612.808 c
+553 626.908 l
+553 626.908 553 626.908 553 626.908 c
+42 626.908 l
+42 626.908 42 626.908 42 626.908 c
+42 612.808 l
+42 612.808 42 612.808 42 612.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 615.808 Tm (                              |             |          |) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 598.808 m
+553 598.808 l
+553 598.808 553 598.808 553 598.808 c
+553 612.908 l
+553 612.908 553 612.908 553 612.908 c
+42 612.908 l
+42 612.908 42 612.908 42 612.908 c
+42 598.808 l
+42 598.808 42 598.808 42 598.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 601.808 Tm (                           Catalog       Payment      outbox) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 584.808 m
+553 584.808 l
+553 584.808 553 584.808 553 584.808 c
+553 598.908 l
+553 598.908 553 598.908 553 598.908 c
+42 598.908 l
+42 598.908 42 598.908 42 598.908 c
+42 584.808 l
+42 584.808 42 584.808 42 584.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 587.808 Tm (                              |             |          |) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 570.808 m
+553 570.808 l
+553 570.808 553 570.808 553 570.808 c
+553 584.908 l
+553 584.908 553 584.908 553 584.908 c
+42 584.908 l
+42 584.908 42 584.908 42 584.908 c
+42 570.808 l
+42 570.808 42 570.808 42 570.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 573.808 Tm (                            Redis       Razorpay     publisher) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 556.808 m
+553 556.808 l
+553 556.808 553 556.808 553 556.808 c
+553 570.908 l
+553 570.908 553 570.908 553 570.908 c
+42 570.908 l
+42 570.908 42 570.908 42 570.908 c
+42 556.808 l
+42 556.808 42 556.808 42 556.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 559.808 Tm (                                                       |) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 542.808 m
+553 542.808 l
+553 542.808 553 542.808 553 542.808 c
+553 556.908 l
+553 556.908 553 556.908 553 556.908 c
+42 556.908 l
+42 556.908 42 556.908 42 556.908 c
+42 542.808 l
+42 542.808 42 542.808 42 542.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 545.808 Tm (Brevo <- MailWorker <- notification <- Inbox <- Kafka orders v1) Tj T* ET
+q
+1 0 0 1 42 515.76 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Implementation excerpt) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 493.76 m
+553 493.76 l
+553 493.76 553 493.76 553 493.76 c
+553 507.86 l
+553 507.86 553 507.86 553 507.86 c
+42 507.86 l
+42 507.86 42 507.86 42 507.86 c
+42 493.76 l
+42 493.76 42 493.76 42 493.76 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 496.76 Tm (journal.record\(order,"user:"+user.getUserId\(\),OrderCreated\);) Tj T* ET
+q
+1 0 0 1 42 466.712 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Failure and trade-off) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 412.568 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 36.344 Tm /F1 11.8 Tf 16.048 TL (Shared compute simplifies deployment but workers can compete with HTTP traffic. Index queues) Tj T* (and monitor database pool saturation, the oldest ready event, delivery retries and manual) Tj T* (payment reviews. External systems do not participate in a MySQL rollback.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 382.52 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Reproduce and debug) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 328.376 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 36.344 Tm /F1 11.8 Tf 16.048 TL (Start with chapter 12. Set breakpoints in OrderController.orderProduct,) Tj T* (OrderTransactions.reserveCheckout and Journal.emit. Place a COD order. Follow its ID to the) Tj T* (outbox and the notification row. Leave email disabled.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 298.328 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Interview practice) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 276.28 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 4.248 Tm /F2 11.8 Tf 16.048 TL (Why keep a modular monolith?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 202.088 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 52.392 Tm /F1 11.8 Tf 16.048 TL (One deployment supports SQL transactions across the current aggregates. Explicit seams still) Tj T* (allow independent tests and asynchronous work. Physical separation would add network failures) Tj T* (and require compensating actions across services before the team has a reason to accept that) Tj T* (cost.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 172.04 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Exercise) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 133.944 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 20.296 Tm /F1 11.8 Tf 16.048 TL (Draw the transaction boundaries on this diagram. Label each network call that can return an) Tj T* (ambiguous result.) Tj T* ET
+Q
+Q
+.670588 .776471 .8 RG
+1 w
+n 42 48 m 553 48 l S
+.317647 .407843 .47451 rg
+BT /F2 8 Tf 9.6 TL ET
+BT 1 0 0 1 42 28 Tm (SPRING BOOT     /     E-COMMERCE                                     PHASE  02) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 520 28 Tm (04 / 18) Tj T* ET
+ 
+
+Q
+q
+0.0 0.0 595 842 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+1 1 1 rg
+n
+510 18 55 23 re
+f*
+0 0.466667 0.423529 rg
+BT
+/F2-0 9 Tf
+10.8 TL
+ET
+BT
+1 0 0 1 520 28 Tm
+(04 \057 20) Tj
+T*
+ET
+Q
+
+endstream
+endobj
+20 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+21 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+22 0 obj
+<<
+/Contents 23 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font <<
+/F1 7 0 R
+/F1-0 24 0 R
+/F2 8 0 R
+/F2-0 25 0 R
+/F3 9 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+23 0 obj
+<<
+/Length 5420
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.066667 .172549 .266667 rg
+n
+0 740 m
+595 740 l
+595 740 595 740 595 740 c
+595 842 l
+595 842 595 842 595 842 c
+0 842 l
+0 842 0 842 0 842 c
+0 740 l
+0 740 0 740 0 740 c
+h
+f*
+.588235 .92549 .843137 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 42 805 Tm (ENGINEERING HANDBOOK      /      CHAPTER   02) Tj T* ET
+1 1 1 rg
+BT /F2 23 Tf 27.6 TL ET
+BT 1 0 0 1 42 763 Tm (Versioned database changes) Tj T* ET
+q
+1 0 0 1 42 636.76 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 68.44 Tm /F1 11.8 Tf 16.048 TL (Flyway reads src/main/resources/db/migration in numeric order. V1 models the Phase 1 tables.) Tj T* (V2 adds checks and indexes. V3 adds order history and delivery queues, V4 sessions and) Tj T* (throttling, V5 payment intents and V6 seller snapshots and refunds. Hibernate validates) Tj T* -0.07685 Tw (mappings. Enable SHOP_MIGRATE only for a provisioned target after review. Startup also seeds) Tj T* 0 Tw (missing roles.) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 610.76 m
+553 610.76 l
+553 610.76 553 610.76 553 610.76 c
+553 624.86 l
+553 624.86 553 624.86 553 624.86 c
+42 624.86 l
+42 624.86 42 624.86 42 624.86 c
+42 610.76 l
+42 610.76 42 610.76 42 610.76 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 613.76 Tm (users -> carts -> cart_items -> products -> category) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 596.76 m
+553 596.76 l
+553 596.76 553 596.76 553 596.76 c
+553 610.86 l
+553 610.86 553 610.86 553 610.86 c
+42 610.86 l
+42 610.86 42 610.86 42 610.86 c
+42 596.76 l
+42 596.76 42 596.76 42 596.76 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 599.76 Tm (users -> addresses       products -> seller \(users\)) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 582.76 m
+553 582.76 l
+553 582.76 553 582.76 553 582.76 c
+553 596.86 l
+553 596.86 553 596.86 553 596.86 c
+42 596.86 l
+42 596.86 42 596.86 42 596.86 c
+42 582.76 l
+42 582.76 42 582.76 42 582.76 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 585.76 Tm (orders -> payments       orders -> order_items -> products) Tj T* ET
+q
+1 0 0 1 42 555.712 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Implementation excerpt) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 533.712 m
+553 533.712 l
+553 533.712 553 533.712 553 533.712 c
+553 547.812 l
+553 547.812 553 547.812 553 547.812 c
+42 547.812 l
+42 547.812 42 547.812 42 547.812 c
+42 533.712 l
+42 533.712 42 533.712 42 533.712 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 536.712 Tm (ALTER TABLE products ADD CONSTRAINT stock_nonnegative CHECK \(quantity >= 0\);) Tj T* ET
+q
+1 0 0 1 42 506.664 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Failure and trade-off) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 372.28 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 116.584 Tm /F1 11.8 Tf 16.048 TL (On an existing untracked schema, stop writers, take a consistent encrypted backup with routines) Tj T* (and triggers, record binary log coordinates and restore it to an isolated clone. Compare SHOW) Tj T* (CREATE TABLE and key definitions against V1, inspect negative quantities, invalid prices,) Tj T* (duplicate references and orphan rows. Repair differences in reviewed scripts. Only after) Tj T* (equivalence is established, explicitly baseline the clone at 1 with Flyway CLI and migrate. Never) Tj T* (enable automatic baseline. MySQL DDL may commit independently. On failure restore the) Tj T* (verified backup into a clean instance and check row counts and monetary totals before switching) Tj T* (traffic.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 342.232 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Reproduce and debug) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 288.088 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 36.344 Tm /F1 11.8 Tf 16.048 TL (Run UpgradeIT on an empty shop_upgrade schema. It inserts a product at version 1, migrates) Tj T* (and validates price and stock. Repeat migration must apply zero scripts. This fixture does not) Tj T* (certify a real legacy database.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 258.04 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Interview practice) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 235.992 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 4.248 Tm /F2 11.8 Tf 16.048 TL (Why keep both Flyway and validation?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 193.896 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 20.296 Tm /F1 11.8 Tf 16.048 TL (Flyway records the sequence and checksums. Hibernate catches mapping drift at startup but) Tj T* (cannot prove all constraints, so ShopFlowTests inspects JDBC metadata too.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 163.848 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Exercise) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 141.8 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 4.248 Tm /F1 11.8 Tf 16.048 TL (Change the fixture quantity to a negative number and identify which migration rejects it.) Tj T* ET
+Q
+Q
+.670588 .776471 .8 RG
+1 w
+n 42 48 m 553 48 l S
+.317647 .407843 .47451 rg
+BT /F2 8 Tf 9.6 TL ET
+BT 1 0 0 1 42 28 Tm (SPRING BOOT     /     E-COMMERCE                                     PHASE  02) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 520 28 Tm (05 / 18) Tj T* ET
+ 
+
+Q
+q
+0.0 0.0 595 842 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+1 1 1 rg
+n
+510 18 55 23 re
+f*
+0 0.466667 0.423529 rg
+BT
+/F2-0 9 Tf
+10.8 TL
+ET
+BT
+1 0 0 1 520 28 Tm
+(05 \057 20) Tj
+T*
+ET
+Q
+
+endstream
+endobj
+24 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+25 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+26 0 obj
+<<
+/Contents 27 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font <<
+/F1 7 0 R
+/F1-0 28 0 R
+/F2 8 0 R
+/F2-0 29 0 R
+/F3 9 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+27 0 obj
+<<
+/Length 4585
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.066667 .172549 .266667 rg
+n
+0 740 m
+595 740 l
+595 740 595 740 595 740 c
+595 842 l
+595 842 595 842 595 842 c
+0 842 l
+0 842 0 842 0 842 c
+0 740 l
+0 740 0 740 0 740 c
+h
+f*
+.588235 .92549 .843137 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 42 805 Tm (ENGINEERING HANDBOOK      /      CHAPTER   03) Tj T* ET
+1 1 1 rg
+BT /F2 23 Tf 27.6 TL ET
+BT 1 0 0 1 42 763 Tm (Cache-aside catalog) Tj T* ET
+q
+1 0 0 1 42 652.808 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 52.392 Tm /F1 11.8 Tf 16.048 TL (ProductServiceImpl.detail and the three paginated product methods use Spring Cache.) Tj T* (CategoryServiceImple caches category pages. CatalogCache scopes keys by schema, method) Tj T* (and arguments. A miss runs SQL and caches a typed JSON DTO. Details expire after 30) Tj T* (seconds, pages after 45 and categories after 180.) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 626.808 m
+553 626.808 l
+553 626.808 553 626.808 553 626.808 c
+553 640.908 l
+553 640.908 553 640.908 553 640.908 c
+42 640.908 l
+42 640.908 42 640.908 42 640.908 c
+42 626.808 l
+42 626.808 42 626.808 42 626.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 629.808 Tm (GET /api/public/products/42 -> shop:v1:product::42 -> SQL on miss) Tj T* ET
+q
+1 0 0 1 42 599.76 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Implementation excerpt) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 577.76 m
+553 577.76 l
+553 577.76 553 577.76 553 577.76 c
+553 591.86 l
+553 591.86 553 591.86 553 591.86 c
+42 591.86 l
+42 591.86 42 591.86 42 591.86 c
+42 577.76 l
+42 577.76 42 577.76 42 577.76 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 580.76 Tm (@Cacheable\("product"\)) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 563.76 m
+553 563.76 l
+553 563.76 553 563.76 553 563.76 c
+553 577.86 l
+553 577.86 553 577.86 553 577.86 c
+42 577.86 l
+42 577.86 42 577.86 42 577.86 c
+42 563.76 l
+42 563.76 42 563.76 42 563.76 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 566.76 Tm (public ProductDTO detail\(Long id\)) Tj T* ET
+q
+1 0 0 1 42 536.712 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Failure and trade-off) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 450.472 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 68.44 Tm /F1 11.8 Tf 16.048 TL (CatalogWrite evicts all pages after a successful service call. Cache advice surrounds the service) Tj T* (transaction. A failed commit throws before eviction. A cache outage or racing read can retain) Tj T* (stale data until expiry. Broad SCAN eviction costs more than per-product deletion but avoids) Tj T* (maintaining reverse page indexes. Keep the annotated write at the outer service boundary.) Tj T* (Checkout reads locked SQL rows.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 420.424 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Reproduce and debug) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 382.328 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 20.296 Tm /F1 11.8 Tf 16.048 TL (Run CacheIT with the dedicated Redis service and CacheOutageTests on the closed loopback) Tj T* (port. Break at CatalogCache.errorHandler and verify an SQL result survives a Redis failure.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 352.28 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Interview practice) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 330.232 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 4.248 Tm /F2 11.8 Tf 16.048 TL (Why not cache checkout prices?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 272.088 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 36.344 Tm /F1 11.8 Tf 16.048 TL (A cache miss may refill during a concurrent price change. TTL bounds staleness but cannot) Tj T* (serialize purchases. Reading price and quantity under the same row lock gives checkout a) Tj T* (coherent decision.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 242.04 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Exercise) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 219.992 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 4.248 Tm /F1 11.8 Tf 16.048 TL (Compare SQL query counts for repeated reads before and after a category rename.) Tj T* ET
+Q
+Q
+.670588 .776471 .8 RG
+1 w
+n 42 48 m 553 48 l S
+.317647 .407843 .47451 rg
+BT /F2 8 Tf 9.6 TL ET
+BT 1 0 0 1 42 28 Tm (SPRING BOOT     /     E-COMMERCE                                     PHASE  02) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 520 28 Tm (06 / 18) Tj T* ET
+ 
+
+Q
+q
+0.0 0.0 595 842 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+1 1 1 rg
+n
+510 18 55 23 re
+f*
+0 0.466667 0.423529 rg
+BT
+/F2-0 9 Tf
+10.8 TL
+ET
+BT
+1 0 0 1 520 28 Tm
+(06 \057 20) Tj
+T*
+ET
+Q
+
+endstream
+endobj
+28 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+29 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+30 0 obj
+<<
+/Contents 31 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font <<
+/F1 7 0 R
+/F1-0 32 0 R
+/F2 8 0 R
+/F2-0 33 0 R
+/F3 9 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+31 0 obj
+<<
+/Length 5028
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.066667 .172549 .266667 rg
+n
+0 740 m
+595 740 l
+595 740 595 740 595 740 c
+595 842 l
+595 842 595 842 595 842 c
+0 842 l
+0 842 0 842 0 842 c
+0 740 l
+0 740 0 740 0 740 c
+h
+f*
+.588235 .92549 .843137 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 42 805 Tm (ENGINEERING HANDBOOK      /      CHAPTER   04) Tj T* ET
+1 1 1 rg
+BT /F2 23 Tf 27.6 TL ET
+BT 1 0 0 1 42 763 Tm (Kafka order stream) Tj T* ET
+q
+1 0 0 1 42 652.808 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 52.392 Tm /F1 11.8 Tf 16.048 TL (Journal emits a compact OrderEvent. KafkaOrders sends JSON to shop.orders.v1 using the) Tj T* (decimal order ID as key. Three partitions allow unrelated orders to progress concurrently. The) Tj T* (shop-notifications-v1 group commits offsets after a record is handled. Keep the partition count) Tj T* (stable when order matters.) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 626.808 m
+553 626.808 l
+553 626.808 553 626.808 553 626.808 c
+553 640.908 l
+553 640.908 553 640.908 553 640.908 c
+42 640.908 l
+42 640.908 42 640.908 42 640.908 c
+42 626.808 l
+42 626.808 42 626.808 42 626.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 629.808 Tm ({"version":1,"eventId":"<uuid>","orderId":42,"type":"OrderConfirmed","occurred":17000000000) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 612.808 m
+553 612.808 l
+553 612.808 553 612.808 553 612.808 c
+553 626.908 l
+553 626.908 553 626.908 553 626.908 c
+42 626.908 l
+42 626.908 42 626.908 42 626.908 c
+42 612.808 l
+42 612.808 42 612.808 42 612.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 615.808 Tm (   00}) Tj T* ET
+q
+1 0 0 1 42 585.76 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Implementation excerpt) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 563.76 m
+553 563.76 l
+553 563.76 553 563.76 553 563.76 c
+553 577.86 l
+553 577.86 553 577.86 553 577.86 c
+42 577.86 l
+42 577.86 42 577.86 42 577.86 c
+42 563.76 l
+42 563.76 42 563.76 42 563.76 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 566.76 Tm (kafka.send\(topic,String.valueOf\(job.event\(\).orderId\(\)\),json.writeValueAsString\(job.event\(\)\)) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 549.76 m
+553 549.76 l
+553 549.76 553 549.76 553 549.76 c
+553 563.86 l
+553 563.86 553 563.86 553 563.86 c
+42 563.86 l
+42 563.86 42 563.86 42 563.86 c
+42 549.76 l
+42 549.76 42 549.76 42 549.76 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 552.76 Tm (   \)) Tj T* ET
+q
+1 0 0 1 42 522.712 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Failure and trade-off) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 452.52 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 52.392 Tm /F1 11.8 Tf 16.048 TL (A broker acknowledgement can be lost. The durable event ID survives retries. Invalid JSON or a) Tj T* (mismatched order key is retried and routed to shop.orders.v1.dlt as a source location. Inspect the) Tj T* (original partition and offset before topic retention expires. Single broker replication is for local) Tj T* (development.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 422.472 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Reproduce and debug) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 352.28 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 52.392 Tm /F1 11.8 Tf 16.048 TL (Run KafkaIT against a fresh broker. Its topic is shop.it.orders.v1 with a dedicated shop-it-v1) Tj T* (group. Inspect the group offsets and DLT with kafka-consumer-groups.sh and) Tj T* (kafka-console-consumer.sh inside the Kafka service. Debug KafkaOrders.receive and) Tj T* (Inbox.accept.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 322.232 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Interview practice) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 300.184 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 4.248 Tm /F2 11.8 Tf 16.048 TL (Does a keyed topic guarantee global ordering?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 258.088 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 20.296 Tm /F1 11.8 Tf 16.048 TL -0.140237 Tw (No. Only records within one partition are ordered. The outbox blocks later events for an order until) Tj T* 0 Tw (earlier events are acknowledged. A manual failure stalls that order for investigation.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 228.04 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Exercise) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 205.992 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 4.248 Tm /F1 11.8 Tf 16.048 TL (Extend OrderEvent with an optional field and prove that a version 1 consumer can still read it.) Tj T* ET
+Q
+Q
+.670588 .776471 .8 RG
+1 w
+n 42 48 m 553 48 l S
+.317647 .407843 .47451 rg
+BT /F2 8 Tf 9.6 TL ET
+BT 1 0 0 1 42 28 Tm (SPRING BOOT     /     E-COMMERCE                                     PHASE  02) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 520 28 Tm (07 / 18) Tj T* ET
+ 
+
+Q
+q
+0.0 0.0 595 842 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+1 1 1 rg
+n
+510 18 55 23 re
+f*
+0 0.466667 0.423529 rg
+BT
+/F2-0 9 Tf
+10.8 TL
+ET
+BT
+1 0 0 1 520 28 Tm
+(07 \057 20) Tj
+T*
+ET
+Q
+
+endstream
+endobj
+32 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+33 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+34 0 obj
+<<
+/Contents 35 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font <<
+/F1 7 0 R
+/F1-0 36 0 R
+/F2 8 0 R
+/F2-0 37 0 R
+/F3 9 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+35 0 obj
+<<
+/Length 5172
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.066667 .172549 .266667 rg
+n
+0 740 m
+595 740 l
+595 740 595 740 595 740 c
+595 842 l
+595 842 595 842 595 842 c
+0 842 l
+0 842 0 842 0 842 c
+0 740 l
+0 740 0 740 0 740 c
+h
+f*
+.588235 .92549 .843137 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 42 805 Tm (ENGINEERING HANDBOOK      /      CHAPTER   05) Tj T* ET
+1 1 1 rg
+BT /F2 23 Tf 27.6 TL ET
+BT 1 0 0 1 42 763 Tm (Atomic writes and at-least-once delivery) Tj T* ET
+q
+1 0 0 1 42 668.856 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 36.344 Tm /F1 11.8 Tf 16.048 TL -0.083836 Tw (Journal uses the current JPA transaction through JdbcTemplate. DeliveryQueue claims the oldest) Tj T* 0 Tw (unfinished event per order with SKIP LOCKED. A 60-second lease marks the job SENDING. A) Tj T* (separate Kafka send runs after commit. Only the current lease holder may mark the row DONE.) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 642.856 m
+553 642.856 l
+553 642.856 553 642.856 553 642.856 c
+553 656.956 l
+553 656.956 553 656.956 553 656.956 c
+42 656.956 l
+42 656.956 42 656.956 42 656.956 c
+42 642.856 l
+42 642.856 42 642.856 42 642.856 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 645.856 Tm (business change + outbox -> commit -> claim -> send -> acknowledge) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 628.856 m
+553 628.856 l
+553 628.856 553 628.856 553 628.856 c
+553 642.956 l
+553 642.956 553 642.956 553 642.956 c
+42 642.956 l
+42 642.956 42 642.956 42 642.956 c
+42 628.856 l
+42 628.856 42 628.856 42 628.856 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 631.856 Tm (Kafka -> Inbox.accept -> processed_event + notification -> commit) Tj T* ET
+q
+1 0 0 1 42 601.808 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Implementation excerpt) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 579.808 m
+553 579.808 l
+553 579.808 553 579.808 553 579.808 c
+553 593.908 l
+553 593.908 553 593.908 553 593.908 c
+42 593.908 l
+42 593.908 42 593.908 42 593.908 c
+42 579.808 l
+42 579.808 42 579.808 42 579.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 582.808 Tm (@Transactional\(propagation=Propagation.MANDATORY\)) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 565.808 m
+553 565.808 l
+553 565.808 553 565.808 553 565.808 c
+553 579.908 l
+553 579.908 553 579.908 553 579.908 c
+42 579.908 l
+42 579.908 42 579.908 42 579.908 c
+42 565.808 l
+42 565.808 42 565.808 42 565.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 568.808 Tm (public class Journal) Tj T* ET
+q
+1 0 0 1 42 538.76 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Failure and trade-off) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 452.52 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 68.44 Tm /F1 11.8 Tf 16.048 TL (A crash after publish can resend the same ID. Inbox reserves the unique key and saves work) Tj T* -0.018671 Tw (atomically. Six attempts with exponential delays and jitter lead to MANUAL. Check the broker and) Tj T* 0 Tw (business state before resetting a manual row. Cleanup keeps completed events 14 days,) Tj T* (completed mail 30 days and processed IDs at least 90 days. Never replay older events without) Tj T* (separate deduplication.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 422.472 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Reproduce and debug) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 384.376 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 20.296 Tm /F1 11.8 Tf 16.048 TL (Run InboxTests and KafkaIT. Stop at DeliveryQueue.finish and compare the database lease with) Tj T* (the worker lease. An expired owner cannot overwrite the replacement result.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 354.328 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Interview practice) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 332.28 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 4.248 Tm /F2 11.8 Tf 16.048 TL (Does producer idempotence make the whole workflow exactly once?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 274.136 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 36.344 Tm /F1 11.8 Tf 16.048 TL (Producer sequencing protects Kafka retries inside its own scope. A SQL commit and remote) Tj T* (email delivery have different failure boundaries. A durable inbox limits duplicate database effects) Tj T* (within the retention window. External delivery remains uncertain after a lost response.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 244.088 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Exercise) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 205.992 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 20.296 Tm /F1 11.8 Tf 16.048 TL (Run two concurrent claims and check that one order is never claimed by both while the lease is) Tj T* (valid.) Tj T* ET
+Q
+Q
+.670588 .776471 .8 RG
+1 w
+n 42 48 m 553 48 l S
+.317647 .407843 .47451 rg
+BT /F2 8 Tf 9.6 TL ET
+BT 1 0 0 1 42 28 Tm (SPRING BOOT     /     E-COMMERCE                                     PHASE  02) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 520 28 Tm (08 / 18) Tj T* ET
+ 
+
+Q
+q
+0.0 0.0 595 842 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+1 1 1 rg
+n
+510 18 55 23 re
+f*
+0 0.466667 0.423529 rg
+BT
+/F2-0 9 Tf
+10.8 TL
+ET
+BT
+1 0 0 1 520 28 Tm
+(08 \057 20) Tj
+T*
+ET
+Q
+
+endstream
+endobj
+36 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+37 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+38 0 obj
+<<
+/Contents 39 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font <<
+/F1 7 0 R
+/F1-0 40 0 R
+/F2 8 0 R
+/F2-0 41 0 R
+/F3 9 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+39 0 obj
+<<
+/Length 4287
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.066667 .172549 .266667 rg
+n
+0 740 m
+595 740 l
+595 740 595 740 595 740 c
+595 842 l
+595 842 595 842 595 842 c
+0 842 l
+0 842 0 842 0 842 c
+0 740 l
+0 740 0 740 0 740 c
+h
+f*
+.588235 .92549 .843137 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 42 805 Tm (ENGINEERING HANDBOOK      /      CHAPTER   06) Tj T* ET
+1 1 1 rg
+BT /F2 23 Tf 27.6 TL ET
+BT 1 0 0 1 42 763 Tm (Asynchronous Brevo delivery) Tj T* ET
+q
+1 0 0 1 42 652.808 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 52.392 Tm /F1 11.8 Tf 16.048 TL (Inbox saves a notification for confirmation, payment, cancellation, shipping or refund. MailWorker) Tj T* (resolves the recipient from orders just before delivery. Brevo.title selects a template. The event) Tj T* (contains no email address. Keep SHOP_MAIL false unless sending is explicitly approved.) Tj T* (BREVO_SENDER and BREVO_API_KEY belong in secret configuration.) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 626.808 m
+553 626.808 l
+553 626.808 553 626.808 553 626.808 c
+553 640.908 l
+553 640.908 553 640.908 553 640.908 c
+42 640.908 l
+42 640.908 42 640.908 42 640.908 c
+42 626.808 l
+42 626.808 42 626.808 42 626.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 629.808 Tm (Kafka -> Inbox -> notification -> claim -> Brevo.send -> DONE / READY / MANUAL) Tj T* ET
+q
+1 0 0 1 42 599.76 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Implementation excerpt) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 577.76 m
+553 577.76 l
+553 577.76 553 577.76 553 577.76 c
+553 591.86 l
+553 591.86 553 591.86 553 591.86 c
+42 591.86 l
+42 591.86 42 591.86 42 591.86 c
+42 577.76 l
+42 577.76 42 577.76 42 577.76 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 580.76 Tm ("headers",Map.of\("idempotencyKey",event.eventId\(\).toString\(\)\),) Tj T* ET
+q
+1 0 0 1 42 550.712 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Failure and trade-off) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 480.52 cm
+q
+BT 1 0 0 1 0 52.392 Tm 16.048 TL /F1 11.8 Tf .109804 .207843 .282353 rg (429 and 5xx are retried. Ambiguous transport failures and permanent errors require review.) Tj T* (DONE means provider acceptance only. A crash after acceptance can cause another attempt.) Tj T* (The UUID idempotency key helps within Brevo) Tj (') Tj (s limited batch window. Check the provider) Tj T* (dashboard before retrying a manual row.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 450.472 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Reproduce and debug) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 396.328 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 36.344 Tm /F1 11.8 Tf 16.048 TL (Run MailTests with mocks. Inspect the job ID, attempt count and state only. Do not enable real) Tj T* (mail for test orders. Provider reference) Tj T* (https://developers.brevo.com/docs/heterogenous-versions-batch-emails) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 366.28 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Interview practice) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 344.232 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 4.248 Tm /F2 11.8 Tf 16.048 TL (Why separate consumer and sender?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 286.088 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 36.344 Tm /F1 11.8 Tf 16.048 TL (The consumer commits a short database transaction without holding a partition during a slow) Tj T* (network call. This requires a second queue and may reorder independent emails, but isolates) Tj T* (provider outages.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 256.04 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Exercise) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 233.992 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 4.248 Tm /F1 11.8 Tf 16.048 TL (Add a delivery-receipt table and test a duplicate receipt without sending a message.) Tj T* ET
+Q
+Q
+.670588 .776471 .8 RG
+1 w
+n 42 48 m 553 48 l S
+.317647 .407843 .47451 rg
+BT /F2 8 Tf 9.6 TL ET
+BT 1 0 0 1 42 28 Tm (SPRING BOOT     /     E-COMMERCE                                     PHASE  02) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 520 28 Tm (09 / 18) Tj T* ET
+ 
+
+Q
+q
+0.0 0.0 595 842 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+1 1 1 rg
+n
+510 18 55 23 re
+f*
+0 0.466667 0.423529 rg
+BT
+/F2-0 9 Tf
+10.8 TL
+ET
+BT
+1 0 0 1 520 28 Tm
+(09 \057 20) Tj
+T*
+ET
+Q
+
+endstream
+endobj
+40 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+41 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+42 0 obj
+<<
+/Contents 43 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font <<
+/F1 7 0 R
+/F1-0 44 0 R
+/F2 8 0 R
+/F2-0 45 0 R
+/F3 9 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+43 0 obj
+<<
+/Length 5329
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.066667 .172549 .266667 rg
+n
+0 740 m
+595 740 l
+595 740 595 740 595 740 c
+595 842 l
+595 842 595 842 595 842 c
+0 842 l
+0 842 0 842 0 842 c
+0 740 l
+0 740 0 740 0 740 c
+h
+f*
+.588235 .92549 .843137 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 42 805 Tm (ENGINEERING HANDBOOK      /      CHAPTER   07) Tj T* ET
+1 1 1 rg
+BT /F2 23 Tf 27.6 TL ET
+BT 1 0 0 1 42 763 Tm (Rotating sessions and revocation) Tj T* ET
+q
+1 0 0 1 42 652.808 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 52.392 Tm /F1 11.8 Tf 16.048 TL (AuthController issues a ten-minute signed JWT and a random 32-byte opaque refresh cookie.) Tj T* (Sessions stores only a SHA-256 digest of each random refresh value. The family expires after) Tj T* (fourteen days. Both cookies are HttpOnly and SameSite Strict, with Secure enabled by default.) Tj T* (Existing BCrypt password hashing and role checks remain.) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 626.808 m
+553 626.808 l
+553 626.808 553 626.808 553 626.808 c
+553 640.908 l
+553 640.908 553 640.908 553 640.908 c
+42 640.908 l
+42 640.908 42 640.908 42 640.908 c
+42 626.808 l
+42 626.808 42 626.808 42 626.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 629.808 Tm (POST /api/auth/signin -> shop_session + shop_refresh) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 612.808 m
+553 612.808 l
+553 612.808 553 612.808 553 612.808 c
+553 626.908 l
+553 626.908 553 626.908 553 626.908 c
+42 626.908 l
+42 626.908 42 626.908 42 626.908 c
+42 612.808 l
+42 612.808 42 612.808 42 612.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 615.808 Tm (POST /api/auth/refresh -> consume digest -> rotate -> 204) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 598.808 m
+553 598.808 l
+553 598.808 553 598.808 553 598.808 c
+553 612.908 l
+553 612.908 553 612.908 553 612.908 c
+42 612.908 l
+42 612.908 42 612.908 42 612.908 c
+42 598.808 l
+42 598.808 42 598.808 42 598.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 601.808 Tm (POST /api/auth/signout -> revoke family -> expire cookies) Tj T* ET
+q
+1 0 0 1 42 571.76 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Implementation excerpt) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 549.76 m
+553 549.76 l
+553 549.76 553 549.76 553 549.76 c
+553 563.86 l
+553 563.86 553 563.86 553 563.86 c
+42 563.86 l
+42 563.86 42 563.86 42 563.86 c
+42 549.76 l
+42 549.76 42 549.76 42 549.76 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 552.76 Tm (update refresh_token set consumed=true where digest=? and consumed=false) Tj T* ET
+q
+1 0 0 1 42 522.712 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Failure and trade-off) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 436.472 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 68.44 Tm /F1 11.8 Tf 16.048 TL (Sessions.rotate locks the family and consumes one token. A second use revokes the whole) Tj T* (family and returns an empty result so the transaction commits before HTTP 401. Two) Tj T* (simultaneous browser refreshes can trigger this protection. Coordinate refresh in the client. Redis) Tj T* (caches revoked IDs when enabled. SQL is consulted even on a cache miss, at the cost of an) Tj T* (extra read.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 406.424 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Reproduce and debug) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 336.232 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 52.392 Tm /F1 11.8 Tf 16.048 TL (Use ShopFlowTests.replayInvalidatesNewCookieAndLogoutRevokes. Inspect revoked and) Tj T* (consumed flags, never raw cookies. Include CSRF on every auth POST. Fixed per-address) Tj T* (minute limits are 10 for login and 60 each for refresh and signup. Behind a proxy, configure a) Tj T* (trusted address boundary before deployment.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 306.184 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Interview practice) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 284.136 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 4.248 Tm /F2 11.8 Tf 16.048 TL (Why not delete the consumed refresh row?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 225.992 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 36.344 Tm /F1 11.8 Tf 16.048 TL (Deleting it prevents associating a replay with the active family. Keeping a digest until absolute) Tj T* (expiry allows detection without retaining reusable material. Old access tokens from the same) Tj T* (family remain valid until expiry unless revoked.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 195.944 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Exercise) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 157.848 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 20.296 Tm /F1 11.8 Tf 16.048 TL (Test expiration by moving auth_session.expires into the past in an isolated test. Add a second) Tj T* (login and prove family revocation is scoped.) Tj T* ET
+Q
+Q
+.670588 .776471 .8 RG
+1 w
+n 42 48 m 553 48 l S
+.317647 .407843 .47451 rg
+BT /F2 8 Tf 9.6 TL ET
+BT 1 0 0 1 42 28 Tm (SPRING BOOT     /     E-COMMERCE                                     PHASE  02) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 520 28 Tm (10 / 18) Tj T* ET
+ 
+
+Q
+q
+0.0 0.0 595 842 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+1 1 1 rg
+n
+510 18 55 23 re
+f*
+0 0.466667 0.423529 rg
+BT
+/F2-0 9 Tf
+10.8 TL
+ET
+BT
+1 0 0 1 520 28 Tm
+(10 \057 20) Tj
+T*
+ET
+Q
+
+endstream
+endobj
+44 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+45 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+46 0 obj
+<<
+/Contents 47 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font <<
+/F1 7 0 R
+/F1-0 48 0 R
+/F2 8 0 R
+/F2-0 49 0 R
+/F3 9 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+47 0 obj
+<<
+/Length 4968
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.066667 .172549 .266667 rg
+n
+0 740 m
+595 740 l
+595 740 595 740 595 740 c
+595 842 l
+595 842 595 842 595 842 c
+0 842 l
+0 842 0 842 0 842 c
+0 740 l
+0 740 0 740 0 740 c
+h
+f*
+.588235 .92549 .843137 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 42 805 Tm (ENGINEERING HANDBOOK      /      CHAPTER   08) Tj T* ET
+1 1 1 rg
+BT /F2 23 Tf 27.6 TL ET
+BT 1 0 0 1 42 763 Tm (Durable checkout and reconciliation) Tj T* ET
+q
+1 0 0 1 42 652.808 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 52.392 Tm /F1 11.8 Tf 16.048 TL (OrderServiceImpl orchestrates short OrderTransactions methods. reserveCheckout locks the) Tj T* (user and products, writes payment_intent with a UUID reference, records the order and empties) Tj T* (the cart. Only after commit does PaymentLinks call the test provider. apply takes a fresh order) Tj T* (lock, validates INR, paise, reference and link ID and records a terminal transition once.) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 626.808 m
+553 626.808 l
+553 626.808 553 626.808 553 626.808 c
+553 640.908 l
+553 640.908 553 640.908 553 640.908 c
+42 640.908 l
+42 640.908 42 640.908 42 640.908 c
+42 626.808 l
+42 626.808 42 626.808 42 626.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 629.808 Tm (reserveCheckout -> commit -> POST payment_links -> apply -> commit) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 612.808 m
+553 612.808 l
+553 612.808 553 612.808 553 612.808 c
+553 626.908 l
+553 626.908 553 626.908 553 626.908 c
+42 626.908 l
+42 626.908 42 626.908 42 626.908 c
+42 612.808 l
+42 612.808 42 612.808 42 612.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 615.808 Tm (lost response -> lookup by reference -> reconcile -> confirmed or cancelled) Tj T* ET
+q
+1 0 0 1 42 585.76 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Implementation excerpt) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 563.76 m
+553 563.76 l
+553 563.76 553 563.76 553 563.76 c
+553 577.86 l
+553 577.86 553 577.86 553 577.86 c
+42 577.86 l
+42 577.86 42 577.86 42 577.86 c
+42 563.76 l
+42 563.76 42 563.76 42 563.76 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 566.76 Tm (var reservation = tx.reserveCheckout\(email,method,request,key\);) Tj T* ET
+q
+1 0 0 1 42 536.712 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Failure and trade-off) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 450.472 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 68.44 Tm /F1 11.8 Tf 16.048 TL (A timeout can mean the provider succeeded. Keep stock reserved and resolve by reference) Tj T* (rather than issue another create. A definite local rejection compensates stock and restores) Tj T* (missing cart lines. Repeated checkout keys reuse the existing order. Open links are polled every) Tj T* (two minutes. Six unresolved scheduled failures require manual review. Check the reference and) Tj T* (provider settlement before retrying via authenticated refresh. No timer alone releases stock.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 420.424 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Reproduce and debug) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 366.28 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 36.344 Tm /F1 11.8 Tf 16.048 TL (Run lostCreationResponseIsResolvedByReference. The mock verifies a committed intent with no) Tj T* (active transaction. Check webhook signatures on raw bytes in PaymentLinksTests. Provider calls) Tj T* (are mocked and actual sandbox behavior remains unverified.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 336.232 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Interview practice) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 314.184 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 4.248 Tm /F2 11.8 Tf 16.048 TL (Why recheck inside the second lock?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 256.04 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 36.344 Tm /F1 11.8 Tf 16.048 TL (A callback and a poll may both fetch the same paid or expired response. The first writer) Tj T* -0.06384 Tw (transitions the order. The second observes a terminal state and must avoid repeating the event or) Tj T* 0 Tw (inventory change.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 225.992 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Exercise) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 187.896 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 20.296 Tm /F1 11.8 Tf 16.048 TL (Simulate a wrong currency and verify the order remains pending, then resolve with the correct) Tj T* (provider response.) Tj T* ET
+Q
+Q
+.670588 .776471 .8 RG
+1 w
+n 42 48 m 553 48 l S
+.317647 .407843 .47451 rg
+BT /F2 8 Tf 9.6 TL ET
+BT 1 0 0 1 42 28 Tm (SPRING BOOT     /     E-COMMERCE                                     PHASE  02) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 520 28 Tm (11 / 18) Tj T* ET
+ 
+
+Q
+q
+0.0 0.0 595 842 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+1 1 1 rg
+n
+510 18 55 23 re
+f*
+0 0.466667 0.423529 rg
+BT
+/F2-0 9 Tf
+10.8 TL
+ET
+BT
+1 0 0 1 520 28 Tm
+(11 \057 20) Tj
+T*
+ET
+Q
+
+endstream
+endobj
+48 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+49 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+50 0 obj
+<<
+/Contents 51 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font <<
+/F1 7 0 R
+/F1-0 52 0 R
+/F2 8 0 R
+/F2-0 53 0 R
+/F3 9 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+51 0 obj
+<<
+/Length 5627
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.066667 .172549 .266667 rg
+n
+0 740 m
+595 740 l
+595 740 595 740 595 740 c
+595 842 l
+595 842 595 842 595 842 c
+0 842 l
+0 842 0 842 0 842 c
+0 740 l
+0 740 0 740 0 740 c
+h
+f*
+.588235 .92549 .843137 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 42 805 Tm (ENGINEERING HANDBOOK      /      CHAPTER   09) Tj T* ET
+1 1 1 rg
+BT /F2 23 Tf 27.6 TL ET
+BT 1 0 0 1 42 763 Tm (Fulfillment, cancellation and refunds) Tj T* ET
+q
+1 0 0 1 42 636.76 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 68.44 Tm /F1 11.8 Tf 16.048 TL (OrderLifecycle.advance locks the order and checks the next state and seller snapshots. A seller) Tj T* (may advance an entire order only when every line belongs to that seller. Mixed orders and) Tj T* (unknown sellers require an administrator. Owner cancellation is allowed before processing. An) Tj T* (open payment link must first be cancelled at the provider. Order history records actor IDs and) Tj T* (epoch milliseconds.) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 610.76 m
+553 610.76 l
+553 610.76 553 610.76 553 610.76 c
+553 624.86 l
+553 624.86 553 624.86 553 624.86 c
+42 624.86 l
+42 624.86 42 624.86 42 624.86 c
+42 610.76 l
+42 610.76 42 610.76 42 610.76 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 613.76 Tm (PAYMENT_PENDING -> CONFIRMED -> PROCESSING -> SHIPPED -> DELIVERED) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 596.76 m
+553 596.76 l
+553 596.76 553 596.76 553 596.76 c
+553 610.86 l
+553 610.86 553 610.86 553 610.86 c
+42 610.86 l
+42 610.86 42 610.86 42 610.86 c
+42 596.76 l
+42 596.76 42 596.76 42 596.76 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 599.76 Tm (PAYMENT_PENDING or CONFIRMED -> CANCELLED) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 582.76 m
+553 582.76 l
+553 582.76 553 582.76 553 582.76 c
+553 596.86 l
+553 596.86 553 596.86 553 596.86 c
+42 596.86 l
+42 596.86 42 596.86 42 596.86 c
+42 582.76 l
+42 582.76 42 582.76 42 582.76 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 585.76 Tm (REQUESTED -> CHECKING -> COMPLETED / FAILED / MANUAL) Tj T* ET
+q
+1 0 0 1 42 555.712 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Implementation excerpt) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 533.712 m
+553 533.712 l
+553 533.712 553 533.712 553 533.712 c
+553 547.812 l
+553 547.812 553 547.812 553 547.812 c
+42 547.812 l
+42 547.812 42 547.812 42 547.812 c
+42 533.712 l
+42 533.712 42 533.712 42 533.712 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 536.712 Tm (if \(!target.equals\(NEXT.get\(order.getOrderStatus\(\)\)\)\) throw new APIException\("Invalid order) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 519.712 m
+553 519.712 l
+553 519.712 553 519.712 553 519.712 c
+553 533.812 l
+553 533.812 553 533.812 553 533.812 c
+42 533.812 l
+42 533.812 42 533.812 42 533.812 c
+42 519.712 l
+42 519.712 42 519.712 42 519.712 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 522.712 Tm (    transition"\);) Tj T* ET
+q
+1 0 0 1 42 492.664 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Failure and trade-off) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 406.424 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 68.44 Tm /F1 11.8 Tf 16.048 TL (RefundWorker claims one full refund using the order primary key and an immutable receipt. It) Tj T* -0.10632 Tw (never takes a customer amount. An uncertain POST is followed by reads by payment and receipt,) Tj T* 0 Tw (never another automatic POST. Missing provider IDs, mismatches and exhausted retries require) Tj T* (investigation. An external refund outside this application requires operator reconciliation. Partial) Tj T* (refunds and returns are separate future workflows.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 376.376 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Reproduce and debug) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 322.232 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 36.344 Tm /F1 11.8 Tf 16.048 TL (Run ownerCancelsCodOnce, enforceFulfilmentAndOwnership and) Tj T* (paidCancellationReconcilesLostRefundResponse. Inspect refund_request and outbox and check) Tj T* (stock after a second cancellation.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 292.184 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Interview practice) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 270.136 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 4.248 Tm /F2 11.8 Tf 16.048 TL (Why separate order and refund states?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 211.992 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 36.344 Tm /F1 11.8 Tf 16.048 TL (Fulfillment must stop immediately even when a bank has not yet returned the funds.) Tj T* (CANCELLED with REFUND_PENDING describes both facts and prevents a slow refund from) Tj T* (authorizing shipping or a second stock release.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 181.944 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Exercise) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 143.848 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 20.296 Tm /F1 11.8 Tf 16.048 TL (Add a multi-item return using independent line limits and test concurrent attempts to refund the) Tj T* (same line.) Tj T* ET
+Q
+Q
+.670588 .776471 .8 RG
+1 w
+n 42 48 m 553 48 l S
+.317647 .407843 .47451 rg
+BT /F2 8 Tf 9.6 TL ET
+BT 1 0 0 1 42 28 Tm (SPRING BOOT     /     E-COMMERCE                                     PHASE  02) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 520 28 Tm (12 / 18) Tj T* ET
+ 
+
+Q
+q
+0.0 0.0 595 842 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+1 1 1 rg
+n
+510 18 55 23 re
+f*
+0 0.466667 0.423529 rg
+BT
+/F2-0 9 Tf
+10.8 TL
+ET
+BT
+1 0 0 1 520 28 Tm
+(12 \057 20) Tj
+T*
+ET
+Q
+
+endstream
+endobj
+52 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+53 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+54 0 obj
+<<
+/Contents 55 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font <<
+/F1 7 0 R
+/F1-0 56 0 R
+/F2 8 0 R
+/F2-0 57 0 R
+/F3 9 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+55 0 obj
+<<
+/Length 8224
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.066667 .172549 .266667 rg
+n
+0 740 m
+595 740 l
+595 740 595 740 595 740 c
+595 842 l
+595 842 595 842 595 842 c
+0 842 l
+0 842 0 842 0 842 c
+0 740 l
+0 740 0 740 0 740 c
+h
+f*
+.588235 .92549 .843137 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 42 805 Tm (ENGINEERING HANDBOOK      /      CHAPTER   10) Tj T* ET
+1 1 1 rg
+BT /F2 23 Tf 27.6 TL ET
+BT 1 0 0 1 42 763 Tm (HTTP contracts) Tj T* ET
+q
+1 0 0 1 42 652.808 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 52.392 Tm /F1 11.8 Tf 16.048 TL (Get /api/auth/csrf and retain both the XSRF cookie and the named header from the response) Tj T* (before a browser write. Use application/json. AuthController accepts username, email and) Tj T* (password on signup and username and password on signin. Obtain a fresh CSRF token after) Tj T* (changing authentication. JWT and refresh values are HttpOnly cookies.) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 626.808 m
+553 626.808 l
+553 626.808 553 626.808 553 626.808 c
+553 640.908 l
+553 640.908 553 640.908 553 640.908 c
+42 640.908 l
+42 640.908 42 640.908 42 640.908 c
+42 626.808 l
+42 626.808 42 626.808 42 626.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 629.808 Tm (GET /api/public/products/{id}) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 612.808 m
+553 612.808 l
+553 612.808 553 612.808 553 612.808 c
+553 626.908 l
+553 626.908 553 626.908 553 626.908 c
+42 626.908 l
+42 626.908 42 626.908 42 626.908 c
+42 612.808 l
+42 612.808 42 612.808 42 612.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 615.808 Tm (GET /api/public/products?pageNumber=0&pageSize=10) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 598.808 m
+553 598.808 l
+553 598.808 553 598.808 553 598.808 c
+553 612.908 l
+553 612.908 553 612.908 553 612.908 c
+42 612.908 l
+42 612.908 42 612.908 42 612.908 c
+42 598.808 l
+42 598.808 42 598.808 42 598.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 601.808 Tm (POST /api/order/users/payments/COD  Idempotency-Key: demo-1) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 584.808 m
+553 584.808 l
+553 584.808 553 584.808 553 584.808 c
+553 598.908 l
+553 598.908 553 598.908 553 598.908 c
+42 598.908 l
+42 598.908 42 598.908 42 598.908 c
+42 584.808 l
+42 584.808 42 584.808 42 584.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 587.808 Tm ({"addressId":42}) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 570.808 m
+553 570.808 l
+553 570.808 553 570.808 553 570.808 c
+553 584.908 l
+553 584.908 553 584.908 553 584.908 c
+42 584.908 l
+42 584.908 42 584.908 42 584.908 c
+42 570.808 l
+42 570.808 42 570.808 42 570.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 573.808 Tm (GET /api/orders) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 556.808 m
+553 556.808 l
+553 556.808 553 556.808 553 556.808 c
+553 570.908 l
+553 570.908 553 570.908 553 570.908 c
+42 570.908 l
+42 570.908 42 570.908 42 570.908 c
+42 556.808 l
+42 556.808 42 556.808 42 556.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 559.808 Tm (GET /api/orders/{id}/history) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 542.808 m
+553 542.808 l
+553 542.808 553 542.808 553 542.808 c
+553 556.908 l
+553 556.908 553 556.908 553 556.908 c
+42 556.908 l
+42 556.908 42 556.908 42 556.908 c
+42 542.808 l
+42 542.808 42 542.808 42 542.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 545.808 Tm (POST /api/orders/{id}/refresh) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 528.808 m
+553 528.808 l
+553 528.808 553 528.808 553 528.808 c
+553 542.908 l
+553 542.908 553 542.908 553 542.908 c
+42 542.908 l
+42 542.908 42 542.908 42 542.908 c
+42 528.808 l
+42 528.808 42 528.808 42 528.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 531.808 Tm (POST /api/orders/{id}/cancel) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 514.808 m
+553 514.808 l
+553 514.808 553 514.808 553 514.808 c
+553 528.908 l
+553 528.908 553 528.908 553 528.908 c
+42 528.908 l
+42 528.908 42 528.908 42 528.908 c
+42 514.808 l
+42 514.808 42 514.808 42 514.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 517.808 Tm (POST /api/orders/{id}/status/PROCESSING) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 500.808 m
+553 500.808 l
+553 500.808 553 500.808 553 500.808 c
+553 514.908 l
+553 514.908 553 514.908 553 514.908 c
+42 514.908 l
+42 514.908 42 514.908 42 514.908 c
+42 500.808 l
+42 500.808 42 500.808 42 500.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 503.808 Tm (POST /api/auth/refresh) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 486.808 m
+553 486.808 l
+553 486.808 553 486.808 553 486.808 c
+553 500.908 l
+553 500.908 553 500.908 553 500.908 c
+42 500.908 l
+42 500.908 42 500.908 42 500.908 c
+42 486.808 l
+42 486.808 42 486.808 42 486.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 489.808 Tm (POST /api/auth/signout) Tj T* ET
+q
+1 0 0 1 42 459.76 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Implementation excerpt) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 437.76 m
+553 437.76 l
+553 437.76 553 437.76 553 437.76 c
+553 451.86 l
+553 451.86 553 451.86 553 451.86 c
+42 451.86 l
+42 451.86 42 451.86 42 451.86 c
+42 437.76 l
+42 437.76 42 437.76 42 437.76 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 440.76 Tm (@PostMapping\("/status/{target}"\)) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 423.76 m
+553 423.76 l
+553 423.76 553 423.76 553 423.76 c
+553 437.86 l
+553 437.86 553 437.86 553 437.86 c
+42 437.86 l
+42 437.86 42 437.86 42 437.86 c
+42 423.76 l
+42 423.76 42 423.76 42 423.76 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 426.76 Tm (public String advance\(@PathVariable long id,@PathVariable String target\)) Tj T* ET
+q
+1 0 0 1 42 396.712 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Failure and trade-off) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 326.52 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 52.392 Tm /F1 11.8 Tf 16.048 TL -0.107107 Tw (A reused checkout key with a different method or address is rejected. Invalid state changes return) Tj T* 0 Tw (400, invalid auth 401, forbidden access or missing CSRF 403, data conflicts 409 and rate limits) Tj T* (429. The public provider callback POST /api/payments/webhook requires X-Razorpay-Signature) Tj T* (and the exact signed bytes.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 296.472 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Reproduce and debug) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 258.376 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 20.296 Tm /F1 11.8 Tf 16.048 TL (Follow README.md for product, address and cart creation. Use the X-Correlation-ID response) Tj T* (header to locate server logs. Never include raw cookies in a bug report.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 228.328 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Interview practice) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 206.28 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 4.248 Tm /F2 11.8 Tf 16.048 TL (Can a shopper submit a paid status?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 148.136 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 36.344 Tm /F1 11.8 Tf 16.048 TL (The checkout DTO accepts only an address. The server determines prices from locked products) Tj T* (and settlement from verified provider data. A client-supplied payment status cannot authorize) Tj T* (shipment.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 118.088 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Exercise) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 96.04 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 4.248 Tm /F1 11.8 Tf 16.048 TL (Trace an unauthorized order refresh and confirm that the mock provider receives no call.) Tj T* ET
+Q
+Q
+.670588 .776471 .8 RG
+1 w
+n 42 48 m 553 48 l S
+.317647 .407843 .47451 rg
+BT /F2 8 Tf 9.6 TL ET
+BT 1 0 0 1 42 28 Tm (SPRING BOOT     /     E-COMMERCE                                     PHASE  02) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 520 28 Tm (13 / 18) Tj T* ET
+ 
+
+Q
+q
+0.0 0.0 595 842 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+1 1 1 rg
+n
+510 18 55 23 re
+f*
+0 0.466667 0.423529 rg
+BT
+/F2-0 9 Tf
+10.8 TL
+ET
+BT
+1 0 0 1 520 28 Tm
+(13 \057 20) Tj
+T*
+ET
+Q
+
+endstream
+endobj
+56 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+57 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+58 0 obj
+<<
+/Contents 59 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font <<
+/F1 7 0 R
+/F1-0 60 0 R
+/F2 8 0 R
+/F2-0 61 0 R
+/F3 9 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+59 0 obj
+<<
+/Length 5856
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.066667 .172549 .266667 rg
+n
+0 740 m
+595 740 l
+595 740 595 740 595 740 c
+595 842 l
+595 842 595 842 595 842 c
+0 842 l
+0 842 0 842 0 842 c
+0 740 l
+0 740 0 740 0 740 c
+h
+f*
+.588235 .92549 .843137 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 42 805 Tm (ENGINEERING HANDBOOK      /      CHAPTER   11) Tj T* ET
+1 1 1 rg
+BT /F2 23 Tf 27.6 TL ET
+BT 1 0 0 1 42 763 Tm (Test layers and debugging) Tj T* ET
+q
+1 0 0 1 42 652.808 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 52.392 Tm /F1 11.8 Tf 16.048 TL (Default Surefire tests run on H2 with externally generated keys from IsolatedDatabase. The real) Tj T* (MySQL profile constructs a TLS loopback URL and uses the dedicated shop_it account. KafkaIT) Tj T* (and CacheIT use H2 for records and dedicated broker and Redis namespaces. Run them before) Tj T* (setting SHOP_TEST_PORT.) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 626.808 m
+553 626.808 l
+553 626.808 553 626.808 553 626.808 c
+553 640.908 l
+553 640.908 553 640.908 553 640.908 c
+42 640.908 l
+42 640.908 42 640.908 42 640.908 c
+42 626.808 l
+42 626.808 42 626.808 42 626.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 629.808 Tm (mvn clean verify) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 612.808 m
+553 612.808 l
+553 612.808 553 612.808 553 612.808 c
+553 626.908 l
+553 626.908 553 626.908 553 626.908 c
+42 626.908 l
+42 626.908 42 626.908 42 626.908 c
+42 612.808 l
+42 612.808 42 612.808 42 612.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 615.808 Tm (docker compose up -d --wait mysql redis kafka) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 598.808 m
+553 598.808 l
+553 598.808 553 598.808 553 598.808 c
+553 612.908 l
+553 612.908 553 612.908 553 612.908 c
+42 612.908 l
+42 612.908 42 612.908 42 612.908 c
+42 598.808 l
+42 598.808 42 598.808 42 598.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 601.808 Tm (mvn "-Dtest=CacheIT,KafkaIT" test) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 584.808 m
+553 584.808 l
+553 584.808 553 584.808 553 584.808 c
+553 598.908 l
+553 598.908 553 598.908 553 598.908 c
+42 598.908 l
+42 598.908 42 598.908 42 598.908 c
+42 584.808 l
+42 584.808 42 584.808 42 584.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 587.808 Tm ($env:SHOP_TEST_PORT = '13391') Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 570.808 m
+553 570.808 l
+553 570.808 553 570.808 553 570.808 c
+553 584.908 l
+553 584.908 553 584.908 553 584.908 c
+42 584.908 l
+42 584.908 42 584.908 42 584.908 c
+42 570.808 l
+42 570.808 42 570.808 42 570.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 573.808 Tm (mvn "-Dtest=UpgradeIT,*Tests" test) Tj T* ET
+q
+1 0 0 1 42 543.76 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Implementation excerpt) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 521.76 m
+553 521.76 l
+553 521.76 553 521.76 553 521.76 c
+553 535.86 l
+553 535.86 553 535.86 553 535.86 c
+42 535.86 l
+42 535.86 42 535.86 42 535.86 c
+42 521.76 l
+42 521.76 42 521.76 42 521.76 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 524.76 Tm (assertEquals\(0,latest.migrate\(\).migrationsExecuted\);) Tj T* ET
+q
+1 0 0 1 42 494.712 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Failure and trade-off) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 424.52 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 52.392 Tm /F1 11.8 Tf 16.048 TL (Use the environment variables exported in chapter 12. UpgradeIT requires a fresh shop_upgrade) Tj T* (schema and should run once per disposable stack. For later runs omit UpgradeIT or use a new) Tj T* (isolated stack. Never substitute an existing schema. The Windows scripts/test-mysql.ps1 runner) Tj T* (covers the main suite independently.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 394.472 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Reproduce and debug) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 324.28 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 52.392 Tm /F1 11.8 Tf 16.048 TL (Look in target/surefire-reports. Save summaries before another clean. Break at) Tj T* (OrderTransactions.reserve, DeliveryQueue.claim and Inbox.accept. Pause only the current) Tj T* (thread in barrier tests. ShopFlowTests uses mock principals for most business requests and a) Tj T* (real cookie for login. Mock providers do not establish external compatibility.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 294.232 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Interview practice) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 272.184 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 4.248 Tm /F2 11.8 Tf 16.048 TL (Why run H2 and MySQL?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 214.04 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 36.344 Tm /F1 11.8 Tf 16.048 TL (H2 keeps feedback short. InnoDB row locking, dialect validation, default collation and migration) Tj T* (behavior require a real server. A passing controller test cannot establish queue delivery, so) Tj T* (KafkaIT sends real records.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 183.992 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Exercise) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 145.896 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 20.296 Tm /F1 11.8 Tf 16.048 TL (Race two requests against one item, then inspect quantity, order count, order_history and outbox) Tj T* (in the same disposable schema.) Tj T* ET
+Q
+Q
+.670588 .776471 .8 RG
+1 w
+n 42 48 m 553 48 l S
+.317647 .407843 .47451 rg
+BT /F2 8 Tf 9.6 TL ET
+BT 1 0 0 1 42 28 Tm (SPRING BOOT     /     E-COMMERCE                                     PHASE  02) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 520 28 Tm (14 / 18) Tj T* ET
+ 
+
+Q
+q
+0.0 0.0 595 842 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+1 1 1 rg
+n
+510 18 55 23 re
+f*
+0 0.466667 0.423529 rg
+BT
+/F2-0 9 Tf
+10.8 TL
+ET
+BT
+1 0 0 1 520 28 Tm
+(14 \057 20) Tj
+T*
+ET
+Q
+
+endstream
+endobj
+60 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+61 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+62 0 obj
+<<
+/Contents 63 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font <<
+/F1 7 0 R
+/F1-0 64 0 R
+/F2 8 0 R
+/F2-0 65 0 R
+/F3 9 0 R
+/F3-0 66 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+63 0 obj
+<<
+/Length 15248
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.066667 .172549 .266667 rg
+n
+0 740 m
+595 740 l
+595 740 595 740 595 740 c
+595 842 l
+595 842 595 842 595 842 c
+0 842 l
+0 842 0 842 0 842 c
+0 740 l
+0 740 0 740 0 740 c
+h
+f*
+.588235 .92549 .843137 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 42 805 Tm (ENGINEERING HANDBOOK      /      CHAPTER   12) Tj T* ET
+1 1 1 rg
+BT /F2 23 Tf 27.6 TL ET
+BT 1 0 0 1 42 763 Tm (Container and CI runbook) Tj T* ET
+q
+1 0 0 1 42 658.248 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 47.952 Tm /F1 10.8 Tf 14.688 TL (Dockerfile runs the Maven-built jar as an unprivileged user on Java 21. compose.yaml declares the) Tj T* (shop-phase2 project, CPU-aware JVM sizing, memory limits and readiness checks. Ports bind to loopback) Tj T* (only. On fresh volumes scripts/init-shop.sql adds shop_app and shop_upgrade alongside shop_test. Local) Tj T* (services share a development account. Do not reuse this topology for production.) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 632.248 m
+553 632.248 l
+553 632.248 553 632.248 553 632.248 c
+553 646.348 l
+553 646.348 553 646.348 553 646.348 c
+42 646.348 l
+42 646.348 42 646.348 42 646.348 c
+42 632.248 l
+42 632.248 42 632.248 42 632.248 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 635.248 Tm (# PowerShell, project root, new shell) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 618.248 m
+553 618.248 l
+553 618.248 553 618.248 553 618.248 c
+553 632.348 l
+553 632.348 553 632.348 553 632.348 c
+42 632.348 l
+42 632.348 42 632.348 42 632.348 c
+42 618.248 l
+42 618.248 42 618.248 42 618.248 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 621.248 Tm ($env:SHOP_ROOT_PASSWORD = [guid]::NewGuid\(\).ToString\("N"\)) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 604.248 m
+553 604.248 l
+553 604.248 553 604.248 553 604.248 c
+553 618.348 l
+553 618.348 553 618.348 553 618.348 c
+42 618.348 l
+42 618.348 42 618.348 42 618.348 c
+42 604.248 l
+42 604.248 42 604.248 42 604.248 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 607.248 Tm ($env:SHOP_TEST_PASSWORD = [guid]::NewGuid\(\).ToString\("N"\)) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 590.248 m
+553 590.248 l
+553 590.248 553 590.248 553 590.248 c
+553 604.348 l
+553 604.348 553 604.348 553 604.348 c
+42 604.348 l
+42 604.348 42 604.348 42 604.348 c
+42 590.248 l
+42 590.248 42 590.248 42 590.248 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 593.248 Tm ($key = New-Object byte[] 48) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 576.248 m
+553 576.248 l
+553 576.248 553 576.248 553 576.248 c
+553 590.348 l
+553 590.348 553 590.348 553 590.348 c
+42 590.348 l
+42 590.348 42 590.348 42 590.348 c
+42 576.248 l
+42 576.248 42 576.248 42 576.248 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 579.248 Tm ([Security.Cryptography.RandomNumberGenerator]::Create\(\).GetBytes\($key\)) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 562.248 m
+553 562.248 l
+553 562.248 553 562.248 553 562.248 c
+553 576.348 l
+553 576.348 553 576.348 553 576.348 c
+42 576.348 l
+42 576.348 42 576.348 42 576.348 c
+42 562.248 l
+42 562.248 42 562.248 42 562.248 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 565.248 Tm ($env:JWT_SECRET = [Convert]::ToBase64String\($key\)) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 548.248 m
+553 548.248 l
+553 548.248 553 548.248 553 548.248 c
+553 562.348 l
+553 562.348 553 562.348 553 562.348 c
+42 562.348 l
+42 562.348 42 562.348 42 562.348 c
+42 548.248 l
+42 548.248 42 548.248 42 548.248 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 551.248 Tm (mvn clean verify) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 534.248 m
+553 534.248 l
+553 534.248 553 534.248 553 534.248 c
+553 548.348 l
+553 548.348 553 548.348 553 548.348 c
+42 548.348 l
+42 548.348 42 548.348 42 548.348 c
+42 534.248 l
+42 534.248 42 534.248 42 534.248 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 537.248 Tm (docker compose --profile app up -d --build --wait) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 520.248 m
+553 520.248 l
+553 520.248 553 520.248 553 520.248 c
+553 534.348 l
+553 534.348 553 534.348 553 534.348 c
+42 534.348 l
+42 534.348 42 534.348 42 534.348 c
+42 520.248 l
+42 520.248 42 520.248 42 520.248 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 523.248 Tm (curl.exe -fsS http://127.0.0.1:18091/actuator/health) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 506.248 m
+553 506.248 l
+553 506.248 553 506.248 553 506.248 c
+553 520.348 l
+553 520.348 553 520.348 553 520.348 c
+42 520.348 l
+42 520.348 42 520.348 42 520.348 c
+42 506.248 l
+42 506.248 42 506.248 42 506.248 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 509.248 Tm (pwsh -NoProfile -File scripts/smoke-shop.ps1) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 492.248 m
+553 492.248 l
+553 492.248 553 492.248 553 492.248 c
+553 506.348 l
+553 506.348 553 506.348 553 506.348 c
+42 506.348 l
+42 506.348 42 506.348 42 506.348 c
+42 492.248 l
+42 492.248 42 492.248 42 492.248 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 495.248 Tm (docker compose --profile app stop) Tj T* ET
+q
+1 0 0 1 42 466.56 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 2.888 Tm /F2 11.8 Tf 14.688 TL (Implementation excerpt) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 444.56 m
+553 444.56 l
+553 444.56 553 444.56 553 444.56 c
+553 458.66 l
+553 458.66 553 458.66 553 458.66 c
+42 458.66 l
+42 458.66 42 458.66 42 458.66 c
+42 444.56 l
+42 444.56 42 444.56 42 444.56 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 447.56 Tm (depends_on:) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 430.56 m
+553 430.56 l
+553 430.56 553 430.56 553 430.56 c
+553 444.66 l
+553 444.66 553 444.66 553 444.66 c
+42 444.66 l
+42 444.66 42 444.66 42 444.66 c
+42 430.56 l
+42 430.56 42 430.56 42 430.56 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 433.56 Tm (  mysql: {condition: service_healthy}) Tj T* ET
+q
+1 0 0 1 42 404.872 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 2.888 Tm /F2 11.8 Tf 14.688 TL (Failure and trade-off) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 340.12 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 47.952 Tm /F1 10.8 Tf 14.688 TL (Generate credentials once per new volume. Keep them in a password manager or ignored .env before) Tj T* (closing the shell. Never print docker compose config with values. Rotating only the environment does not) Tj T* (change initialized MySQL accounts. The app profile does not receive provider credentials. Kafka uses) Tj T* (local plaintext and one replica.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 311.432 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 2.888 Tm /F2 11.8 Tf 14.688 TL (Reproduce and debug) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 231.992 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 62.64 Tm /F1 10.8 Tf 14.688 TL (The smoke script creates a synthetic customer and COD order and verifies duplicate checkout, refreshed) Tj T* (stock and queued confirmation with mail disabled. Use docker compose --profile app ps. MySQL, Redis,) Tj T* (Kafka and app ports are 13391, 16391, 19091 and 18091. The shop.yml workflow builds on JDK 21, starts) Tj T* -0.114914 Tw (isolated services, runs migration and message tests, uploads text summaries and scans the repository and) Tj T* 0 Tw (jar. CI removes only the runner stack.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 203.304 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 2.888 Tm /F2 11.8 Tf 14.688 TL (Interview practice) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 182.616 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 3.888 Tm /F2 10.8 Tf 14.688 TL (Why use readiness checks?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 143.24 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 18.576 Tm /F1 10.8 Tf 14.688 TL (A running process can still be bootstrapping its controller or tables. Compose waits for service health) Tj T* (before starting the app. A separate HTTP smoke test checks application initialization.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 114.552 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 2.888 Tm /F2 11.8 Tf 14.688 TL (Exercise) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 93.864 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 3.888 Tm /F1 10.8 Tf 14.688 TL (Restart only the Redis service during a catalog request. Observe SQL fallback and resumed cache fills.) Tj T* ET
+Q
+Q
+.670588 .776471 .8 RG
+1 w
+n 42 48 m 553 48 l S
+.317647 .407843 .47451 rg
+BT /F2 8 Tf 9.6 TL ET
+BT 1 0 0 1 42 28 Tm (SPRING BOOT     /     E-COMMERCE                                     PHASE  02) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 520 28 Tm (15 / 18) Tj T* ET
+ 
+
+Q
+q
+0.0 0.0 595 842 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+1 1 1 rg
+n
+0 0 595 842 re
+f*
+0.066667 0.172549 0.266667 rg
+n
+0 740 595 102 re
+f*
+0.588235 0.92549 0.843137 rg
+BT
+/F2-0 9 Tf
+10.8 TL
+ET
+BT
+1 0 0 1 42 805 Tm
+(ENGINEERING HANDBOOK      \057      CHAPTER   12) Tj
+T*
+ET
+1 1 1 rg
+BT
+/F2-0 22 Tf
+26.4 TL
+ET
+BT
+1 0 0 1 42 763 Tm
+(Container and CI runbook) Tj
+T*
+ET
+q
+1 0 0 1 43 660.248 cm
+q
+0.109804 0.207843 0.282353 rg
+BT
+1 0 0 1 0 45.652 Tm
+/F1-0 10.1 Tf
+13.938 TL
+(Dockerfile runs the Maven\055built jar as an unprivileged user on Java 21\056 compose\056yaml declares the shop\055phase2) Tj
+T*
+(project\054 CPU\055aware JVM sizing\054 memory limits and readiness checks\056 Ports bind to loopback only\056 On fresh) Tj
+T*
+(volumes scripts\057init\055shop\056sql adds shop\137app and shop\137upgrade alongside shop\137test\056 Local services share a) Tj
+T*
+(development account\056 Do not reuse this topology for production\056) Tj
+T*
+ET
+Q
+Q
+0.917647 0.952941 0.960784 rg
+n
+42 631.248 511 13.1 re
+f*
+0.066667 0.172549 0.266667 rg
+BT
+/F3-0 8.5 Tf
+10.2 TL
+ET
+BT
+1 0 0 1 48 633.248 Tm
+(\043 PowerShell\054 project root\054 new shell) Tj
+T*
+ET
+0.917647 0.952941 0.960784 rg
+n
+42 618.248 511 13.1 re
+f*
+0.066667 0.172549 0.266667 rg
+BT
+/F3-0 8.5 Tf
+10.2 TL
+ET
+BT
+1 0 0 1 48 620.248 Tm
+(\044env\072SHOP\137ROOT\137PASSWORD \075 \133guid\135\072\072NewGuid\050\051\056ToString\050\042N\042\051) Tj
+T*
+ET
+0.917647 0.952941 0.960784 rg
+n
+42 605.248 511 13.1 re
+f*
+0.066667 0.172549 0.266667 rg
+BT
+/F3-0 8.5 Tf
+10.2 TL
+ET
+BT
+1 0 0 1 48 607.248 Tm
+(\044env\072SHOP\137TEST\137PASSWORD \075 \133guid\135\072\072NewGuid\050\051\056ToString\050\042N\042\051) Tj
+T*
+ET
+0.917647 0.952941 0.960784 rg
+n
+42 592.248 511 13.1 re
+f*
+0.066667 0.172549 0.266667 rg
+BT
+/F3-0 8.5 Tf
+10.2 TL
+ET
+BT
+1 0 0 1 48 594.248 Tm
+(\044key \075 New\055Object byte\133\135 48) Tj
+T*
+ET
+0.917647 0.952941 0.960784 rg
+n
+42 579.248 511 13.1 re
+f*
+0.066667 0.172549 0.266667 rg
+BT
+/F3-0 8.5 Tf
+10.2 TL
+ET
+BT
+1 0 0 1 48 581.248 Tm
+(\133Security\056Cryptography\056RandomNumberGenerator\135\072\072Create\050\051\056GetBytes\050\044key\051) Tj
+T*
+ET
+0.917647 0.952941 0.960784 rg
+n
+42 566.248 511 13.1 re
+f*
+0.066667 0.172549 0.266667 rg
+BT
+/F3-0 8.5 Tf
+10.2 TL
+ET
+BT
+1 0 0 1 48 568.248 Tm
+(\044env\072JWT\137SECRET \075 \133Convert\135\072\072ToBase64String\050\044key\051) Tj
+T*
+ET
+0.917647 0.952941 0.960784 rg
+n
+42 553.248 511 13.1 re
+f*
+0.066667 0.172549 0.266667 rg
+BT
+/F3-0 8.5 Tf
+10.2 TL
+ET
+BT
+1 0 0 1 48 555.248 Tm
+(mvn clean verify) Tj
+T*
+ET
+0.917647 0.952941 0.960784 rg
+n
+42 540.248 511 13.1 re
+f*
+0.066667 0.172549 0.266667 rg
+BT
+/F3-0 8.5 Tf
+10.2 TL
+ET
+BT
+1 0 0 1 48 542.248 Tm
+(docker compose \055\055profile app up \055d \055\055build \055\055wait) Tj
+T*
+ET
+0.917647 0.952941 0.960784 rg
+n
+42 527.248 511 13.1 re
+f*
+0.066667 0.172549 0.266667 rg
+BT
+/F3-0 8.5 Tf
+10.2 TL
+ET
+BT
+1 0 0 1 48 529.248 Tm
+(curl\056exe \055fsS http\072\057\057127\0560\0560\0561\07218091\057actuator\057health) Tj
+T*
+ET
+0.917647 0.952941 0.960784 rg
+n
+42 514.248 511 13.1 re
+f*
+0.066667 0.172549 0.266667 rg
+BT
+/F3-0 8.5 Tf
+10.2 TL
+ET
+BT
+1 0 0 1 48 516.248 Tm
+(pwsh \055NoProfile \055File scripts\057smoke\055shop\056ps1) Tj
+T*
+ET
+0.917647 0.952941 0.960784 rg
+n
+42 501.248 511 13.1 re
+f*
+0.066667 0.172549 0.266667 rg
+BT
+/F3-0 8.5 Tf
+10.2 TL
+ET
+BT
+1 0 0 1 48 503.248 Tm
+(docker compose \055\055profile app stop) Tj
+T*
+ET
+0 0.466667 0.423529 rg
+BT
+/F2-0 11 Tf
+13.2 TL
+ET
+BT
+1 0 0 1 42 480.248 Tm
+(Implementation excerpt) Tj
+T*
+ET
+0.917647 0.952941 0.960784 rg
+n
+42 459.248 511 13.1 re
+f*
+0.066667 0.172549 0.266667 rg
+BT
+/F3-0 8.5 Tf
+10.2 TL
+ET
+BT
+1 0 0 1 48 461.248 Tm
+(depends\137on\072) Tj
+T*
+ET
+0.917647 0.952941 0.960784 rg
+n
+42 446.248 511 13.1 re
+f*
+0.066667 0.172549 0.266667 rg
+BT
+/F3-0 8.5 Tf
+10.2 TL
+ET
+BT
+1 0 0 1 48 448.248 Tm
+(  mysql\072 \173condition\072 service\137healthy\175) Tj
+T*
+ET
+0 0.466667 0.423529 rg
+BT
+/F2-0 11 Tf
+13.2 TL
+ET
+BT
+1 0 0 1 42 425.248 Tm
+(Failure and trade\055off) Tj
+T*
+ET
+q
+1 0 0 1 43 362.496 cm
+q
+0.109804 0.207843 0.282353 rg
+BT
+1 0 0 1 0 45.652 Tm
+/F1-0 10.1 Tf
+13.938 TL
+-0.028506 Tw
+(Generate credentials once per new volume\056 Keep them in a password manager or ignored \056env before closing the) Tj
+T*
+0 Tw
+(shell\056 Never print docker compose config with values\056 Rotating only the environment does not change initialized) Tj
+T*
+(MySQL accounts\056 The app profile does not receive provider credentials\056 Kafka uses local plaintext and one) Tj
+T*
+(replica\056) Tj
+T*
+ET
+Q
+Q
+0 0.466667 0.423529 rg
+BT
+/F2-0 11 Tf
+13.2 TL
+ET
+BT
+1 0 0 1 42 334.496 Tm
+(Reproduce and debug) Tj
+T*
+ET
+q
+1 0 0 1 43 229.93 cm
+q
+BT
+1 0 0 1 0 87.466 Tm
+13.938 TL
+/F1-0 10.1 Tf
+0.109804 0.207843 0.282353 rg
+(The smoke script creates a synthetic customer and COD order and verifies duplicate checkout\054 refreshed stock) Tj
+T*
+(and queued confirmation with mail disabled\056 Use docker compose \055\055profile app ps\056 MySQL\054 Redis\054 Kafka and app) Tj
+T*
+-0.127724 Tw
+(ports are 13391\054 16391\054 19091 and 18091\056 The shop\056yml workflow builds on JDK 21\054 starts isolated services\054 runs) Tj
+T*
+0 Tw
+(migration and message tests\054 uploads text summaries and runs a separate security job\056 Gitleaks checks tracked) Tj
+T*
+(source\056 Trivy reads Maven) Tj
+(\047) Tj
+(s CycloneDX inventory and scripts\057check\137scan\056py requires the same package URLs\054) Tj
+T*
+(names and versions in the result\056 Empty coverage or a high or critical finding fails CI\056 See) Tj
+T*
+(PHASE\1372\137VERIFICATION\056md\056 CI removes only the runner stack\056) Tj
+T*
+ET
+Q
+Q
+0 0.466667 0.423529 rg
+BT
+/F2-0 11 Tf
+13.2 TL
+ET
+BT
+1 0 0 1 42 201.93 Tm
+(Interview practice) Tj
+T*
+ET
+0 0.466667 0.423529 rg
+BT
+/F2-0 11 Tf
+13.2 TL
+ET
+BT
+1 0 0 1 42 181.93 Tm
+(Why use readiness checks\077) Tj
+T*
+ET
+q
+1 0 0 1 43 147.054 cm
+q
+0.109804 0.207843 0.282353 rg
+BT
+1 0 0 1 0 17.776 Tm
+/F1-0 10.1 Tf
+13.938 TL
+(A running process can still be bootstrapping its controller or tables\056 Compose waits for service health before) Tj
+T*
+(starting the app\056 A separate HTTP smoke test checks application initialization\056) Tj
+T*
+ET
+Q
+Q
+0 0.466667 0.423529 rg
+BT
+/F2-0 11 Tf
+13.2 TL
+ET
+BT
+1 0 0 1 42 119.054 Tm
+(Exercise) Tj
+T*
+ET
+q
+1 0 0 1 43 98.116 cm
+q
+0.109804 0.207843 0.282353 rg
+BT
+1 0 0 1 0 3.838 Tm
+/F1-0 10.1 Tf
+13.938 TL
+(Restart only the Redis service during a catalog request\056 Observe SQL fallback and resumed cache fills\056) Tj
+T*
+ET
+Q
+Q
+0.317647 0.407843 0.47451 rg
+BT
+/F2-0 8 Tf
+9.6 TL
+ET
+BT
+1 0 0 1 42 28 Tm
+(SPRING BOOT     \057     E\055COMMERCE                                     PHASE  02) Tj
+T*
+ET
+1 1 1 rg
+n
+510 18 55 23 re
+f*
+0 0.466667 0.423529 rg
+BT
+/F2-0 9 Tf
+10.8 TL
+ET
+BT
+1 0 0 1 520 28 Tm
+(15 \057 20) Tj
+T*
+ET
+Q
+
+endstream
+endobj
+64 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+65 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+66 0 obj
+<<
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+/Name /F3
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+67 0 obj
+<<
+/Contents 68 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font <<
+/F1 7 0 R
+/F1-0 69 0 R
+/F2 8 0 R
+/F2-0 70 0 R
+/F3 9 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+68 0 obj
+<<
+/Length 4753
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.066667 .172549 .266667 rg
+n
+0 740 m
+595 740 l
+595 740 595 740 595 740 c
+595 842 l
+595 842 595 842 595 842 c
+0 842 l
+0 842 0 842 0 842 c
+0 740 l
+0 740 0 740 0 740 c
+h
+f*
+.588235 .92549 .843137 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 42 805 Tm (ENGINEERING HANDBOOK      /      CHAPTER   13) Tj T* ET
+1 1 1 rg
+BT /F2 23 Tf 27.6 TL ET
+BT 1 0 0 1 42 763 Tm (Design decisions and limits) Tj T* ET
+q
+1 0 0 1 42 652.808 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 52.392 Tm /F1 11.8 Tf 16.048 TL (Keep the transaction owner explicit. OrderServiceImpl has no transaction, OrderTransactions) Tj T* (owns each locked step, and Journal requires an existing transaction. DeliveryQueue accepts only) Tj T* (two internal table identifiers. External data uses SQL parameters. RequestContext generates) Tj T* (correlation IDs and KafkaOrders logs event IDs and attempts.) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 626.808 m
+553 626.808 l
+553 626.808 553 626.808 553 626.808 c
+553 640.908 l
+553 640.908 553 640.908 553 640.908 c
+42 640.908 l
+42 640.908 42 640.908 42 640.908 c
+42 626.808 l
+42 626.808 42 626.808 42 626.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 629.808 Tm (SQL boundary A -> remote effect -> SQL boundary B) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 612.808 m
+553 612.808 l
+553 612.808 553 612.808 553 612.808 c
+553 626.908 l
+553 626.908 553 626.908 553 626.908 c
+42 626.908 l
+42 626.908 42 626.908 42 626.908 c
+42 612.808 l
+42 612.808 42 612.808 42 612.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 615.808 Tm (lock order -> inspect state -> update -> journal -> commit) Tj T* ET
+q
+1 0 0 1 42 585.76 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Implementation excerpt) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 563.76 m
+553 563.76 l
+553 563.76 553 563.76 553 563.76 c
+553 577.86 l
+553 577.86 553 577.86 553 577.86 c
+42 577.86 l
+42 577.86 42 577.86 42 577.86 c
+42 563.76 l
+42 563.76 42 563.76 42 563.76 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 566.76 Tm (@Transactional\(isolation=Isolation.READ_COMMITTED\)) Tj T* ET
+q
+1 0 0 1 42 536.712 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Failure and trade-off) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 466.52 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 52.392 Tm /F1 11.8 Tf 16.048 TL -0.134867 Tw (A clean transaction cannot guarantee exactly-once remote effects. Avoid wrapping checkout in an) Tj T* 0 Tw (ambient transaction. A single scheduler pool can saturate when providers stall. The order lock) Tj T* (serializes state changes but cannot undo an already accepted provider action. Short timeouts,) Tj T* (leases and manual review limit the damage.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 436.472 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Reproduce and debug) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 382.328 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 36.344 Tm /F1 11.8 Tf 16.048 TL (For a stuck order inspect payment_intent state, due and attempts; then inspect refund_request or) Tj T* (outbox by order ID. Never reset jobs before checking provider evidence. Use only data you are) Tj T* (authorized to inspect.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 352.28 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Interview practice) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 330.232 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 4.248 Tm /F2 11.8 Tf 16.048 TL (Why not keep payment and shipping in one state column?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 272.088 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 36.344 Tm /F1 11.8 Tf 16.048 TL (A shipping state says which operational action is allowed. A settlement state describes money) Tj T* (movement. An order can be cancelled while a refund is pending. Separating them makes the) Tj T* (valid combinations explicit and prevents shipping logic from handling bank delays.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 242.04 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Exercise) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 219.992 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 4.248 Tm /F1 11.8 Tf 16.048 TL (Write a consistency query that flags a shipped order with an unpaid Razorpay payment.) Tj T* ET
+Q
+Q
+.670588 .776471 .8 RG
+1 w
+n 42 48 m 553 48 l S
+.317647 .407843 .47451 rg
+BT /F2 8 Tf 9.6 TL ET
+BT 1 0 0 1 42 28 Tm (SPRING BOOT     /     E-COMMERCE                                     PHASE  02) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 520 28 Tm (16 / 18) Tj T* ET
+ 
+
+Q
+q
+0.0 0.0 595 842 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+1 1 1 rg
+n
+510 18 55 23 re
+f*
+0 0.466667 0.423529 rg
+BT
+/F2-0 9 Tf
+10.8 TL
+ET
+BT
+1 0 0 1 520 28 Tm
+(16 \057 20) Tj
+T*
+ET
+Q
+
+endstream
+endobj
+69 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+70 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+71 0 obj
+<<
+/Contents 72 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font <<
+/F1 7 0 R
+/F1-0 73 0 R
+/F2 8 0 R
+/F2-0 74 0 R
+/F3 9 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+72 0 obj
+<<
+/Length 5241
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.066667 .172549 .266667 rg
+n
+0 740 m
+595 740 l
+595 740 595 740 595 740 c
+595 842 l
+595 842 595 842 595 842 c
+0 842 l
+0 842 0 842 0 842 c
+0 740 l
+0 740 0 740 0 740 c
+h
+f*
+.588235 .92549 .843137 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 42 805 Tm (ENGINEERING HANDBOOK      /      CHAPTER   14) Tj T* ET
+1 1 1 rg
+BT /F2 23 Tf 27.6 TL ET
+BT 1 0 0 1 42 763 Tm (Interview drills) Tj T* ET
+q
+1 0 0 1 42 668.856 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 36.344 Tm /F1 11.8 Tf 16.048 TL (Use a concrete request as evidence. Start with the invariant, name the transaction owner,) Tj T* (describe an interleaving and finish with an assertion. ShopFlowTests, InboxTests and KafkaIT) Tj T* (provide small examples you can explain on a whiteboard.) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 642.856 m
+553 642.856 l
+553 642.856 553 642.856 553 642.856 c
+553 656.956 l
+553 656.956 553 656.956 553 656.956 c
+42 656.956 l
+42 656.956 42 656.956 42 656.956 c
+42 642.856 l
+42 642.856 42 642.856 42 642.856 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 645.856 Tm (Buyer A reserves the last unit and commits.) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 628.856 m
+553 628.856 l
+553 628.856 553 628.856 553 628.856 c
+553 642.956 l
+553 642.956 553 642.956 553 642.956 c
+42 642.956 l
+42 642.956 42 642.956 42 642.956 c
+42 628.856 l
+42 628.856 42 628.856 42 628.856 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 631.856 Tm (Buyer B acquires the lock and sees zero.) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 614.856 m
+553 614.856 l
+553 614.856 553 614.856 553 614.856 c
+553 628.956 l
+553 628.956 553 628.956 553 628.956 c
+42 628.956 l
+42 628.956 42 628.956 42 628.956 c
+42 614.856 l
+42 614.856 42 614.856 42 614.856 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 617.856 Tm (Expected outcome: one order, zero remaining units.) Tj T* ET
+q
+1 0 0 1 42 587.808 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Implementation excerpt) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 565.808 m
+553 565.808 l
+553 565.808 553 565.808 553 565.808 c
+553 579.908 l
+553 579.908 553 579.908 553 579.908 c
+42 579.908 l
+42 579.908 42 579.908 42 579.908 c
+42 565.808 l
+42 565.808 42 565.808 42 565.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 568.808 Tm (@Lock\(LockModeType.PESSIMISTIC_WRITE\)) Tj T* ET
+q
+1 0 0 1 42 538.76 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Failure and trade-off) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 468.568 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 52.392 Tm /F1 11.8 Tf 16.048 TL (Why is a stock check followed by a save unsafe? Two readers can both see one unit. Even a) Tj T* (non-negative constraint can miss a lost update if both write zero. PESSIMISTIC_WRITE) Tj T* -0.120862 Tw (serializes the read and the decrement. Sorting product IDs reduces deadlocks in multi-line orders,) Tj T* 0 Tw (but transaction retries may still be needed.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 438.52 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Reproduce and debug) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 368.328 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 52.392 Tm /F1 11.8 Tf 16.048 TL (Why can an expired link restore inventory twice? Two deliveries could both read) Tj T* (PAYMENT_PENDING before either saves. OrderTransactions.apply reacquires the row lock and) Tj T* (rechecks the state. An early terminal return stops the second restoration. Demonstrate this with) Tj T* (expiryReleasesOnce.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 338.28 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Interview practice) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 316.232 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 4.248 Tm /F2 11.8 Tf 16.048 TL (What happens if the consumer commits SQL and crashes before offset commit?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 242.04 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 52.392 Tm /F1 11.8 Tf 16.048 TL (Kafka redelivers. Inbox sees the committed processed_event key, returns successfully and the) Tj T* (offset advances. If the SQL transaction had failed instead, neither the marker nor the notification) Tj T* (would exist. A retry could still perform the work. Permanent poison records move to a dead-letter) Tj T* (topic after bounded retries.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 211.992 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Exercise) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 173.896 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 20.296 Tm /F1 11.8 Tf 16.048 TL (Explain why deleting processed_event rows earlier than the replay horizon changes your) Tj T* (guarantee. Then compare token reuse detection with duplicate event handling.) Tj T* ET
+Q
+Q
+.670588 .776471 .8 RG
+1 w
+n 42 48 m 553 48 l S
+.317647 .407843 .47451 rg
+BT /F2 8 Tf 9.6 TL ET
+BT 1 0 0 1 42 28 Tm (SPRING BOOT     /     E-COMMERCE                                     PHASE  02) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 520 28 Tm (17 / 18) Tj T* ET
+ 
+
+Q
+q
+0.0 0.0 595 842 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+1 1 1 rg
+n
+510 18 55 23 re
+f*
+0 0.466667 0.423529 rg
+BT
+/F2-0 9 Tf
+10.8 TL
+ET
+BT
+1 0 0 1 520 28 Tm
+(17 \057 20) Tj
+T*
+ET
+Q
+
+endstream
+endobj
+73 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+74 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+75 0 obj
+<<
+/Contents 76 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font <<
+/F1 7 0 R
+/F1-0 77 0 R
+/F2 8 0 R
+/F2-0 78 0 R
+/F3 9 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+76 0 obj
+<<
+/Length 4777
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.066667 .172549 .266667 rg
+n
+0 740 m
+595 740 l
+595 740 595 740 595 740 c
+595 842 l
+595 842 595 842 595 842 c
+0 842 l
+0 842 0 842 0 842 c
+0 740 l
+0 740 0 740 0 740 c
+h
+f*
+.588235 .92549 .843137 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 42 805 Tm (ENGINEERING HANDBOOK      /      CHAPTER   15) Tj T* ET
+1 1 1 rg
+BT /F2 23 Tf 27.6 TL ET
+BT 1 0 0 1 42 763 Tm (Practice roadmap) Tj T* ET
+q
+1 0 0 1 42 652.808 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 52.392 Tm /F1 11.8 Tf 16.048 TL (Week 1. Trace one authenticated request through WebSecurityConfig, AuthController, Sessions) Tj T* (and the repositories. Draw the cookies and CSRF header separately. Week 2. Debug stock) Tj T* (contention and inspect Flyway metadata. Week 3. Run Redis and Kafka outage experiments.) Tj T* (Week 4. Explain provider uncertainty and practice a recovery drill.) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 626.808 m
+553 626.808 l
+553 626.808 553 626.808 553 626.808 c
+553 640.908 l
+553 640.908 553 640.908 553 640.908 c
+42 640.908 l
+42 640.908 42 640.908 42 640.908 c
+42 626.808 l
+42 626.808 42 626.808 42 626.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 629.808 Tm (Study loop: predict -> reproduce -> inspect -> change -> retest) Tj T* ET
+.917647 .952941 .960784 rg
+n
+42 612.808 m
+553 612.808 l
+553 612.808 553 612.808 553 612.808 c
+553 626.908 l
+553 626.908 553 626.908 553 626.908 c
+42 626.908 l
+42 626.908 42 626.908 42 626.908 c
+42 612.808 l
+42 612.808 42 612.808 42 612.808 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 615.808 Tm (Evidence: assertion + SQL state + sanitized log + trade-off) Tj T* ET
+q
+1 0 0 1 42 585.76 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Implementation excerpt) Tj T* ET
+Q
+Q
+.917647 .952941 .960784 rg
+n
+42 563.76 m
+553 563.76 l
+553 563.76 553 563.76 553 563.76 c
+553 577.86 l
+553 577.86 553 577.86 553 577.86 c
+42 577.86 l
+42 577.86 42 577.86 42 577.86 c
+42 563.76 l
+42 563.76 42 563.76 42 563.76 c
+h
+f*
+.066667 .172549 .266667 rg
+BT /F3 8.95 Tf 10.74 TL ET
+BT 1 0 0 1 49 566.76 Tm (verify\(links,times\(1\)\).refund\(payment,receipt,17999,true\);) Tj T* ET
+q
+1 0 0 1 42 536.712 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Failure and trade-off) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 482.568 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 36.344 Tm /F1 11.8 Tf 16.048 TL (Avoid memorizing framework annotations without knowing the failure they prevent. A passing) Tj T* (mock cannot prove network behavior. A successful container run cannot prove disaster recovery.) Tj T* (Keep test results and limitations together.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 452.52 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Reproduce and debug) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 398.376 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 36.344 Tm /F1 11.8 Tf 16.048 TL -0.121769 Tw (Begin with mvn clean verify. Then run CacheIT, KafkaIT and UpgradeIT on isolated infrastructure.) Tj T* 0 Tw (Practice finding the exact failed invariant before changing code. Preserve the existing tests in) Tj T* (every exercise.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 368.328 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Interview practice) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 346.28 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 4.248 Tm /F2 11.8 Tf 16.048 TL (How would you present this project in an interview?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 272.088 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 52.392 Tm /F1 11.8 Tf 16.048 TL (Describe one order with contention, one payment timeout and one Kafka replay. Name the) Tj T* (responsible classes and transaction boundaries. Explain how durable state guides recovery and) Tj T* (which effects still need manual review. Distinguish local evidence from unverified external) Tj T* (integrations.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 242.04 cm
+q
+0 .466667 .423529 rg
+BT 1 0 0 1 0 3.248 Tm /F2 12.8 Tf 16.048 TL (Exercise) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 203.944 cm
+q
+.109804 .207843 .282353 rg
+BT 1 0 0 1 0 20.296 Tm /F1 11.8 Tf 16.048 TL (Build a five-minute demonstration using only test data. Show a denied seller action, a duplicate) Tj T* (checkout, one notification after replay and a refund awaiting reconciliation.) Tj T* ET
+Q
+Q
+.670588 .776471 .8 RG
+1 w
+n 42 48 m 553 48 l S
+.317647 .407843 .47451 rg
+BT /F2 8 Tf 9.6 TL ET
+BT 1 0 0 1 42 28 Tm (SPRING BOOT     /     E-COMMERCE                                     PHASE  02) Tj T* ET
+0 .466667 .423529 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 520 28 Tm (18 / 18) Tj T* ET
+ 
+
+Q
+q
+0.0 0.0 595 842 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+1 1 1 rg
+n
+510 18 55 23 re
+f*
+0 0.466667 0.423529 rg
+BT
+/F2-0 9 Tf
+10.8 TL
+ET
+BT
+1 0 0 1 520 28 Tm
+(18 \057 20) Tj
+T*
+ET
+Q
+
+endstream
+endobj
+77 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+78 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+79 0 obj
+<<
+/Contents 80 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font 81 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+80 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ]
+/Length 1845
+>>
+stream
+Gau0CCN%rc'`FV1EBg<hU?F3)du^G5R]T/m`,.H+^d(Q"bsj$[P)AT(qAiJ>j(qGP@\+&(+k-1.c9:nOU(GYl^K+"%<tdXj3MIq!ac)rN887X\`fl#tbjd)0Ll+/b7hio?G<J0PphQ"HP`7GU_O*0Xfuo!j/'Boo-lDX?b;>%gJ)7enC#hF15rj2*j_+oHNN!=BROm]BI!'mX2'1X[>b0?5e#V*(Y-3=$s#B9#DT?DYD_<Add*;@'`VAKeQfnTI51ASh1Q?eOHuL,'m,ED^h.,>2Sp9-7(Mg;aA0\Id1tS6jRWbF)Bdo#"2=Z$rf@5VUApV/N0,R,HSt]>^4=nVhmo`u6W%So+jCq1_Nq[QB<_,M;e2KhDimBQ7bu2]BdK^_&])b$RemL?BIJMoAgWW$'o<lrXZ9s4qS*-Xc8,<.)N8sIPaf*unQJUngk!V">KGF7Za&>]%iVl_Ld665`PB9U"HE0E5(U@ee>0+6%2J_%f+5`"Q?[D4OA+DVE/*XX!227;,F30jklX(.1k7c#//1ACMMM(4\'TUt8+Elj@nEtrS)8&IDJP*5@)!0&(=/a3ZJs^L7nQC5-8rL61B3Ha42f$p#jp\ap[('HVUY7M-Tki2;.^a(]K0GmceHBu&:&f3M/74R>R&$/8A5.PnXZ!^0R]^Lm[L`DM;KUeRP%urj%=#f#9QuST.0h#NZVt28%Y^%&C>Nu6F'6&;$g)njZLG&6.3u*LXeX!=HbOUW=J7!C7EjO!S#XaXSZ:Y)Z1gQ$ct^Cu8(PY>J;@46@nj9V+\dm=GK^/QhsgOSW+S]\;=nsajIUEo!t/F,pq,_;(&B?dUh(P,@C]_P*/?foAHbi1kjXgqRb8EC:BHm&+hg?d>(E:<l1"Dsp#W(fY%eA^O!5*n:_J?>,%*neKgp>,k)+'mU'97`l`.dhf>#c\QmF]eL#-IsFJ'_p_'hifV1f)iQK^E=-W@D]4r`TU"'0,h6;`h+f&;MP8f[6_q3W;%Wtk]k_n+jV#9(I^FV#co+btOkY_R_tjcn@S\2R:.MV3M,@*u6BTYhubY!W&e%q2+&8@-ejm-#%n8aZAr7GDR2QE9SMfpk8qOJGR%r!3%[76q]Uhie>L"(>"?5tJSN`h?f@%4tS>q?jj-j'tT7A$jL#HT)2hVUD3Hk+l2MlL%I">!]do>X@JqYQ_D8]%b?hnGUVd,EclbIEFNY>lV)i6RVRjlKNr/K!gN3JHAT6#=HK9j4\nCd$65FC\_?[g>.S-'9g3m6W'"/L38N-jt<Q9P@20mG]An4*#]9Y6a'`rJ.pIbaZ75/orQknl<;,.o0"iRaYF+',=V`DS0F5IdqTV<H;ZM]0FZD#s-O^seJ*'t5Sm6k\(m\67o5,`2(Gejcq:FZbg6hIi8/FOS<.T#bn9#HUUFECV2sCd-;dRG57iG9k\Vmf@_UIpl<D#=)oZQi6,22]?_MV/9C.gGlmp<]VtH2VZ^S"p;2u"H_F".gd-M`'g].V/DE!nLl\C#qp5f9L3aI<pO9Nl`EZ?M_M@>7FW83=u");ASk7J:BZ%oF<4[?)q_,jTOkj_S"a&)jgpH09&04lVP^V'=$deKM2B-5-Dd*Kt%T@n#1D2..JFR(cl=,!?'[^(&JJGN>UG?*=>gZe6A07`=CbGNL&f8!UKh!?^:+/((jeariY6lE.,le<6*f]gVOPrIK?NLO$RZaD#3,HNQ>d1L*F%@jgu8Sf&5ZC<.KmUil)rBCl)P%!HHLU*gHRdJrtQ*.cp+TF@`I;@`So65&]A"2i?Y`4^iXtMHK2eQWHcK!`Mdp&=Nj)<c!8I.M-QBYqp-dPo/^N7_h`Si05BS9LJE5s1Dr!gaV)(5~>
+endstream
+endobj
+81 0 obj
+<<
+/F1 82 0 R
+/F2 83 0 R
+>>
+endobj
+82 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+83 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+84 0 obj
+<<
+/Contents 85 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font 86 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+85 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ]
+/Length 1895
+>>
+stream
+Gatm;>uTK;'Rf.GgrF:;>hcM(kE3'Dd$E$F8n[mpUY&2?`g49#9Ls[3*m%!(?0K_i,YX.]FMH,3kK4BjpdY7lBSbM?l-3p1;,#G!77iTfoHT?n#=4a91Sc-3`b@3&+R[SKi]pu;0F90KV%eV<Bhn9O#=4gAnK=Z9e3BQQK4s28pF]nnGn4>FD`lruZjA(9.1]@G2Y:`HH$;FiO0?hVn*'+_o)%1bb7EYuDu.BEpuKWKq=G3/)W.'G^[CO.^X;[89j^!2a9UULf<NXSc?@l(p-$V(hY4!M%F'SXKj5J#$CTG7),C*1P[#"%JW!nM%C631).hb\:N0"6*-Q^X?o(GrMD?1C9mo>8P"eL]e0uHP0YTB;Cmb+pioFMJcNCPZ)MPobn^BD&d+c47957V7A.-+ErM=5J;7=5%j#GpB)NFHTW&M<0oSXE5Fdu3E`\1)+0FIQ@@"MG4-5c/"5AtV,hh82)6L\XHri>?,pI,ifhXX77'Y9r6:!9W*eW))&r1T=h%X-#"Pbqk#%V*QfXp7f`b!XZ9G3'b&kYu#q#pS*&;&TUPm#0oc-upISZnrU0I,;'('rMq<YniK)M,n?699S_Ed)(Zle\l!Td,pX88X3CWe1b*+g]V^KDE5B8c]+++b$/;=(>KIjc["IXfp1:Ro;WM7Wk#KYbI%pS_SC;p;-8.FPbfXEiL-icCM0F8:<MrKf=^;Yd$fWpI%aCl,nK5BRkGWo=<O_+gpu-mKZL'k.@:QX\l'fAenS3gaV:b/D1tM;7*&3VQHXCGph/S&>t`bWCRXdFFhjr"A#uWpSI`u]HXdMa]&`]OV[*!F`qOro-&lDq\0K0%c<IRSMfnf[%N&7JYX_mA$MtfY&hkG#P!-/6rVNcs$A3"'KN,2h-/50/VRb+X<S-OP"?<]%$.b?rZ!;A18jk1</!=Y&n9,iYkq_$/)#&n6DE$?+JAV@1ni)hKZ$8^Q`R%"0Zd-)VLF=B+>_%Ho"(8BqNdo?ffrX6Q2fYe4c!?gPE^f)6D9l9a0>Lt"@:6XF,lmCs4)7'*DhR!SciAH(7=fPWJ$g!g&6A\`I*flS8FnhsY3lUkClb"H%7@;nCMQu?4Yd5fHaFf'DYc]0oSSOJ"b2OVE"TUJZ[ZC4Ph(7g=%Y./2,J(V0f[2hjt%kFqWAEKkql]9;Y5+tS'Bj^kC]9Wf%6NYp6Tsa'XFZ!-d+]m<jc5XS?&fH3g:[<brL2UgBoh,c$=F/o;2M#(KfU("o36fNRrfO[JnlC&"0DWPWUE=P.2#\1glTX#eh-E>G<%:MWLO1;=5\!f2ZI3(6B'F$B^*YFM,8qY2ijO`\Sj4M;'%:EZIM^6790Wh)NM]0a!G-]19.8il'mFji)A,X%P#_@@s)VEAe0@?Q;?6E+5(1KIOsgD[nTVfI`o9"&g]A[_tif*$S_McnY;+WpQT(TUW?o]E*BUD3he5nJ\lVC"A-potIF,WSWoO6L1AXh+0?7d+gr)Y$=nO!DnfC\6:q9"g5O4@16glbA'/]/'bM3$MRE"aUK'qcXPS8%cX%ON<HeG_Ms9fYLorWQpQ+qKRtG-+-&'X2H+gE!ijAO6F]OEj!8Yqq/&)L0co=%[b[!0Nq,$Jj'NcDs,$;X$ZJ>$*FFlB`SYS&-?=E]E]cM"S-2RNB8.LGgEC$ogCLj/_;K!G"B=QIh?eP[c02ZVh-q?Cj<G[(gJ,P/2=mkA[?@r7KQ:S_BR;h6'=[3m`Coj'FOe0e,PZ/b_o[+S>/5D2Xa)H&%WJN>0%t2D$Np@km5mm!K'%9bFkmB8i)[Pj-_A.^ZT1c=2,/fBdgn^g?0t*Ip,&TD?MF;[J!n34h"8F0h"^*oo&=,+FY]h\HorH<iKJ2*&g@jY3Hgu.%plJ7s2h<T)Md(_n_Y:C+)]Wni,<0Z,HC~>
+endstream
+endobj
+86 0 obj
+<<
+/F1 87 0 R
+/F2 88 0 R
+>>
+endobj
+87 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+88 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+89 0 obj
+<<
+/D [ 10 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+90 0 obj
+<<
+/A 89 0 R
+/Title (Contents)
+/Parent 91 0 R
+/Count 0
+/Next 93 0 R
+>>
+endobj
+91 0 obj
+<<
+/First 90 0 R
+/Count 7
+/Last 103 0 R
+>>
+endobj
+92 0 obj
+<<
+/D [ 14 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+93 0 obj
+<<
+/A 92 0 R
+/Title (System maps)
+/Prev 90 0 R
+/Parent 91 0 R
+/Count 0
+/Next 95 0 R
+>>
+endobj
+94 0 obj
+<<
+/D [ 42 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+95 0 obj
+<<
+/A 94 0 R
+/Title (Session security)
+/Prev 93 0 R
+/Parent 91 0 R
+/Count 0
+/Next 97 0 R
+>>
+endobj
+96 0 obj
+<<
+/D [ 58 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+97 0 obj
+<<
+/A 96 0 R
+/Title (Testing)
+/Prev 95 0 R
+/Parent 91 0 R
+/Count 0
+/Next 99 0 R
+>>
+endobj
+98 0 obj
+<<
+/D [ 62 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+99 0 obj
+<<
+/A 98 0 R
+/Title (Docker and CI)
+/Prev 97 0 R
+/Parent 91 0 R
+/Count 0
+/Next 101 0 R
+>>
+endobj
+100 0 obj
+<<
+/D [ 79 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+101 0 obj
+<<
+/A 100 0 R
+/Title (Dependency coverage)
+/Prev 99 0 R
+/Parent 91 0 R
+/Count 0
+/Next 103 0 R
+>>
+endobj
+102 0 obj
+<<
+/D [ 84 0 R /Fit ]
+/S /GoTo
+>>
+endobj
+103 0 obj
+<<
+/A 102 0 R
+/Title (Release evidence)
+/Prev 101 0 R
+/Parent 91 0 R
+/Count 0
+>>
+endobj
+xref
+0 104
+0000000000 65535 f 
+0000000015 00000 n 
+0000000131 00000 n 
+0000000324 00000 n 
+0000000390 00000 n 
+0000000579 00000 n 
+0000001375 00000 n 
+0000001426 00000 n 
+0000001533 00000 n 
+0000001645 00000 n 
+0000001750 00000 n 
+0000002009 00000 n 
+0000008305 00000 n 
+0000008413 00000 n 
+0000008526 00000 n 
+0000008785 00000 n 
+0000020006 00000 n 
+0000020114 00000 n 
+0000020227 00000 n 
+0000020486 00000 n 
+0000027253 00000 n 
+0000027361 00000 n 
+0000027474 00000 n 
+0000027733 00000 n 
+0000033206 00000 n 
+0000033314 00000 n 
+0000033427 00000 n 
+0000033686 00000 n 
+0000038324 00000 n 
+0000038432 00000 n 
+0000038545 00000 n 
+0000038804 00000 n 
+0000043885 00000 n 
+0000043993 00000 n 
+0000044106 00000 n 
+0000044365 00000 n 
+0000049590 00000 n 
+0000049698 00000 n 
+0000049811 00000 n 
+0000050070 00000 n 
+0000054410 00000 n 
+0000054518 00000 n 
+0000054631 00000 n 
+0000054890 00000 n 
+0000060272 00000 n 
+0000060380 00000 n 
+0000060493 00000 n 
+0000060752 00000 n 
+0000065773 00000 n 
+0000065881 00000 n 
+0000065994 00000 n 
+0000066253 00000 n 
+0000071933 00000 n 
+0000072041 00000 n 
+0000072154 00000 n 
+0000072413 00000 n 
+0000080690 00000 n 
+0000080798 00000 n 
+0000080911 00000 n 
+0000081170 00000 n 
+0000087079 00000 n 
+0000087187 00000 n 
+0000087300 00000 n 
+0000087572 00000 n 
+0000102874 00000 n 
+0000102982 00000 n 
+0000103095 00000 n 
+0000103201 00000 n 
+0000103460 00000 n 
+0000108266 00000 n 
+0000108374 00000 n 
+0000108487 00000 n 
+0000108746 00000 n 
+0000114040 00000 n 
+0000114148 00000 n 
+0000114261 00000 n 
+0000114520 00000 n 
+0000119350 00000 n 
+0000119458 00000 n 
+0000119571 00000 n 
+0000119763 00000 n 
+0000121701 00000 n 
+0000121745 00000 n 
+0000121853 00000 n 
+0000121966 00000 n 
+0000122158 00000 n 
+0000124146 00000 n 
+0000124190 00000 n 
+0000124298 00000 n 
+0000124411 00000 n 
+0000124461 00000 n 
+0000124548 00000 n 
+0000124607 00000 n 
+0000124657 00000 n 
+0000124760 00000 n 
+0000124810 00000 n 
+0000124918 00000 n 
+0000124968 00000 n 
+0000125067 00000 n 
+0000125117 00000 n 
+0000125223 00000 n 
+0000125274 00000 n 
+0000125388 00000 n 
+0000125439 00000 n 
+trailer
+<<
+/Size 104
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+125537
+%%EOF

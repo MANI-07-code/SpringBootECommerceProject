@@ -1,0 +1,6 @@
+**
+!target/
+target/*
+!target/phase3/
+target/phase3/*
+!target/phase3/ECommerce-0.0.1-SNAPSHOT.jar

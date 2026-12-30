@@ -6,6 +6,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface AddressRepository extends JpaRepository<Address,Long> {
+    java.util.List<Address> findByUser_UserId(Long id);
 
 //    @Query("Select a from Address a where a.user.id=?1")
 //    List<Address> findByUserId(Long userId);

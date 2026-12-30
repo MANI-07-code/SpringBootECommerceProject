@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
 public class AddressDTO {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer addressId;
+    private Long addressId;
 
     @NotBlank
     @Size(min =5,message = "Street name must be atleast 5 characters")

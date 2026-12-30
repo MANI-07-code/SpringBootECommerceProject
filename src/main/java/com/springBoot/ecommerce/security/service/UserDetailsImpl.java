@@ -21,6 +21,7 @@ public class UserDetailsImpl implements UserDetails {
     private Long id;
     private String username;
     private String email;
+    @lombok.ToString.Exclude
     @JsonIgnore
     private String password;
     private Collection<? extends GrantedAuthority> authorities;
@@ -78,6 +79,11 @@ public class UserDetailsImpl implements UserDetails {
     @Override
     public boolean isEnabled() {
         return UserDetails.super.isEnabled();
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
     }
 
     @Override

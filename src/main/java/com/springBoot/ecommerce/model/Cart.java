@@ -25,5 +25,5 @@ public class Cart {
     @OneToMany(mappedBy = "cart",cascade = CascadeType.ALL,orphanRemoval = true)
     private List<CartItem> cartItems = new ArrayList<>();
 
-    private Double totalPrice =0.0;
+    private java.math.BigDecimal totalPrice =java.math.BigDecimal.ZERO;
 }

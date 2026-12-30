@@ -12,13 +12,18 @@ import java.util.List;
 
 @Entity
 @Data
-@Table(name = "orders")
+@Table(name = "orders", uniqueConstraints = @UniqueConstraint(columnNames = {"email","request_key"}))
 @AllArgsConstructor
 @NoArgsConstructor
 public class Order {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private String orderId;
+    private Long orderId;
+    @Column(name="request_key", nullable=false, length=80)
+    private String requestKey;
+    @Column(length=2048)
+    private String deliveryAddress;
+    private Long originalAddressId;
 
     @Email@Column(nullable = false)
     private String email;
@@ -31,11 +36,7 @@ public class Order {
     private Payment payment;
 
     private LocalDate orderDate;
-    private Double totalAmount;
+    private java.math.BigDecimal totalAmount;
     private String orderStatus;
-
-    @ManyToOne
-    @JoinColumn(name = "address_id")
-    private  Address address;
 
 }

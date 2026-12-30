@@ -13,6 +13,10 @@ import java.util.Map;
 
 @RestControllerAdvice
 public class GlobalExceptionHandle {
+    @ExceptionHandler(org.springframework.dao.DataIntegrityViolationException.class)
+    public ResponseEntity<APIResponse> conflict() {
+        return ResponseEntity.status(409).body(new APIResponse("Duplicate or referenced record",false));
+    }
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String,String>> myMethodArgumentNotValidException(MethodArgumentNotValidException e){
         Map<String,String> response = new HashMap<>();

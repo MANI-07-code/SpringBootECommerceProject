@@ -1,6 +1,6 @@
 package com.springBoot.ecommerce.model;
-
 import jakarta.persistence.*;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
@@ -8,8 +8,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 
-import java.util.ArrayList;
-import java.util.List;
 
 @Entity
 @Data
@@ -31,18 +29,16 @@ public class Product {
     @Size(min = 3,message = "Product description must contain atleast 6 characters")
     private String description;
     private Integer quantity;
-    private Double price;
-    private Double discount;
-    private Double specialPrice;
+    private java.math.BigDecimal price;
+    private java.math.BigDecimal discount;
+    private java.math.BigDecimal specialPrice;
 
-    @ManyToOne
+    @ManyToOne(fetch=FetchType.LAZY)
     @JoinColumn(name = "category_id")
     private Category category;
 
-    @ManyToOne
+    @ManyToOne(fetch=FetchType.LAZY)
     @JoinColumn(name = "seller_id")
     private User user;
 
-    @OneToMany(mappedBy = "product",cascade = {CascadeType.PERSIST,CascadeType.MERGE,},fetch = FetchType.EAGER)
-    private List<CartItem> products = new ArrayList<>();
 }

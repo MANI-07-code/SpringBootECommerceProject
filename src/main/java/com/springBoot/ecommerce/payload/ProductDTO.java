@@ -9,11 +9,15 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class ProductDTO {
     private Long productId;
+    @jakarta.validation.constraints.NotBlank
+    @jakarta.validation.constraints.Size(min=3,max=255)
     private String productName;
     private String image;
+    @jakarta.validation.constraints.NotBlank
+    @jakarta.validation.constraints.Size(min=3,max=255)
     private String description;
     private Integer quantity;
-    private Double price;
-    private Double discount;
-    private Double specialPrice;
+    private java.math.BigDecimal price;
+    private java.math.BigDecimal discount;
+    private java.math.BigDecimal specialPrice;
 }

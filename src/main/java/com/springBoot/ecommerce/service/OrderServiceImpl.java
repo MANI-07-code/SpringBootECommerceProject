@@ -1,114 +1,73 @@
 package com.springBoot.ecommerce.service;
 
 import com.springBoot.ecommerce.Exceptions.APIException;
-import com.springBoot.ecommerce.Exceptions.ResourceNotFoundException;
-import com.springBoot.ecommerce.Repository.*;
-import com.springBoot.ecommerce.model.*;
-import com.springBoot.ecommerce.Repository.*;
-import com.springBoot.ecommerce.model.*;
-import com.springBoot.ecommerce.payload.OrderDTO;
-import com.springBoot.ecommerce.payload.OrderItemDTO;
-import com.springBoot.ecommerce.payload.OrderRequestDTO;
-import jakarta.transaction.Transactional;
-import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
-import java.time.LocalDate;
-import java.util.ArrayList;
+import com.springBoot.ecommerce.payload.*;
+import com.springBoot.ecommerce.events.DeliveryQueue;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.scheduling.annotation.Scheduled;
 
 @Service
-public class OrderServiceImpl implements OrderService{
-    @Autowired
-    private OrderRepository orderRepository;
-    @Autowired
-   private OrderItemRepository orderItemRepository;
-    @Autowired
-    private CartRepository cartRepository;
-    @Autowired
-   private AddressRepository addressRepository;
-    @Autowired
-   private ProductRepository productRepository;
-    @Autowired
-   private ModelMapper modelMapper;
+@RequiredArgsConstructor
+@Slf4j
+public class OrderServiceImpl implements OrderService {
+    private final OrderTransactions tx;
+    private final PaymentLinks links;
+    private final JdbcTemplate db;
 
-    @Autowired
-   private CartService cartService;
-
-    @Autowired
-   private PaymentRepository paymentRepository;
-
-    @Override
-    @Transactional
-    public OrderDTO placeOrder(String emailId, String paymentMethod, OrderRequestDTO orderRequestDTO) {
-        //Getting User Cart
-        Cart cart = cartRepository.findCartByEmail(emailId);
-        if(cart == null){
-            throw new ResourceNotFoundException("Cart","email",emailId);
+    public OrderDTO placeOrder(String email,String method,OrderRequestDTO request,String key) {
+        var reservation = tx.reserveCheckout(email,method,request,key);
+        var order = reservation.order();
+        if (reservation.createReference()==null) return order;
+        PaymentLinks.Link link;
+        try {
+            link = links.create(reservation.createReference(),order.totalAmount());
+        } catch (APIException rejected) {
+            tx.rejected(order.orderId(),email);
+            throw rejected;
+        } catch (ResponseStatusException failure) {
+            if (failure.getStatusCode().value()==503) tx.rejected(order.orderId(),email);
+            throw failure;
         }
-        Long addressId = orderRequestDTO.getAddressId();
-        Address address = addressRepository.findById(addressId)
-                .orElseThrow(()-> new ResourceNotFoundException("Address","addressId",addressId));
-
-        // create a new order with payment info
-        Order order = new Order();
-        order.setEmail(emailId);
-        order.setOrderDate(LocalDate.now());
-        order.setTotalAmount(cart.getTotalPrice());
-        order.setOrderStatus("Order Accepted !");
-        order.setAddress(address);
-
-        String pgPaymentId = orderRequestDTO.getPgPaymentId();
-        String pgStatus = orderRequestDTO.getPgStatus();
-        String pgResponseMessage = orderRequestDTO.getPgResponseMessage();
-        String pgName = orderRequestDTO.getPgName();
-
-
-
-          Payment payment = new Payment(paymentMethod,pgPaymentId,pgStatus,pgResponseMessage,pgName) ;
-          payment.setOrder(order);
-          paymentRepository.save(payment);
-          order.setPayment(payment);
-
-          orderRepository.save(order);
-
-        // Get items from the cart into the order item
-        List<CartItem> cartItems = cart.getCartItems();
-        if(cartItems.isEmpty()){
-            throw new APIException("Cart is Empty");
+        try {
+            return tx.apply(order.orderId(),link,true);
+        } catch (APIException invalid) {
+            if (link!=null && "created".equals(link.status()) && link.amount_paid()==0
+                    && reservation.createReference().equals(link.reference_id())) tx.rejected(order.orderId(),email);
+            throw invalid;
         }
+    }
 
-        List<OrderItem> orderItems = new ArrayList<>();
-        for( CartItem cartItem : cartItems){
-            OrderItem orderItem = new OrderItem();
-            orderItem.setProduct(cartItem.getProduct());
-            orderItem.setQuantity(cartItem.getQuantity());
-            orderItem.setDiscount(cartItem.getDiscount());
-            orderItem.setOrderedProductPrice(cartItem.getProductPrice());
-            orderItem.setOrder(order);
-            orderItems.add(orderItem);
+    public List<OrderDTO> history(String email) { return tx.history(email); }
+    public void webhook(String linkId) { refresh(null,tx.byLink(linkId)); }
+
+    public OrderDTO refresh(String email,Long id) {
+        var current = tx.lookup(id,email);
+        if (!"PAYMENT_PENDING".equals(current.order().orderStatus())) return current.order();
+        String link = current.order().payment().linkId();
+        return tx.apply(id,link==null ? links.find(current.reference()) : links.fetch(link),false);
+    }
+
+    @Scheduled(fixedDelay=15000)
+    public void reconcileDue() {
+        long now = System.currentTimeMillis();
+        for (Long id : db.queryForList("""
+                select order_id from payment_intent where state='WAITING' and due<=? order by due limit 20
+                """,Long.class,now)) {
+            if (db.update("update payment_intent set due=?,attempts=attempts+1 where order_id=? and state='WAITING' and due<=?",
+                    now+60000,id,now)!=1) continue;
+            int attempt = db.queryForObject("select attempts from payment_intent where order_id=?",Integer.class,id);
+            try {
+                refresh(null,id);
+            } catch (RuntimeException unavailable) {
+                db.update("update payment_intent set due=?,state=? where order_id=? and state='WAITING' and attempts=?",
+                        DeliveryQueue.retryAt(attempt),attempt>=6?"MANUAL":"WAITING",id,attempt);
+                log.warn("payment_unresolved orderId={} attempt={}",id,attempt);
+            }
         }
-        orderItemRepository.saveAll(orderItems);
-
-        //update product stack;
-        //clear the cart
-        cart.getCartItems().forEach(item ->{
-            int quantity = item.getQuantity();
-            Product product = item.getProduct();
-            product.setQuantity(product.getQuantity() - quantity);
-            productRepository.save(product);
-
-            cartService.deleteProductFromCart(cart.getCartId(),item.getProduct().getProductId());
-        });
-
-        //send back the order summary
-        OrderDTO orderDTO = modelMapper.map(order,OrderDTO.class);
-        orderItems.forEach(item ->
-                orderDTO.getOrderItems().add(
-                        modelMapper.map(item, OrderItemDTO.class)));
-        orderDTO.setAddressId(addressId);
-
- return orderDTO;
     }
 }
