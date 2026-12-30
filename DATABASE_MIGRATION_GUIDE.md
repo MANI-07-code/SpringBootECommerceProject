@@ -1,4 +1,4 @@
-# Controlled V1 to V6 migration
+# Controlled V1 to V7 migration
 
 **This is a plan. Do not execute against ecommerce_learning without explicit approval.** The existing Windows app still targets the original data. Never run the Compose migration job against this service. No automatic baseline, clean, reset or reverse SQL is appropriate.
 
@@ -16,6 +16,7 @@ The eleven starting tables are users, roles, user_role, addresses, category, pro
 | V4 | auth_session, refresh_token and auth_limit. Old access tokens lack a session ID. Plan a login cutover. |
 | V5 | payment_intent and reference-based backfill. Manually review unresolved links or missing references. |
 | V6 | seller_snapshot backfill from current products and refund_request. Audit changed seller ownership before allowing historical fulfillment. |
+| V7 | Preserve snapshots as unverified, add capture evidence and an audit trail, quarantine open legacy refunds. Stop all old workers first. See [review procedure](PHASE_3B_HARDENING.md). |
 
 Expect 20 application tables and flyway_schema_history. Check row counts and relationships rather than table count alone.
 
@@ -38,7 +39,7 @@ Get-FileHash $file -Algorithm SHA256
 
 3. Inspect object definitions for external schema references and definers. Restore to an empty, isolated MySQL server using the mysql client's SOURCE command from that recovery schema. Keep all network workers and providers off. Compare the snapshot, constraints, indexes and totals. Do not proceed if restoration or comparisons fail.
 4. Use a separate short-lived migration identity scoped only to this schema. Review the SQL for CREATE, ALTER, INDEX, REFERENCES and required DML including history writes. Keep those rights off ecommerce_app. Use a trusted Flyway installation compatible with the project and a protected configuration supplied outside the repo. Set the target schema explicitly and locations to filesystem:src/main/resources/db/migration. Set cleanDisabled=true and baselineOnMigrate=false. Inspect info before any change. Only for an exact V1 schema with no history, run `flyway -baselineVersion=1 baseline`. If history exists, validate it instead. Run `flyway migrate`, `flyway validate`, `flyway info`, then `flyway migrate` again expecting zero pending changes. First perform this on the restored copy.
-5. After a successful rehearsal and explicit cutover approval, repeat on the frozen target using a fresh backup. Reconcile all eleven original tables, IDs, line extensions, order amounts, foreign keys, inventory and provider mappings. Verify V6 and remove elevated access. Launch the restricted application with Hibernate validate. RoleSetup can insert missing roles. Verify health and a controlled login before resuming writes.
+5. After a successful rehearsal and explicit cutover approval, repeat on the frozen target using a fresh backup. Reconcile all eleven original tables, IDs, line extensions, order amounts, foreign keys, inventory and provider mappings. Verify V7 and remove elevated access. Launch the restricted application with Hibernate validate. RoleSetup can insert missing roles. Verify health and a controlled login before resuming writes.
 
 ## Recovery
 

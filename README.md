@@ -8,7 +8,8 @@ Use JDK 17 and PowerShell 7 from the checkout root. Start with [local setup](LOC
 
 - [Architecture](BACKEND_ARCHITECTURE.md) and [security](SECURITY_GUIDE.md)
 - [IntelliJ](INTELLIJ_SETUP_GUIDE.md) and [API testing](API_TESTING_GUIDE.md)
-- [Verification and limitations](PHASE_3_VERIFICATION_REPORT.md)
+- [Phase 3B reconciliation and rollout](PHASE_3B_HARDENING.md)
+- [Earlier Phase 3 verification and limitations](PHASE_3_VERIFICATION_REPORT.md)
 - Earlier [Phase 1](PHASE_1_VERIFICATION.md), [Windows hardening](SECURITY_SETUP_GUIDE.md), [Phase 2](PHASE_2_VERIFICATION.md) and [handbook](Phase-2-Handbook.pdf). Earlier launch instructions are historical.
 
 ## Try one order

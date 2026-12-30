@@ -7,7 +7,7 @@ All paths below follow `/api`. Use 127.0.0.1 consistently. Before a write, the c
 1. Signup and signin as a shopper. Check the username. Refresh once for a new cookie pair.
 2. Create an address and set addressId. Read the catalog and set productId. Public registration never creates a privileged actor. Use an authorized account for catalog writes or run the Docker smoke script to seed a synthetic product.
 3. Add a unit and inspect the cart. Submit COD with a fresh checkoutKey. Keep the same key for a retry. Compare order IDs and set orderId.
-4. Read order details and history. Cancel before processing, check stock, then sign out. Processing, shipping and delivery form a separate path for the owning seller or an administrator.
+4. Read order details and history. Cancel before processing, check stock, then sign out. Processing, shipping and delivery form a separate path for a seller with verified ownership of every line or an administrator. An admin can page through GET /api/admin/reconciliation?after=0 using the last orderId as the next cursor. See [review procedure](PHASE_3B_HARDENING.md).
 5. For listing endpoints try `?pageNumber=0&pageSize=10&sortBy=price&sortOrder=asc` on products. Category sorting supports categoryId and categoryName. Cart operation accepts add or delete. Upload field image takes PNG or JPEG up to 2 MiB. Keep online providers off.
 
 A 401 usually means expired or missing authentication. Check the CSRF pair and roles on 403, owner and input on 400 or 404, constraints on 409, and the throttle window on 429.

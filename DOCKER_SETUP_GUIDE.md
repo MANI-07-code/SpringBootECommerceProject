@@ -23,7 +23,7 @@ The helper creates missing DPAPI files under %LOCALAPPDATA%\SpringBootECommerceP
 | Spring Boot | 18094 | app:18091, shopimages |
 | Migration job | none | exits 0 after Flyway validation |
 
-The app runs as UID 10001. The build context permits only the packaged jar. MySQL starts first. The migration job uses shop_it on shop_app and must exit successfully. The application waits for MySQL, Redis, Kafka and that exit. Its shop_runtime identity requires SSL and has only SELECT, INSERT, UPDATE and DELETE on shop_app. The integration identity can also manage shop_test and shop_upgrade. Infrastructure is loopback-bound, with plaintext Kafka and no Redis authentication. Use a trusted machine. The stack is not a production security boundary.
+The app runs as UID 10001. The build context permits only the packaged jar. MySQL starts first. The migration job uses shop_it on shop_app and must exit successfully. The application waits for MySQL, Redis, Kafka and that exit. Its shop_runtime identity requires SSL and has only SELECT, INSERT, UPDATE and DELETE on shop_app. The integration identity can also manage shop_test and both shop_upgrade and shop_v6. Infrastructure is loopback-bound, with plaintext Kafka and no Redis authentication. Use a trusted machine. The stack is not a production security boundary.
 
 ## Smoke and shutdown
 
@@ -49,7 +49,7 @@ The cache tests use Redis database 12. Kafka tests use a separate topic and grou
 
 ## Fresh migration rehearsal
 
-Use a new project name and check that 13395 is free. Never reuse an initialized upgrade volume. The script intentionally stops if shop_upgrade contains tables. These commands leave the temporary volume intact.
+Use a new project name and check that 13395 is free. Never reuse an initialized upgrade volume. The script intentionally stops if either shop_upgrade or shop_v6 contains tables. These commands leave the temporary volume intact.
 
 ```powershell
 . ./scripts/phase3-env.ps1

@@ -787,6 +787,14 @@
               }
             }
           }
+        },
+        {
+          "name": "GET /admin/reconciliation (admin only)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/reconciliation?after=0"
+          }
         }
       ]
     }

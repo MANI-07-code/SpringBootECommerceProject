@@ -11,7 +11,7 @@ pwsh -NoProfile -File scripts/check-local-environment.ps1
 .\mvnw.cmd -B clean verify
 ```
 
-The default suite uses isolated H2. For native Windows MySQL tests with an independent temporary directory and random port run `pwsh -NoProfile -File scripts/test-mysql.ps1`. Add -Practice to keep the disposable smoke app open until Enter. This rebuilds the jar. The native smoke schema mirrors V1 through V6, while the actual integration suite uses Flyway. Never set SHOP_TEST_PORT to a development database.
+The default suite uses isolated H2. For native Windows MySQL tests with an independent temporary directory and random port run `pwsh -NoProfile -File scripts/test-mysql.ps1`. Add -Practice to keep the disposable smoke app open until Enter. This rebuilds the jar. The native smoke schema mirrors V1 through V7, while the actual integration suite uses Flyway. Never set SHOP_TEST_PORT to a development database.
 
 **Available now** — use [full Compose](DOCKER_SETUP_GUIDE.md). No persistent database changes are required. For authentication and checkout see [API testing](API_TESTING_GUIDE.md).
 
@@ -33,7 +33,7 @@ pwsh -NoProfile -File scripts/verify-local-setup.ps1
 pwsh -NoProfile -File scripts/run-local.ps1
 ```
 
-The launcher checks the encrypted credential, authenticated database account and V1–V6 history, disables automatic migration, binds 127.0.0.1:18095, and uses Redis database 5 and shop.windows.orders.v1. A new Windows installation requires a reviewed migration first. Never use create-drop, update or unreviewed automatic baseline. Stop the foreground process with Ctrl+C.
+The launcher checks the encrypted credential, authenticated database account and V1–V7 history, disables automatic migration, binds 127.0.0.1:18095, and uses Redis database 5 and shop.windows.orders.v1. A new Windows installation requires a reviewed migration first. Never use create-drop, update or unreviewed automatic baseline. Stop the foreground process with Ctrl+C.
 
 ## Configuration reference
 
