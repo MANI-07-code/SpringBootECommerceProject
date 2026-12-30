@@ -46,7 +46,10 @@ class ShopFlowTests extends IsolatedDatabase {
         Cookie cookie = response.getCookie("XSRF-TOKEN");
         assertNotNull(cookie);
         return request -> {
-            request.setCookies(cookie);
+            var cookies = new ArrayList<Cookie>();
+            if (request.getCookies() != null) Collections.addAll(cookies,request.getCookies());
+            cookies.add(cookie);
+            request.setCookies(cookies.toArray(Cookie[]::new));
             request.addHeader(token.get("header").asString(),token.get("token").asString());
             return request;
         };
@@ -99,6 +102,21 @@ class ShopFlowTests extends IsolatedDatabase {
         mvc.perform(get("/api/auth/username").cookie(jwt)).andExpect(content().string(name));
         mvc.perform(get("/api/carts").cookie(jwt)).andExpect(status().isForbidden());
         mvc.perform(get("/api/orders")).andExpect(status().isUnauthorized());
+    }
+
+    @Test void wrongPasswordAndStatelessLogout() throws Exception {
+        mvc.perform(post("/api/auth/signin").with(csrfHeader()).contentType("application/json")
+                .content(json.writeValueAsString(Map.of("username", name, "password", UUID.randomUUID().toString()))))
+                .andExpect(status().isUnauthorized()).andExpect(jsonPath("$.message").value("Bad credentials"))
+                .andExpect(cookie().doesNotExist("shop_session"));
+        var token = context.getBean(com.springBoot.ecommerce.security.JwtUtils.class).generateTokenFromUsername(name);
+        var session = new Cookie("shop_session",token);
+        mvc.perform(post("/api/auth/signout").with(csrfHeader()).cookie(session))
+                .andExpect(status().isOk()).andExpect(cookie().maxAge("shop_session",0))
+                .andExpect(cookie().httpOnly("shop_session",true)).andExpect(cookie().path("shop_session","/api"));
+        mvc.perform(get("/api/auth/username")).andExpect(status().isUnauthorized());
+        // Stateless logout clears the browser cookie. A retained copy still works until expiry.
+        mvc.perform(get("/api/auth/username").cookie(session)).andExpect(content().string(name));
     }
 
     @Test void ownAddressOnly() throws Exception {

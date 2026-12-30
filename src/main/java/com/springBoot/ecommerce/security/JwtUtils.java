@@ -1,85 +1,94 @@
 package com.springBoot.ecommerce.security;
-import com.springBoot.ecommerce.security.service.UserDetailsImpl;
-import io.jsonwebtoken.*;
-        import io.jsonwebtoken.io.Decoders;
-import io.jsonwebtoken.security.Keys;
-import jakarta.servlet.http.Cookie;
+
+import com.nimbusds.jose.*;
+import com.nimbusds.jose.crypto.MACSigner;
+import com.nimbusds.jose.crypto.MACVerifier;
+import com.nimbusds.jwt.JWTClaimsSet;
+import com.nimbusds.jwt.SignedJWT;
 import jakarta.servlet.http.HttpServletRequest;
+import java.text.ParseException;
+import java.util.Base64;
+import java.util.Date;
+import com.springBoot.ecommerce.security.service.UserDetailsImpl;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseCookie;
 import org.springframework.stereotype.Component;
 import org.springframework.web.util.WebUtils;
 
-import javax.crypto.SecretKey;
-import java.security.Key;
-import java.util.Date;
-
 @Component
 public class JwtUtils {
+    private final byte[] key;
+    private final JWSAlgorithm algorithm;
+    private final int lifetime;
+    private final String cookieName;
+    private final boolean secure;
 
-    @Value("${spring.app.jwtSecret}")
-    private String jwtSecret;
-
-    @Value("${spring.app.jwtExpirationMs}")
-    private int jwtExpirationMs;
-
-    @Value("${spring.ecom.app.jwtCookieName}")
-    private  String jwtCookie;
-    @Value("${shop.secure}") private boolean secure;
-
-    public String getJwtFromCookies(HttpServletRequest request){
-        Cookie cookie = WebUtils.getCookie(request,jwtCookie);
-        if(cookie!=null){
-            return cookie.getValue();
+    public JwtUtils(@Value("${spring.app.jwtSecret}") String secret,
+                    @Value("${spring.app.jwtExpirationMs}") int lifetime,
+                    @Value("${spring.ecom.app.jwtCookieName}") String cookieName,
+                    @Value("${shop.secure}") boolean secure) {
+        try {
+            key = Base64.getDecoder().decode(secret);
+        } catch (IllegalArgumentException malformed) {
+            throw new IllegalArgumentException("JWT_SECRET must be Base64");
         }
-        else{
-            return null;
+        if (key.length < 32 || lifetime <= 0) throw new IllegalArgumentException("Invalid JWT configuration");
+        // Preserve the previous key-size selection, independent of the incoming header.
+        algorithm = key.length >= 64 ? JWSAlgorithm.HS512 : key.length >= 48 ? JWSAlgorithm.HS384 : JWSAlgorithm.HS256;
+        this.lifetime = lifetime;
+        this.cookieName = cookieName;
+        this.secure = secure;
+    }
+
+    public String getJwtFromCookies(HttpServletRequest request) {
+        var cookie = WebUtils.getCookie(request,cookieName);
+        return cookie == null ? null : cookie.getValue();
+    }
+
+    private ResponseCookie cookie(String value,long seconds) {
+        return ResponseCookie.from(cookieName,value).path("/api").maxAge(seconds)
+                .httpOnly(true).secure(secure).sameSite("Strict").build();
+    }
+
+    public ResponseCookie generateJwtCookie(UserDetailsImpl user) {
+        return cookie(generateTokenFromUsername(user.getUsername()),lifetime/1000);
+    }
+
+    public ResponseCookie cleanCookie() { return cookie("",0); }
+
+    public String generateTokenFromUsername(String user) {
+        long now = System.currentTimeMillis();
+        var claims = new JWTClaimsSet.Builder().subject(user)
+                .issueTime(new Date(now))
+                .expirationTime(new Date(now+lifetime)).build();
+        try {
+            var jwt = new SignedJWT(new JWSHeader(algorithm),claims);
+            jwt.sign(new MACSigner(key));
+            return jwt.serialize();
+        } catch (JOSEException failure) {
+            throw new IllegalStateException("Access token signing unavailable");
         }
-    }
-
-    public ResponseCookie generateJwtCookie(UserDetailsImpl userPrincipal){
-        String jwt = generateTokenFromUsername(userPrincipal.getUsername());
-        ResponseCookie cookie = ResponseCookie.from(jwtCookie,jwt)
-                .path("/api")
-                .maxAge(jwtExpirationMs / 1000)
-                .httpOnly(true).secure(secure).sameSite("Strict")
-                .build();
-        return cookie;
-    }
-    public  ResponseCookie cleanCookie(){
-        ResponseCookie cookie = ResponseCookie.from(jwtCookie,"").maxAge(0).httpOnly(true).secure(secure).sameSite("Strict")
-                .path("/api")
-                .build();
-        return cookie;
-    }
-
-    public String generateTokenFromUsername(String username) {
-        //String username = userDetails.getUsername();
-        return Jwts.builder()
-                .subject(username)
-                .issuedAt(new Date())
-                .expiration(new Date((new Date()).getTime() + jwtExpirationMs))
-                .signWith(key())
-                .compact();
     }
 
     public String getUserNameFromJwtToken(String token) {
-        return Jwts.parser()
-                .verifyWith((SecretKey) key())
-                .build().parseSignedClaims(token)
-                .getPayload().getSubject();
-    }
-
-    private Key key() {
-        return Keys.hmacShaKeyFor(Decoders.BASE64.decode(jwtSecret));
-    }
-
-    public boolean validateJwtToken(String authToken) {
+        if (token == null || token.length()>4096) throw invalid();
         try {
-            Jwts.parser().verifyWith((SecretKey) key()).build().parseSignedClaims(authToken);
-            return true;
-        } catch (JwtException | IllegalArgumentException invalid) {
-            return false;
+            SignedJWT jwt = SignedJWT.parse(token);
+            if (!algorithm.equals(jwt.getHeader().getAlgorithm()) || !jwt.verify(new MACVerifier(key)))
+                throw invalid();
+            JWTClaimsSet claims = jwt.getJWTClaimsSet();
+            Date now = new Date();
+            if (claims.getExpirationTime()==null || !claims.getExpirationTime().after(now)
+                    || (claims.getNotBeforeTime()!=null && claims.getNotBeforeTime().after(now))) throw invalid();
+            String user = claims.getSubject();
+            if (user == null || user.isBlank()) throw invalid();
+            return user;
+        } catch (ParseException | JOSEException | IllegalArgumentException malformed) {
+            throw invalid();
         }
+    }
+
+    private static IllegalArgumentException invalid() {
+        return new IllegalArgumentException("Invalid access token");
     }
 }
