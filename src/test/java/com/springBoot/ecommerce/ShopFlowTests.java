@@ -104,6 +104,20 @@ class ShopFlowTests extends IsolatedDatabase {
         mvc.perform(get("/api/orders")).andExpect(status().isUnauthorized());
     }
 
+    @Test void wrongPasswordAndRevokingLogout() throws Exception {
+        mvc.perform(post("/api/auth/signin").with(csrfHeader()).contentType("application/json")
+                .content(json.writeValueAsString(Map.of("username", name, "password", UUID.randomUUID().toString()))))
+                .andExpect(status().isUnauthorized()).andExpect(jsonPath("$.message").value("Bad credentials"))
+                .andExpect(cookie().doesNotExist("shop_session"));
+        var token = sessions.login(name).access().getValue();
+        var session = new Cookie("shop_session",token);
+        mvc.perform(post("/api/auth/signout").with(csrfHeader()).cookie(session))
+                .andExpect(status().isOk()).andExpect(cookie().maxAge("shop_session",0))
+                .andExpect(cookie().httpOnly("shop_session",true)).andExpect(cookie().path("shop_session","/api"));
+        mvc.perform(get("/api/auth/username")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/auth/username").cookie(session)).andExpect(status().isUnauthorized());
+    }
+
     @Test void ownAddressOnly() throws Exception {
         mvc.perform(get("/api/address/"+address).with(user("admin"))).andExpect(status().isNotFound());
         mvc.perform(get("/api/user/addresses").with(user(name))).andExpect(status().isOk());

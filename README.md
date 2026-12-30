@@ -2,17 +2,18 @@
 
 A Java 17, Spring Boot 4.1.4 and MySQL backend. Shoppers can browse products, maintain an address book and cart, and place orders using cash on delivery or Razorpay **test** payment links. Sellers manage their own products. Administrators manage categories and can inspect carts and addresses.
 
-## Phase 2
+## Phase 3 local consolidation
 
-[Verification results and security review](PHASE_2_VERIFICATION.md) | [Learning handbook](Phase-2-Handbook.pdf) | [System maps](docs/DIAGRAMS.md) | [API changes](docs/10_API_DOCUMENTATION.md)
+Use JDK 17 and PowerShell 7 from the checkout root. Start with [local setup](LOCAL_SETUP_GUIDE.md) and the [Docker instructions](DOCKER_SETUP_GUIDE.md). The Phase 1 database needs an approved [migration](DATABASE_MIGRATION_GUIDE.md) before use. Never run the application against an unverified schema.
 
-This modular monolith uses Flyway, Redis, Kafka, SQL-backed sessions and an outbox. See the [architecture](docs/01_ARCHITECTURE.md), [test instructions](docs/11_TESTING_AND_DEBUGGING.md) and [Compose guide](docs/12_DOCKER_AND_CI.md). The Phase 1 guide describes the previous version.
-
-Run mvn clean verify with JDK 21. For the opt-in container stack, export the environment variables in the Compose guide. Start only on a fresh development database. Hibernate validates schema changes and Flyway runs when SHOP_MIGRATE is enabled. Email is disabled by default. No administrator account is seeded.
+- [Architecture](BACKEND_ARCHITECTURE.md) and [security](SECURITY_GUIDE.md)
+- [IntelliJ](INTELLIJ_SETUP_GUIDE.md) and [API testing](API_TESTING_GUIDE.md)
+- [Verification and limitations](PHASE_3_VERIFICATION_REPORT.md)
+- Earlier [Phase 1](PHASE_1_VERIFICATION.md), [Windows hardening](SECURITY_SETUP_GUIDE.md), [Phase 2](PHASE_2_VERIFICATION.md) and [handbook](Phase-2-Handbook.pdf). Earlier launch instructions are historical.
 
 ## Try one order
 
-Use Postman with cookies enabled and the same host throughout. Start at http://127.0.0.1:18091. Before each POST, PUT or DELETE, GET /api/auth/csrf. Retain cookies and set the header named by `header` to the returned `token`. JSON requests use Content-Type application/json.
+Use Postman with cookies enabled and the same host throughout. Start at http://127.0.0.1:18094. Before each POST, PUT or DELETE, GET /api/auth/csrf. Retain cookies and set the header named by `header` to the returned `token`. JSON requests use Content-Type application/json.
 
 1. POST /api/auth/signup with username, email and password. Public signup always assigns ROLE_USER.
 2. In your local database only, grant an administrator role to a verified demo account, replacing the example email below. Sign in using POST /api/auth/signin with username and password.

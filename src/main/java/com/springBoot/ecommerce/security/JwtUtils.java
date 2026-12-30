@@ -27,7 +27,11 @@ public class JwtUtils {
                     @Value("${spring.app.jwtExpirationMs}") int lifetime,
                     @Value("${spring.ecom.app.jwtCookieName}") String cookieName,
                     @Value("${shop.secure}") boolean secure) {
-        key = Base64.getDecoder().decode(secret);
+        try {
+            key = Base64.getDecoder().decode(secret);
+        } catch (IllegalArgumentException malformed) {
+            throw new IllegalArgumentException("JWT_SECRET must be Base64");
+        }
         if (key.length < 32 || lifetime <= 0) throw new IllegalArgumentException("Invalid JWT configuration");
         // Preserve the previous key-size selection, independent of the incoming header.
         algorithm = key.length >= 64 ? JWSAlgorithm.HS512 : key.length >= 48 ? JWSAlgorithm.HS384 : JWSAlgorithm.HS256;

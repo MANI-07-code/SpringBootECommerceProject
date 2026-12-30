@@ -38,3 +38,13 @@ build/
 /images/
 
 !.env.example
+
+# Personal IDE launches and encrypted credentials
+.run/
+*.clixml
+*.pfx
+*.key
+*.pem
+application-local.properties
+application-local.yml
+application-local.yaml
