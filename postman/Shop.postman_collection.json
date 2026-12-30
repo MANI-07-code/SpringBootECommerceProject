@@ -1,0 +1,794 @@
+{
+  "info": {
+    "name": "Shop | Phase 3",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "GET /auth/csrf",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/auth/csrf"
+          }
+        },
+        {
+          "name": "POST /auth/signup",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/signup",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{vault:shop-password}}\",\n  \"email\": \"{{email}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
+                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /auth/signin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/signin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{vault:shop-password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
+                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /auth/username",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/auth/username"
+          }
+        },
+        {
+          "name": "GET /auth/user",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/auth/user"
+          }
+        },
+        {
+          "name": "POST /auth/refresh",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/auth/refresh"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
+                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /auth/signout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/auth/signout"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
+                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Addresses",
+      "item": [
+        {
+          "name": "POST /addresses",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/addresses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"street\": \"South Street\",\n  \"building\": \"Block A\",\n  \"city\": \"Trichy\",\n  \"state\": \"Tamil Nadu\",\n  \"country\": \"India\",\n  \"pincode\": \"620001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
+                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /addresses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/addresses"
+          }
+        },
+        {
+          "name": "GET /user/addresses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/user/addresses"
+          }
+        },
+        {
+          "name": "GET /address/{addressId}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/address/{{addressId}}"
+          }
+        },
+        {
+          "name": "PUT /address/{addressId}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/address/{{addressId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"street\": \"South Street\",\n  \"building\": \"Block A\",\n  \"city\": \"Trichy\",\n  \"state\": \"Tamil Nadu\",\n  \"country\": \"India\",\n  \"pincode\": \"620001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
+                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /address/{addressId}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/address/{{addressId}}"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
+                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "GET /public/categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/public/categories"
+          }
+        },
+        {
+          "name": "POST /public/categories",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/public/categories",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryName\": \"Stationery\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
+                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /public/categories/{categoryId}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/public/categories/{{categoryId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryName\": \"Stationery\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
+                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /admin/categories/{categoryId}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/categories/{{categoryId}}"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
+                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "GET /public/products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/public/products"
+          }
+        },
+        {
+          "name": "GET /public/products/{id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/public/products/{{productId}}"
+          }
+        },
+        {
+          "name": "GET /public/categories/{categoryId}/products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/public/categories/{{categoryId}}/products"
+          }
+        },
+        {
+          "name": "GET /public/products/keyword/{keyword}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/public/products/keyword/{{keyword}}"
+          }
+        },
+        {
+          "name": "POST /admin/categories/{categoryId}/product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/categories/{{categoryId}}/product",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productName\": \"Notebook\",\n  \"description\": \"Ruled pages\",\n  \"quantity\": 5,\n  \"price\": 199.99,\n  \"discount\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
+                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /admin/products/{productId}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/products/{{productId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productName\": \"Notebook\",\n  \"description\": \"Ruled pages\",\n  \"quantity\": 5,\n  \"price\": 199.99,\n  \"discount\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
+                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /products/{productId}/image",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/products/{{productId}}/image",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": null
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
+                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /admin/products/{productId}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/products/{{productId}}"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
+                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cart",
+      "item": [
+        {
+          "name": "POST /carts/products/{productId}/quantity/{quantity}",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/carts/products/{{productId}}/quantity/{{quantity}}"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
+                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /carts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/carts"
+          }
+        },
+        {
+          "name": "GET /carts/users/cart",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/carts/users/cart"
+          }
+        },
+        {
+          "name": "PUT /cart/products/{productId}/quantity/{operation}",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/cart/products/{{productId}}/quantity/{{operation}}"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
+                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /carts/{cartId}/product/{productId}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/carts/{{cartId}}/product/{{productId}}"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
+                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "POST /order/users/payments/{paymentMethod}",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{checkoutKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/order/users/payments/{{paymentMethod}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"addressId\": {{addressId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
+                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/orders"
+          }
+        },
+        {
+          "name": "GET /orders/{id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          }
+        },
+        {
+          "name": "GET /orders/{id}/history",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/history"
+          }
+        },
+        {
+          "name": "POST /orders/{id}/refresh",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/refresh"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
+                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /orders/{id}/status/{target}",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/status/{{target}}"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
+                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /orders/{id}/cancel",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/cancel"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
+                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /payments/webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Razorpay-Signature",
+                "value": "{{signature}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/payments/webhook",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

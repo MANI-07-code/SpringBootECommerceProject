@@ -16,17 +16,13 @@ Use JDK 17 and PowerShell 7 from the checkout root. Start with [local setup](LOC
 Use Postman with cookies enabled and the same host throughout. Start at http://127.0.0.1:18094. Before each POST, PUT or DELETE, GET /api/auth/csrf. Retain cookies and set the header named by `header` to the returned `token`. JSON requests use Content-Type application/json.
 
 1. POST /api/auth/signup with username, email and password. Public signup always assigns ROLE_USER.
-2. In your local database only, grant an administrator role to a verified demo account, replacing the example email below. Sign in using POST /api/auth/signin with username and password.
+2. Sign in using POST /api/auth/signin with username and password. Use a separately authorized catalog administrator for step 3, or select a product created by the isolated smoke script. Return to the customer before creating an address.
 3. POST /api/public/categories with {"categoryName":"Stationery"}. Use the returned categoryId in POST /api/admin/categories/{categoryId}/product with {"productName":"Notebook","description":"Ruled pages","quantity":1,"price":199.99,"discount":10}.
 4. In a separate shopper session, register and sign in. POST /api/addresses with {"building":"Block A","street":"South Street","city":"Trichy","state":"Tamil Nadu","country":"India","pincode":"620001"}. Record the addressId.
 5. POST /api/carts/products/{productId}/quantity/1. GET /api/carts/users/cart should show 179.99.
 6. POST /api/order/users/payments/COD with {"addressId":1} using the actual ID, and header `Idempotency-Key: attempt-01`. Repeat with the same key to retrieve the existing result. Generate a fresh key for the next purchase. GET /api/orders lists your orders.
 
-~~~sql
-INSERT INTO user_role (user_id, role_id)
-SELECT u.user_id, r.role_id FROM users u CROSS JOIN roles r
-WHERE u.email = 'verified-local-admin@example.org' AND r.role_name = 'ROLE_ADMIN';
-~~~
+Use only the isolated stack for synthetic fixtures. Never change personal database roles for this exercise.
 
 ## Permissions and routes
 
@@ -40,7 +36,7 @@ All paths below start with /api. Catalog GET requests are public. Every other cu
 | Seller or admin | POST /admin/categories/{categoryId}/product, PUT or DELETE /admin/products/{productId}, PUT /products/{productId}/image (multipart field image, PNG or JPEG up to 2 MB). Sellers can modify only their own products. |
 | Addresses | POST /addresses, GET /user/addresses, GET/PUT/DELETE /address/{addressId}. Admin GET /addresses |
 | Cart | POST /carts/products/{productId}/quantity/{quantity}, GET /carts/users/cart, PUT /cart/products/{productId}/quantity/{add or delete}, DELETE /carts/{cartId}/product/{productId}. Admin GET /carts |
-| Checkout | POST /order/users/payments/{COD or RAZORPAY}, GET /orders, POST /orders/{id}/refresh, /orders/{id}/cancel, /orders/{id}/status/{target}, GET /orders/{id}/history |
+| Checkout | POST /order/users/payments/{COD or RAZORPAY}, GET /orders, GET /orders/{id}, POST /orders/{id}/refresh, /orders/{id}/cancel, /orders/{id}/status/{target}, GET /orders/{id}/history |
 | Provider | POST /payments/webhook with a verified X-Razorpay-Signature |
 
 ## Payment boundaries
