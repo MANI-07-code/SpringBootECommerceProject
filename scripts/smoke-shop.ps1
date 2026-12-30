@@ -1,7 +1,8 @@
-# Run only on the dedicated shop-phase2 Compose stack. Creates one synthetic COD order.
+# Run only on the dedicated shop-phase3 Compose stack. Creates one synthetic COD order.
 $ErrorActionPreference = 'Stop'
-$port = if ($env:SHOP_HTTP_PORT) { [int]$env:SHOP_HTTP_PORT } else { 18091 }
+$port = if ($env:SHOP_HTTP_PORT) { [int]$env:SHOP_HTTP_PORT } else { 18094 }
 $base = "http://127.0.0.1:$port/api"
+if ($port -ne 18094 -or $env:COMPOSE_PROJECT_NAME -ne 'shop-phase3') { throw 'Use only the Phase 3 Compose project' }
 $session = New-Object Microsoft.PowerShell.Commands.WebRequestSession
 $name = 'it' + [guid]::NewGuid().ToString('N').Substring(0,10)
 function Invoke-ShopSql([string]$statement) {
@@ -35,8 +36,36 @@ $after = Invoke-RestMethod "$base/public/products/$product"
 if ($after.quantity -ne 0) { throw 'Unexpected cached stock' }
 $id = [long]$order.orderId
 for ($i=0; $i -lt 30; $i++) {
-    $rows = Invoke-ShopSql "SELECT count(*) FROM notification n JOIN outbox o ON n.event_id=o.event_id WHERE o.order_id=$id AND o.state='DONE' AND n.event_type='OrderConfirmed' AND n.state='READY';"
-    if ($rows -eq 1) { Write-Output 'COD, duplicate key, cache refresh and one queued notification verified'; exit 0 }
+    $rows = Invoke-ShopSql "SELECT count(*) FROM notification n JOIN outbox o ON n.event_id=o.event_id JOIN processed_event p ON p.event_id=o.event_id WHERE o.order_id=$id AND o.state='DONE' AND n.event_type='OrderConfirmed' AND n.state='READY';"
+    if ($rows -eq 1) { break }
     Start-Sleep -Seconds 2
 }
-throw 'Notification was not queued'
+if ($rows -ne 1) { throw 'Notification was not queued' }
+$details = Invoke-RestMethod "$base/orders/$id" -WebSession $session
+if ($details.totalAmount -ne 179.99 -or $details.payment.status -ne 'DUE') { throw 'Incorrect COD amount or status' }
+if ((Invoke-ShopSql "SELECT count(*) FROM orders WHERE request_key='$name'") -ne 1) { throw 'Duplicate order' }
+"Order $id confirmed, one reservation, Kafka processing and one queued notification verified"
+$cancelled = Invoke-ShopPost "orders/$id/cancel" @{}
+if ($cancelled.orderStatus -ne 'CANCELLED' -or $cancelled.payment.status -ne 'VOID') { throw 'COD cancellation failed' }
+if ((Invoke-RestMethod "$base/public/products/$product").quantity -ne 1) { throw 'Inventory not restored' }
+Invoke-ShopPost 'auth/signout' @{} | Out-Null
+if ((Invoke-WebRequest "$base/orders" -WebSession $session -SkipHttpErrorCheck).StatusCode -ne 401) { throw 'Logout failed' }
+'Cancellation, inventory restoration and logout verified'
+docker compose --profile app restart app
+if ($LASTEXITCODE) { throw 'Restart failed' }
+for ($i=0; $i -lt 90; $i++) {
+    try {
+        if ((Invoke-RestMethod "http://127.0.0.1:$port/actuator/health" -TimeoutSec 3).status -eq 'UP') { break }
+    } catch { }
+    Start-Sleep -Seconds 2
+}
+if ($i -eq 90) { throw 'Health failed after restart' }
+$session = New-Object Microsoft.PowerShell.Commands.WebRequestSession
+Invoke-ShopPost 'auth/signin' $account | Out-Null
+$history = @(Invoke-RestMethod "$base/orders" -WebSession $session | ForEach-Object { $_ } | Where-Object { $_.orderId -eq $id })
+if ($history.Count -ne 1 -or $history[0].orderStatus -ne 'CANCELLED' -or
+    $history[0].totalAmount -ne 179.99 -or (Invoke-RestMethod "$base/public/products/$product").quantity -ne 1) {
+    throw 'Order or inventory changed across restart'
+}
+Invoke-ShopPost 'auth/signout' @{} | Out-Null
+'Fresh login, order and inventory survived restart'

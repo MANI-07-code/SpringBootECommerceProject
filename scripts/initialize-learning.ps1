@@ -1,5 +1,7 @@
 #requires -Version 7.2
-# One-time, approved new installation only. No ALTER, DROP or repair path.
+# Historical V1 utility. Never initialize Phase 3 using the old schema by accident.
+param([switch]$LegacyPhaseOneOnly)
+if (!$LegacyPhaseOneOnly) { throw 'Phase 1 only. See DATABASE_MIGRATION_GUIDE.md.' }
 . "$PSScriptRoot/local-common.ps1"
 Assert-ShopEnvironment
 $databaseFile = Join-Path $ShopHome 'database.clixml'
@@ -57,4 +59,4 @@ SELECT CONCAT_WS(',', @@port, @@partial_revokes,
     $adminPassword.Dispose()
     $password = $null
 }
-& "$PSScriptRoot/verify-local-setup.ps1"
+'V1 only. Do not run Phase 3 before an approved migration.'

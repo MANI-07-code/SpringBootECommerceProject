@@ -1,9 +1,9 @@
 name: Shop verification
 on:
   push:
-    branches: [codex/phase-2-advanced-backend]
+    branches: [codex/phase-3-backend-consolidation]
   pull_request:
-    branches: [master, codex/phase-1-verification]
+    branches: [master, codex/phase-1-verification, codex/phase-2-advanced-backend]
 permissions:
   contents: read
 concurrency:
@@ -11,54 +11,67 @@ concurrency:
   cancel-in-progress: true
 jobs:
   backend:
+    env:
+      COMPOSE_PROJECT_NAME: shop-phase3
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '17'
           cache: maven
       - name: H2 and offline providers
         run: |
-          mvn -B clean verify
+          sh mvnw -B clean verify
+          python3 scripts/check_tests.py unit
           mkdir -p reports/h2
-          cp target/surefire-reports/*.txt reports/h2/
+          cp target/phase3/surefire-reports/*.txt reports/h2/
       - name: Generate isolated credentials
         run: |
-          for name in SHOP_ROOT_PASSWORD SHOP_TEST_PASSWORD JWT_SECRET; do
+          for name in SHOP_ROOT_PASSWORD SHOP_TEST_PASSWORD SHOP_RUNTIME_PASSWORD JWT_SECRET; do
             value=$(openssl rand -hex 16)
             if [ "$name" = JWT_SECRET ]; then value=$(openssl rand -base64 48); fi
             echo "::add-mask::$value"
             echo "$name=$value" >> "$GITHUB_ENV"
           done
       - name: Start isolated infrastructure
-        run: docker compose up -d --wait --wait-timeout 240 mysql redis kafka
-      - name: Redis and Kafka delivery
         run: |
-          mvn -B '-Dtest=CacheIT,KafkaIT' test
+          docker compose --profile app config --quiet
+          docker compose up -d --wait --wait-timeout 240 mysql redis kafka
+      - name: Redis and Kafka delivery
+        env:
+          SHOP_REDIS_PORT: '16394'
+          SHOP_KAFKA_PORT: '19094'
+        run: |
+          sh mvnw -B '-Dtest=CacheIT,KafkaIT' test
+          python3 scripts/check_tests.py infra
           mkdir -p reports/infra
-          cp target/surefire-reports/*IT.txt reports/infra/
+          cp target/phase3/surefire-reports/*IT.txt reports/infra/
       - name: MySQL fresh schema and upgrade
         env:
-          SHOP_TEST_PORT: '13391'
+          SHOP_TEST_PORT: '13394'
         run: |
-          mvn -B '-Dtest=UpgradeIT,*Tests' test
+          sh mvnw -B clean '-Dtest=UpgradeIT,*Tests' verify
+          python3 scripts/check_tests.py mysql
           mkdir -p reports/mysql
-          cp target/surefire-reports/*Tests.txt target/surefire-reports/*UpgradeIT.txt reports/mysql/
+          cp target/phase3/surefire-reports/*Tests.txt target/phase3/surefire-reports/*UpgradeIT.txt reports/mysql/
       - name: Compose smoke test
         run: |
           docker compose --profile app up --build -d --wait --wait-timeout 240
-          curl -fsS http://127.0.0.1:18091/actuator/health
+          curl -fsS http://127.0.0.1:18094/actuator/health
           pwsh -NoProfile -File scripts/smoke-shop.ps1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: shop-test-results
+          if-no-files-found: error
           path: |
             reports/
-            target/surefire-reports/*.txt
+            target/phase3/surefire-reports/*.txt
       - name: Remove disposable stack
         if: always() && env.SHOP_ROOT_PASSWORD != ''
         run: docker compose --profile app down -v
@@ -67,10 +80,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '17'
           cache: maven
       - name: Scan tracked source with Gitleaks
         run: |
@@ -93,20 +108,20 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          mvn -B org.cyclonedx:cyclonedx-maven-plugin:2.9.3:makeBom \
+          sh mvnw -B org.cyclonedx:cyclonedx-maven-plugin:2.9.3:makeBom \
             -DincludeTestScope=false -DoutputFormat=json -DschemaVersion=1.6
-          python3 scripts/check_scan.py target/bom.json
+          python3 scripts/check_scan.py target/phase3/bom.json
       - name: Scan all Maven packages and enforce coverage and severity
         if: always()
         run: |
           set -euo pipefail
           mkdir -p security-reports
-          test -s target/bom.json
-          docker run --rm -v "$PWD/target:/scan:ro" \
+          test -s target/phase3/bom.json
+          docker run --rm -v "$PWD/target/phase3:/scan:ro" \
             aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
-            sbom --scanners vuln --no-progress --format json --list-all-pkgs /scan/bom.json > target/trivy.json
-          python3 -B scripts/check_scan_test.py target/bom.json target/trivy.json
-          python3 scripts/check_scan.py target/bom.json target/trivy.json security-reports/dependencies.json
+            sbom --scanners vuln --no-progress --format json --list-all-pkgs /scan/bom.json > target/phase3/trivy.json
+          python3 -B scripts/check_scan_test.py target/phase3/bom.json target/phase3/trivy.json
+          python3 scripts/check_scan.py target/phase3/bom.json target/phase3/trivy.json security-reports/dependencies.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

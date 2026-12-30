@@ -22,7 +22,11 @@ $process = $null
 try {
     & $server --no-defaults --initialize-insecure "--datadir=$data" --console
     if ($LASTEXITCODE) { throw 'MySQL initialization failed' }
-    $tables = (Get-Content "$PSScriptRoot/phase1-schema.sql" -Raw) -replace '\s+', ' ' -replace '; ', ";`n"
+    # Disposable native smoke target mirrors all versioned DDL. The test schema uses Flyway.
+    $sql = (Get-ChildItem "$PSScriptRoot/../src/main/resources/db/migration/V*.sql" |
+        Sort-Object { [int]($_.BaseName.Split('_')[0].Substring(1)) } |
+        ForEach-Object { Get-Content -Raw -LiteralPath $_.FullName }) -join ' '
+    $tables = ($sql -replace '\s+', ' ').Replace('; ', ";" + [Environment]::NewLine)
     @"
 ALTER USER 'root'@'localhost' IDENTIFIED BY '$pwdRoot';
 CREATE USER 'shutdown_it'@'127.0.0.1' IDENTIFIED BY '$pwdRoot';

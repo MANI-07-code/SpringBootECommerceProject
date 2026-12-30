@@ -40,7 +40,7 @@ class KafkaIT extends IsolatedDatabase {
         assertTrue(queue.claim(DeliveryQueue.Queue.outbox).isEmpty());
         db.update("update outbox set due=0 where event_id=?",event);
         var crashed = queue.claim(DeliveryQueue.Queue.outbox).orElseThrow();
-        kafka.send("shop.it.orders.v1",String.valueOf(id),"invalid").get();
+        var rejected = kafka.send("shop.it.orders.v1",String.valueOf(id),"invalid").get().getRecordMetadata();
         kafka.send("shop.it.orders.v1",String.valueOf(id),new tools.jackson.databind.ObjectMapper()
                 .writeValueAsString(crashed.event())).get();
         db.update("update outbox set due=0 where event_id=?",event);
@@ -48,6 +48,28 @@ class KafkaIT extends IsolatedDatabase {
         queue.finish(crashed,false,false);
         org.awaitility.Awaitility.await().atMost(java.time.Duration.ofSeconds(45)).until(() ->
                 db.queryForObject("select count(*) from notification where event_id=?",Integer.class,event)==1);
+        String location = rejected.topic()+"-"+rejected.partition()+"-"+rejected.offset();
+        var settings = java.util.Map.<String,Object>of(
+                "bootstrap.servers",kafka.getProducerFactory().getConfigurationProperties().get("bootstrap.servers"),
+                "enable.auto.commit",false);
+        try (var consumer = new org.apache.kafka.clients.consumer.KafkaConsumer<>(settings,
+                new org.apache.kafka.common.serialization.StringDeserializer(),
+                new org.apache.kafka.common.serialization.StringDeserializer())) {
+            var parts = consumer.partitionsFor("shop.it.orders.v1.dlt",java.time.Duration.ofSeconds(10)).stream()
+                    .map(p -> new org.apache.kafka.common.TopicPartition(p.topic(),p.partition())).toList();
+            consumer.assign(parts);
+            consumer.seekToBeginning(parts);
+            boolean found = false;
+            for (int attempt=0; attempt<15 && !found; attempt++) {
+                for (var record : consumer.poll(java.time.Duration.ofSeconds(1))) {
+                    if (location.equals(record.key())) {
+                        assertEquals("rejected:"+location,record.value());
+                        found = true;
+                    }
+                }
+            }
+            assertTrue(found,"Missing dead letter for this specific rejected offset");
+        }
         inbox.accept(crashed.event());
         assertEquals(1,db.queryForObject("select count(*) from notification where event_id=?",Integer.class,event));
         assertEquals("DONE",db.queryForObject("select state from outbox where event_id=?",String.class,event));
