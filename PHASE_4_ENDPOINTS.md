@@ -22,6 +22,7 @@ Use the existing shop_session cookie under /api. Fetch GET /api/auth/csrf before
 | POST /api/order/users/payments/{paymentMethod} | Signed in | Existing checkout accepts optional couponCode with addressId. Send Idempotency-Key |
 | POST /api/orders/{id}/status/{target} | Admin or verified sole seller | SHIPPED creates internal tracking. OUT_FOR_DELIVERY is optional before DELIVERED |
 | GET /api/orders/{id}/shipment | Owner | Internal reference, current status and shipping time in epoch milliseconds |
+| GET /api/orders/{id}/invoice | Owner or admin | PDF for confirmed through delivered orders. Uses purchase snapshots and current payment state. Unsupported Helvetica characters appear as Unicode code points. |
 
 For paginated routes, pass the last returned identifier as the after query parameter.
 

@@ -517,6 +517,26 @@ class ShopFlowTests extends IsolatedDatabase {
 
     @Autowired RefundWorker refunds;
 
+    @Test void invoiceUsesOrderSnapshots() throws Exception {
+        add(name);
+        var order=orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"invoice");
+        db.update("update products set product_name='Changed' where product_id=?",product);
+        String path="/api/orders/"+order.orderId()+"/invoice";
+        mvc.perform(get(path).with(user("admin").roles("USER"))).andExpect(status().isNotFound());
+        mvc.perform(get(path).with(user("admin").roles("ADMIN"))).andExpect(status().isOk());
+        byte[] bytes=mvc.perform(get(path).with(user(name))).andExpect(status().isOk())
+                .andExpect(content().contentType("application/pdf")).andReturn().getResponse().getContentAsByteArray();
+        try (var pdf=org.apache.pdfbox.Loader.loadPDF(bytes)) {
+            var text=new org.apache.pdfbox.text.PDFTextStripper().getText(pdf);
+            assertTrue(text.contains("Notebook") && text.contains("179.99") && text.contains("South Street"));
+            assertFalse(text.contains("Changed"));
+            if (Boolean.getBoolean("shop.preview")) {
+                var image=new org.apache.pdfbox.rendering.PDFRenderer(pdf).renderImage(0);
+                javax.imageio.ImageIO.write(image,"PNG",new java.io.File("target/phase3/invoice-preview.png"));
+            }
+        }
+    }
+
     @Test void internalShipmentTracksDelivery() throws Exception {
         add(name);
         String base="/api/orders/"+orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"ship").orderId();
