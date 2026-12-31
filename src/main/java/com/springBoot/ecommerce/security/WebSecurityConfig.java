@@ -66,7 +66,8 @@ public class WebSecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                     .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.ERROR).permitAll()
                     .requestMatchers("/api/auth/csrf", "/api/auth/signin", "/api/auth/refresh", "/api/auth/signout", "/api/auth/signup",
-                            "/api/payments/webhook", "/actuator/health").permitAll()
+                            "/api/auth/forgot-password","/api/auth/reset-password","/api/auth/request-verification",
+                            "/api/auth/verify-email","/api/payments/webhook", "/actuator/health").permitAll()
                     .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/public/**").permitAll()
                     .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/carts", "/api/addresses").hasRole("ADMIN")
                     .requestMatchers("/api/admin/categories/*/product","/api/admin/products/*","/api/products/*/image").hasAnyRole("ADMIN","SELLER")

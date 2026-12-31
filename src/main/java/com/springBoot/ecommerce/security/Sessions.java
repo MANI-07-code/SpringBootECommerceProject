@@ -107,12 +107,13 @@ public class Sessions {
             return true;
         } catch (org.springframework.dao.DuplicateKeyException existing) {
             return db.update("update auth_limit set hits=hits+1 where bucket=? and hits<?",bucket,
-                    action.equals("signin") ? 10 : 60)==1;
+                    action.equals("signin") || action.equals("account") ? 10 : 60)==1;
         }
     }
 
     @Scheduled(fixedDelay=3600000)
     public void cleanup() {
+        db.update("delete from account_action where expires<?",System.currentTimeMillis());
         db.update("delete from auth_limit where expires<?",System.currentTimeMillis());
         db.update("delete from auth_session where expires<?",System.currentTimeMillis());
     }

@@ -36,9 +36,20 @@ public class Brevo {
     public Result send(OrderEvent event,String email) {
         if (key.isBlank() || sender.isBlank()) return Result.REVIEW;
         String subject = title(event.type())+" - order #"+event.orderId();
+        return deliver(email,subject,subject+". Open your order history for details.",event.eventId().toString());
+    }
+
+    public Result account(String id,com.springBoot.ecommerce.security.AccountActions.Message message) {
+        if (key.isBlank() || sender.isBlank()) return Result.REVIEW;
+        String title=message.purpose().equals("RESET")?"Reset your password":"Verify your email";
+        return deliver(message.email(),title,"Your one-time code is "+message.token()
+                +". It expires 15 minutes after the request. Ignore this message if you did not request it.",id);
+    }
+
+    private Result deliver(String email,String subject,String text,String id) {
         var request = Map.of("sender",Map.of("email",sender),"subject",subject,
-                "textContent",subject+". Open your order history for details.",
-                "headers",Map.of("idempotencyKey",event.eventId().toString()),
+                "textContent",text,
+                "headers",Map.of("idempotencyKey",id),
                 "messageVersions",List.of(Map.of("to",List.of(Map.of("email",email)))));
         try {
             http.post().uri("/v3/smtp/email").header("api-key",key).body(request).retrieve().toBodilessEntity();

@@ -628,6 +628,42 @@ class ShopFlowTests extends IsolatedDatabase {
     }
 
 
+    @Autowired com.springBoot.ecommerce.security.AccountActions actions;
+
+    @Test void accountActionsAreSingleUseAndRevokeSessions() throws Exception {
+        var mail=mock(com.springBoot.ecommerce.notifications.Brevo.class);
+        when(mail.account(anyString(),any())).thenReturn(com.springBoot.ecommerce.notifications.Brevo.Result.ACCEPTED);
+        var consumer=new com.springBoot.ecommerce.events.AccountMail(db,null,actions,mail);
+        sessions.login(name);
+        for (String email:List.of("absent@example.org",email()))
+            mvc.perform(post("/api/auth/forgot-password").with(csrfHeader()).contentType("application/json")
+                    .content("{\"email\":\""+email+"\"}")).andExpect(status().isAccepted());
+        String event=db.queryForObject("select event_id from account_action where user_id=(select user_id from users where user_name=?)",String.class,name);
+        db.update("update account_action set state='QUEUED' where event_id=?",event);
+        consumer.receive(event);
+        consumer.receive(event);
+        var message=org.mockito.ArgumentCaptor.forClass(com.springBoot.ecommerce.security.AccountActions.Message.class);
+        verify(mail,times(1)).account(eq(event),message.capture());
+        String token=message.getValue().token();
+        assertNotEquals(token,db.queryForObject("select digest from account_action where event_id=?",String.class,event));
+        assertThrows(APIException.class,()->actions.confirm(token,null));
+        for (int code:List.of(200,400))
+            mvc.perform(post("/api/auth/reset-password").with(csrfHeader()).contentType("application/json")
+                    .content("{\"token\":\""+token+"\",\"password\":\"Replacement123\"}")).andExpect(status().is(code));
+        assertEquals(0,db.queryForObject("select count(*) from auth_session where username=? and revoked=false",Integer.class,name));
+        actions.request(email(),"VERIFY");
+        String verifyId=db.queryForObject("select event_id from account_action where user_id=(select user_id from users where user_name=?) and purpose='VERIFY'",String.class,name);
+        db.update("update account_action set state='QUEUED' where event_id=?",verifyId);
+        var proof=actions.issue(verifyId).orElseThrow();
+        db.update("update account_action set expires=0 where event_id=?",verifyId);
+        assertThrows(APIException.class,()->actions.confirm(proof.token(),null));
+        actions.request(email(),"VERIFY");
+        String latest=db.queryForObject("select event_id from account_action where user_id=(select user_id from users where user_name=?) and state='READY'",String.class,name);
+        db.update("update account_action set state='QUEUED' where event_id=?",latest);
+        actions.confirm(actions.issue(latest).orElseThrow().token(),null);
+        assertTrue(db.queryForObject("select email_verified from users where user_name=?",Boolean.class,name));
+    }
+
     @Test void analyticsUsesOrderDateAndPaidAmounts() throws Exception {
         String path="/api/admin/analytics?from=2001-01-01&to=2001-01-01";
         mvc.perform(get(path).with(user(name))).andExpect(status().isForbidden());
