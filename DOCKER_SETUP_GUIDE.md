@@ -1,5 +1,7 @@
 # Docker development and verification
 
+For Phase 4 use fresh isolated project names and volumes with V12. Add the optional [monitoring overlay](MONITORING_GUIDE.md) for Prometheus and Grafana. Keep SHOP_MAIL false and provider keys unset. The five-image workflow does not cover the two optional monitoring images.
+
 Use a fresh PowerShell 7 terminal at the repository root. Start Docker Desktop with Linux containers. The Compose name is shop-phase3. Do not reuse the earlier shop-phase2 credentials or project. This stack is for local synthetic data.
 
 ```powershell

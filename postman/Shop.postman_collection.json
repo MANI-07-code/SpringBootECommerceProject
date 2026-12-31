@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "Shop | Phase 3",
+    "name": "Shop | Phase 4",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -42,10 +42,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
-                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
                   "const pair = csrf.json();",
-                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
                 ]
               }
             }
@@ -78,10 +79,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
-                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
                   "const pair = csrf.json();",
-                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
                 ]
               }
             }
@@ -116,10 +118,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
-                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
                   "const pair = csrf.json();",
-                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
                 ]
               }
             }
@@ -138,10 +141,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
-                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
                   "const pair = csrf.json();",
-                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
                 ]
               }
             }
@@ -179,10 +183,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
-                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
                   "const pair = csrf.json();",
-                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
                 ]
               }
             }
@@ -239,10 +244,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
-                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
                   "const pair = csrf.json();",
-                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
                 ]
               }
             }
@@ -261,10 +267,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
-                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
                   "const pair = csrf.json();",
-                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
                 ]
               }
             }
@@ -310,10 +317,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
-                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
                   "const pair = csrf.json();",
-                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
                 ]
               }
             }
@@ -346,10 +354,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
-                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
                   "const pair = csrf.json();",
-                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
                 ]
               }
             }
@@ -368,10 +377,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
-                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
                   "const pair = csrf.json();",
-                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
                 ]
               }
             }
@@ -441,10 +451,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
-                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
                   "const pair = csrf.json();",
-                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
                 ]
               }
             }
@@ -477,10 +488,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
-                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
                   "const pair = csrf.json();",
-                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
                 ]
               }
             }
@@ -509,10 +521,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
-                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
                   "const pair = csrf.json();",
-                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
                 ]
               }
             }
@@ -531,10 +544,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
-                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
                   "const pair = csrf.json();",
-                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
                 ]
               }
             }
@@ -558,10 +572,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
-                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
                   "const pair = csrf.json();",
-                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
                 ]
               }
             }
@@ -596,10 +611,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
-                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
                   "const pair = csrf.json();",
-                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
                 ]
               }
             }
@@ -618,10 +634,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
-                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
                   "const pair = csrf.json();",
-                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
                 ]
               }
             }
@@ -663,10 +680,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
-                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
                   "const pair = csrf.json();",
-                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
                 ]
               }
             }
@@ -709,10 +727,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
-                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
                   "const pair = csrf.json();",
-                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
                 ]
               }
             }
@@ -731,10 +750,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
-                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
                   "const pair = csrf.json();",
-                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
                 ]
               }
             }
@@ -753,10 +773,11 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const csrf = await pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf');",
-                  "if (csrf.code !== 200) throw Error('CSRF request failed');",
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
                   "const pair = csrf.json();",
-                  "pm.request.headers.upsert({key:pair.header,value:pair.token});"
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
                 ]
               }
             }
@@ -795,6 +816,890 @@
             "header": [],
             "url": "{{baseUrl}}/api/admin/reconciliation?after=0"
           }
+        }
+      ]
+    },
+    {
+      "name": "Phase 4 | Select role and fixtures before each request",
+      "item": [
+        {
+          "name": "GET /admin/openapi",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/openapi"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /wishlist/{{productId}}",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/wishlist/{{productId}}"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /wishlist",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/wishlist"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /wishlist/{{productId}}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/wishlist/{{productId}}"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /public/products/{{productId}}/reviews",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/public/products/{{productId}}/reviews"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /reviews/{{productId}}",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/reviews/{{productId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 4,\n  \"comment\": \"Good fit\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /reviews/{{reviewId}}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/reviews/{{reviewId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 5,\n  \"comment\": \"Excellent fit\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /admin/reviews/{{reviewId}}?visible=false",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/reviews/{{reviewId}}?visible=false"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /reviews/{{reviewId}}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/reviews/{{reviewId}}"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /admin/coupons",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/coupons",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"SAVE10\",\n  \"kind\": \"PERCENT\",\n  \"amount\": 10,\n  \"minimum\": 100,\n  \"cap\": 50,\n  \"expires\": \"2030-12-31T23:59:59Z\",\n  \"globalLimit\": 100,\n  \"customerLimit\": 1\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /admin/coupons",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/coupons"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /admin/coupons/SAVE10?active=true",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/coupons/SAVE10?active=true"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /order/users/payments/COD",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{checkoutKey}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/order/users/payments/COD",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"addressId\": {{addressId}},\n  \"couponCode\": \"SAVE10\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /orders/{{orderId}}/status/OUT_FOR_DELIVERY",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/status/OUT_FOR_DELIVERY"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /orders/{{orderId}}/shipment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/shipment"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /orders/{{orderId}}/invoice",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/invoice"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));",
+                  "pm.test('PDF', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/pdf'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /orders/{{orderId}}/returns",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{returnKey}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/returns",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": {{productId}},\n  \"units\": 1,\n  \"reason\": \"Wrong fit\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /orders/{{orderId}}/returns",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/returns"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /admin/orders/{{orderId}}/returns",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/returns"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /admin/orders/{{orderId}}/returns/{{returnId}}/{{decision}}",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/returns/{{returnId}}/{{decision}}"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /admin/analytics?from=2026-01-01&to=2026-12-31",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/analytics?from=2026-01-01&to=2026-12-31"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /auth/forgot-password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/forgot-password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(202));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /auth/request-verification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/request-verification",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(202));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /auth/verify-email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/verify-email",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{vault:verification-code}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /auth/reset-password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/reset-password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{vault:reset-code}}\",\n  \"password\": \"{{vault:new-password}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cash evidence | Admin | Existing receipts only",
+      "item": [
+        {
+          "name": "GET /admin/orders/{{orderId}}/cash",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/cash"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /admin/orders/{{orderId}}/cash",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/cash",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reference\":\"{{collectionReceipt}}\",\"amount\":{{collectionAmount}}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /admin/orders/{{orderId}}/cash/refunds/{{returnId}}",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/cash/refunds/{{returnId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reference\":\"{{refundReceipt}}\",\"amount\":{{refundAmount}}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         }
       ]
     }

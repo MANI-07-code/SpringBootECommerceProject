@@ -46,6 +46,15 @@ public class Sessions {
         return new Cookies(jwt.generateJwtCookie(user,sid),cookie(raw,(expires-System.currentTimeMillis())/1000));
     }
 
+    @Transactional(isolation=Isolation.READ_COMMITTED)
+    public Cookies loginAuthenticated(String user,String authenticatedHash) {
+        // Serialize session creation with a concurrent password reset.
+        String current=db.queryForObject("select password from users where user_name=? for update",String.class,user);
+        if (current==null || !current.equals(authenticatedHash))
+            throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.UNAUTHORIZED);
+        return login(user);
+    }
+
     @Transactional
     public Cookies login(String user) {
         String sid = UUID.randomUUID().toString();
@@ -107,12 +116,13 @@ public class Sessions {
             return true;
         } catch (org.springframework.dao.DuplicateKeyException existing) {
             return db.update("update auth_limit set hits=hits+1 where bucket=? and hits<?",bucket,
-                    action.equals("signin") ? 10 : 60)==1;
+                    action.equals("signin") || action.equals("account") ? 10 : 60)==1;
         }
     }
 
     @Scheduled(fixedDelay=3600000)
     public void cleanup() {
+        db.update("delete from account_action where expires<?",System.currentTimeMillis());
         db.update("delete from auth_limit where expires<?",System.currentTimeMillis());
         db.update("delete from auth_session where expires<?",System.currentTimeMillis());
     }

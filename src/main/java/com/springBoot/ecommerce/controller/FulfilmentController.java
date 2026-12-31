@@ -35,6 +35,9 @@ public class FulfilmentController {
         return tx.apply(id,links.cancel(current.payment().linkId()),false);
     }
 
+    @GetMapping("/shipment")
+    public OrderLifecycle.Shipment shipment(@PathVariable long id) { return lifecycle.shipment(id); }
+
     @GetMapping("/history")
     public List<Map<String,Object>> timeline(@PathVariable long id) { return lifecycle.timeline(id); }
 }

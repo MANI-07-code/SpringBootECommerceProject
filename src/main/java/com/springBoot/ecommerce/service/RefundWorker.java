@@ -46,6 +46,7 @@ public class RefundWorker {
             valid = db.queryForObject("select dispatched from capture_evidence where order_id=?",Boolean.class,id);
         }
         if (!valid) {
+            flagReview(order);
             db.update("update refund_request set state='MANUAL' where order_id=?",id);
             policy.audit(id,"REFUND_EVIDENCE_CONFLICT");
             return null;
@@ -82,12 +83,20 @@ public class RefundWorker {
         }
     }
 
+    private void flagReview(com.springBoot.ecommerce.model.Order order) {
+        if ("REFUND_PENDING".equals(order.getPayment().getPgStatus()))
+            order.getPayment().setPgStatus("REFUND_REVIEW");
+    }
+
     private void postpone(Job job,boolean manual) {
         tx.executeWithoutResult(status -> {
+            var order = orders.findLockedByOrderId(job.id()).orElseThrow();
             boolean review = manual || job.attempt()>=6;
             if (db.update("update refund_request set due=?,state=? where order_id=? and attempts=? and state='CHECKING'",
-                    DeliveryQueue.retryAt(job.attempt()),review?"MANUAL":"CHECKING",job.id(),job.attempt())==1)
+                    DeliveryQueue.retryAt(job.attempt()),review?"MANUAL":"CHECKING",job.id(),job.attempt())==1) {
+                if (review) flagReview(order);
                 policy.audit(job.id(),review ? "REFUND_REVIEW" : "RETRY_LOOKUP");
+            }
         });
     }
 
@@ -108,6 +117,7 @@ public class RefundWorker {
                 and receipt=? and amount=?
                 """,result.id(),next,DeliveryQueue.retryAt(job.attempt()),job.id(),job.attempt(),job.receipt(),job.amount())!=1) return;
         policy.audit(job.id(),"REFUND_"+next);
+        if ("MANUAL".equals(next)) flagReview(order);
         if ("COMPLETED".equals(next)) {
             order.getPayment().setPgStatus("REFUNDED");
             journal.emit(job.id(),OrderEvent.Kind.RefundCompleted);

@@ -40,6 +40,22 @@ class ShopFlowTests extends IsolatedDatabase {
     Long address;
     Long product;
 
+    @Test void documentationAndMetricsAreAdminOnly() throws Exception {
+        context.getBean(com.springBoot.ecommerce.config.ShopMetrics.class).collect();
+        mvc.perform(get("/actuator/prometheus").header("Authorization","Bearer offline-test-only-metrics-scrape-fixture"))
+                .andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("shop_outbox_pending")));
+        for (String path : List.of("/api/admin/swagger-ui/index.html","/api/admin/openapi","/actuator/prometheus")) {
+            mvc.perform(get(path).with(user(name))).andExpect(status().isForbidden());
+            String body = mvc.perform(get(path).with(user("admin").roles("ADMIN")))
+                    .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+            assertTrue(body.contains(switch(path) {
+                case "/api/admin/openapi" -> "/api/orders";
+                case "/actuator/prometheus" -> "jvm_memory_used_bytes";
+                default -> "Swagger UI";
+            }));
+        }
+    }
+
     private org.springframework.test.web.servlet.request.RequestPostProcessor csrfHeader() throws Exception {
         var response = mvc.perform(get("/api/auth/csrf")).andExpect(status().isOk()).andReturn().getResponse();
         var token = json.readTree(response.getContentAsString());
@@ -86,6 +102,48 @@ class ShopFlowTests extends IsolatedDatabase {
 
     void add(String actor) throws Exception {
         postAs(actor,"/carts/products/"+product+"/quantity/1","",201);
+    }
+
+    @Autowired Coupons coupons;
+
+    @Test void concurrentCouponRedemption() throws Exception {
+        String code=name.toUpperCase(Locale.ROOT);
+        coupons.create(new Coupons.Offer(code,"PERCENT",BigDecimal.TEN,BigDecimal.ONE,
+                BigDecimal.TEN,java.time.Instant.now().plusSeconds(300),1,1));
+        String other=name+"x";
+        long second=customer(other);
+        db.update("update products set quantity=2 where product_id=?",product);
+        add(name);
+        add(other);
+        var pool=Executors.newFixedThreadPool(2);
+        var start=new CyclicBarrier(2);
+        try {
+            var results=new ArrayList<Future<OrderDTO>>();
+            for (var actor:Map.of(name,address,other,second).entrySet()) results.add(pool.submit(()->{
+                start.await(10,TimeUnit.SECONDS);
+                String email=actor.getKey()+"@example.org";
+                var request=new OrderRequestDTO(actor.getValue(),code);
+                OrderDTO placed;
+                try { placed=orders.placeOrder(email,"COD",request,"promo"); }
+                catch (APIException rejected) {
+                    assertEquals("Coupon unavailable",rejected.getMessage());
+                    return null;
+                }
+                assertEquals(placed.orderId(),orders.placeOrder(email,"COD",request,"promo").orderId());
+                assertThrows(APIException.class,()->orders.placeOrder(email,"COD",new OrderRequestDTO(actor.getValue()),"promo"));
+                return placed;
+            }));
+            int winners=0;
+            for (var future:results) {
+                OrderDTO order=future.get(20,TimeUnit.SECONDS);
+                if (order==null) continue;
+                winners++;
+                assertEquals(new BigDecimal("169.99"),order.totalAmount());
+                assertEquals(new BigDecimal("10.00"),order.couponDiscount());
+            }
+            assertEquals(1,winners);
+            assertEquals(1,stock());
+        } finally { pool.shutdownNow(); }
     }
 
     @Test void realCookieAndCsrf() throws Exception {
@@ -359,7 +417,7 @@ class ShopFlowTests extends IsolatedDatabase {
             var foreignKeys = new TreeSet<String>();
             var uniqueKeys = new TreeSet<String>();
             for (String table : List.of("user_role","users","roles","addresses","products","category",
-                    "carts","cart_items","orders","order_items","payments")) {
+                    "carts","cart_items","orders","order_items","payments","wishlist","product_review","coupon")) {
                 String physical = upper ? table.toUpperCase(Locale.ROOT) : table;
                 try (var keys = meta.getImportedKeys(connection.getCatalog(),connection.getSchema(),physical)) {
                     while (keys.next()) {
@@ -380,9 +438,12 @@ class ShopFlowTests extends IsolatedDatabase {
             assertEquals(Set.of("user_role.user_id->users","user_role.role_id->roles","addresses.user_id->users",
                     "products.category_id->category","products.seller_id->users","carts.user_id->users",
                     "cart_items.cart_id->carts","cart_items.product_id->products","orders.payment_id->payments",
+                    "wishlist.user_id->users","wishlist.product_id->products","orders.coupon_code->coupon",
+                    "product_review.user_id->users","product_review.product_id->products",
                     "order_items.order_id->orders","order_items.product_id->products"),foreignKeys);
             for (String index : List.of("users.email","users.user_name","roles.role_name","category.category_name",
                     "payments.link_id","orders.email,request_key","orders.payment_id","carts.user_id",
+                    "wishlist.product_id,user_id","product_review.product_id,user_id","coupon.code",
                     "cart_items.cart_id,product_id","user_role.role_id,user_id")) {
                 assertTrue(uniqueKeys.contains(index), () -> index+" missing from "+uniqueKeys);
             }
@@ -459,6 +520,80 @@ class ShopFlowTests extends IsolatedDatabase {
 
     @Autowired RefundWorker refunds;
 
+    @Test void cashEvidenceRequiresDeliveryAndExactReceipts() throws Exception {
+        add(name);
+        long id=orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"cash").orderId();
+        String url="/admin/orders/"+id+"/cash";
+        String proof="{\"reference\":\"CASH-TEST-"+id+"\",\"amount\":179.99}";
+        postAs("admin",url,proof,400);
+        for (String state:List.of("PROCESSING","SHIPPED","DELIVERED"))
+            mvc.perform(post("/api/orders/"+id+"/status/"+state).with(user("admin").roles("ADMIN")).with(csrfHeader()))
+                    .andExpect(status().isOk()).andExpect(content().string(state));
+        postAs(name,url,proof,403);
+        String queue="/api/admin/reconciliation?after="+(id-1);
+        mvc.perform(get(queue).with(user("admin").roles("ADMIN"))).andExpect(jsonPath("$[0].cashDue").value(true));
+        postAs("admin",url,proof.replace("179.99","180"),400);
+        postAs("admin",url,proof,200);
+        postAs("admin",url,proof,400);
+        var result=mvc.perform(post("/api/orders/"+id+"/returns").with(user(name)).with(csrfHeader())
+                .header("Idempotency-Key","cash-return").contentType("application/json")
+                .content("{\"productId\":"+product+",\"units\":1,\"reason\":\"Defective\"}")).andExpect(status().isOk()).andReturn();
+        long rid=json.readTree(result.getResponse().getContentAsString()).get("id").asLong();
+        String path="/admin/orders/"+id+"/returns/"+rid+"/";
+        String refund=url+"/refunds/"+rid;
+        postAs("admin",refund,proof,400);
+        postAs("admin",path+"APPROVED","",200);
+        postAs("admin",path+"RECEIVED","",200);
+        String second=proof.replace("CASH","RETURN");
+        mvc.perform(get(queue).with(user("admin").roles("ADMIN"))).andExpect(jsonPath("$[0].returnReviews").value(1));
+        db.update("update return_refund set amount=100 where return_id=?",rid);
+        postAs("admin",refund,second.replace("179.99","100"),400);
+        db.update("update return_refund set amount=179.99 where return_id=?",rid);
+        postAs(name,refund,second,403);
+        postAs("admin",refund,second.replace("179.99","180"),400);
+        postAs("admin",refund,proof,409);
+        postAs("admin",refund,second,200);
+        postAs("admin",refund,second,400);
+        mvc.perform(get("/api"+url).with(user("admin").roles("ADMIN"))).andExpect(jsonPath("$.length()").value(2));
+        mvc.perform(get(queue).with(user("admin").roles("ADMIN"))).andExpect(jsonPath("$.length()").value(0));
+    }
+
+    @Test void invoiceUsesOrderSnapshots() throws Exception {
+        db.update("update products set product_name=? where product_id=?","Notebook Αθήνα Москва café",product);
+        add(name);
+        var order=orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"invoice");
+        db.update("update products set product_name='Changed' where product_id=?",product);
+        String path="/api/orders/"+order.orderId()+"/invoice";
+        mvc.perform(get(path).with(user("admin").roles("USER"))).andExpect(status().isNotFound());
+        mvc.perform(get(path).with(user("admin").roles("ADMIN"))).andExpect(status().isOk());
+        byte[] bytes=mvc.perform(get(path).with(user(name))).andExpect(status().isOk())
+                .andExpect(content().contentType("application/pdf")).andReturn().getResponse().getContentAsByteArray();
+        try (var pdf=org.apache.pdfbox.Loader.loadPDF(bytes)) {
+            var text=new org.apache.pdfbox.text.PDFTextStripper().getText(pdf);
+            assertTrue(text.contains("Notebook") && text.contains("179.99") && text.contains("South Street"));
+            assertFalse(text.contains("Changed"));
+            assertTrue(text.contains("Αθήνα Москва café"));
+            if (Boolean.getBoolean("shop.preview")) {
+                var image=new org.apache.pdfbox.rendering.PDFRenderer(pdf).renderImage(0);
+                javax.imageio.ImageIO.write(image,"PNG",new java.io.File("target/phase3/invoice-preview.png"));
+            }
+        }
+    }
+
+    @Test void internalShipmentTracksDelivery() throws Exception {
+        add(name);
+        String base="/api/orders/"+orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"ship").orderId();
+        for (String state : List.of("PROCESSING","SHIPPED","OUT_FOR_DELIVERY","DELIVERED")) {
+            mvc.perform(post(base+"/status/"+state).with(user("admin").roles("ADMIN")).with(csrfHeader()))
+                    .andExpect(status().isOk());
+            if (!"PROCESSING".equals(state))
+                mvc.perform(get(base+"/shipment").with(user(name))).andExpect(status().isOk())
+                        .andExpect(jsonPath("$.status").value(state))
+                        .andExpect(jsonPath("$.trackingReference").value(org.hamcrest.Matchers.startsWith("INTERNAL-")));
+        }
+        mvc.perform(get(base+"/shipment").with(user("admin"))).andExpect(status().isBadRequest());
+    }
+
     @Test void enforceFulfilmentAndOwnership() throws Exception {
         add(name);
         var order = orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"state");
@@ -473,6 +608,34 @@ class ShopFlowTests extends IsolatedDatabase {
         postAs(name,"/orders/"+order.orderId()+"/cancel","",400);
         mvc.perform(get(base+"/history").with(user(name))).andExpect(jsonPath("$.length()").value(4));
         assertEquals(0,stock());
+    }
+
+    @Test void wishlistAndVerifiedRating() throws Exception {
+        String saved="/api/wishlist/"+product;
+        for (int i=0;i<2;i++) mvc.perform(post(saved).with(user(name)).with(csrfHeader())).andExpect(status().isOk());
+        mvc.perform(get("/api/wishlist").with(user(name))).andExpect(jsonPath("$.length()").value(1));
+        mvc.perform(get("/api/wishlist").with(user("admin"))).andExpect(jsonPath("$.length()").value(0));
+        mvc.perform(delete(saved).with(user("admin")).with(csrfHeader())).andExpect(status().isBadRequest());
+        mvc.perform(delete(saved).with(user(name)).with(csrfHeader())).andExpect(status().isOk());
+        String path="/api/reviews/"+product;
+        String body="{\"rating\":4,\"comment\":\"Good\"}";
+        mvc.perform(post(path).with(user(name)).with(csrfHeader()).contentType("application/json").content(body))
+                .andExpect(status().isBadRequest());
+        add(name);
+        var order=orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"review");
+        for (String state : List.of("PROCESSING","SHIPPED","DELIVERED"))
+            mvc.perform(post("/api/orders/"+order.orderId()+"/status/"+state).with(user("admin").roles("ADMIN"))
+                    .with(csrfHeader())).andExpect(status().isOk());
+        for (int code : List.of(200,400))
+            mvc.perform(post(path).with(user(name)).with(csrfHeader()).contentType("application/json").content(body))
+                    .andExpect(status().is(code));
+        String list="/api/public/products/"+product+"/reviews";
+        var result=mvc.perform(get(list)).andExpect(jsonPath("$.average").value(4.0)).andReturn();
+        long id=json.readTree(result.getResponse().getContentAsString()).get("items").get(0).get("id").asLong();
+        mvc.perform(put("/api/admin/reviews/"+id+"?visible=false").with(user("admin").roles("ADMIN")).with(csrfHeader()))
+                .andExpect(status().isOk());
+        mvc.perform(get(list)).andExpect(jsonPath("$.items.length()").value(0));
+        mvc.perform(delete("/api/reviews/"+id).with(user(name)).with(csrfHeader())).andExpect(status().isOk());
     }
 
     @Test void ownerCancelsCodOnce() throws Exception {
@@ -507,6 +670,96 @@ class ShopFlowTests extends IsolatedDatabase {
                 Integer.class,order.orderId()));
     }
 
+
+    @Autowired com.springBoot.ecommerce.security.AccountActions actions;
+
+    @Test void accountActionsAreSingleUseAndRevokeSessions() throws Exception {
+        var mail=mock(com.springBoot.ecommerce.notifications.Brevo.class);
+        when(mail.account(anyString(),any())).thenReturn(com.springBoot.ecommerce.notifications.Brevo.Result.ACCEPTED);
+        var consumer=new com.springBoot.ecommerce.events.AccountMail(db,null,actions,mail);
+        sessions.login(name);
+        String previousHash=db.queryForObject("select password from users where user_name=?",String.class,name);
+        for (String email:List.of("absent@example.org",email()))
+            mvc.perform(post("/api/auth/forgot-password").with(csrfHeader()).contentType("application/json")
+                    .content("{\"email\":\""+email+"\"}")).andExpect(status().isAccepted());
+        String event=db.queryForObject("select event_id from account_action where user_id=(select user_id from users where user_name=?)",String.class,name);
+        db.update("update account_action set state='QUEUED' where event_id=?",event);
+        consumer.receive(event);
+        consumer.receive(event);
+        var message=org.mockito.ArgumentCaptor.forClass(com.springBoot.ecommerce.security.AccountActions.Message.class);
+        verify(mail,times(1)).account(eq(event),message.capture());
+        String token=message.getValue().token();
+        assertNotEquals(token,db.queryForObject("select digest from account_action where event_id=?",String.class,event));
+        assertThrows(APIException.class,()->actions.confirm(token,null));
+        for (int code:List.of(200,400))
+            mvc.perform(post("/api/auth/reset-password").with(csrfHeader()).contentType("application/json")
+                    .content("{\"token\":\""+token+"\",\"password\":\"Replacement123\"}")).andExpect(status().is(code));
+        assertEquals(0,db.queryForObject("select count(*) from auth_session where username=? and revoked=false",Integer.class,name));
+        assertThrows(org.springframework.web.server.ResponseStatusException.class,()->sessions.loginAuthenticated(name,previousHash));
+        actions.request(email(),"VERIFY");
+        String verifyId=db.queryForObject("select event_id from account_action where user_id=(select user_id from users where user_name=?) and purpose='VERIFY'",String.class,name);
+        db.update("update account_action set state='QUEUED' where event_id=?",verifyId);
+        var proof=actions.issue(verifyId).orElseThrow();
+        db.update("update account_action set expires=0 where event_id=?",verifyId);
+        assertThrows(APIException.class,()->actions.confirm(proof.token(),null));
+        actions.request(email(),"VERIFY");
+        String latest=db.queryForObject("select event_id from account_action where user_id=(select user_id from users where user_name=?) and state='READY'",String.class,name);
+        db.update("update account_action set state='QUEUED' where event_id=?",latest);
+        actions.confirm(actions.issue(latest).orElseThrow().token(),null);
+        assertTrue(db.queryForObject("select email_verified from users where user_name=?",Boolean.class,name));
+    }
+
+    @Test void analyticsUsesOrderDateAndPaidAmounts() throws Exception {
+        String path="/api/admin/analytics?from=2001-01-01&to=2001-01-01";
+        mvc.perform(get(path).with(user(name))).andExpect(status().isForbidden());
+        long id=confirmedRazorpay(true);
+        db.update("update orders set order_date='2001-01-01' where order_id=?",id);
+        var result=mvc.perform(get(path).with(user("admin").roles("ADMIN")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.orders").value(1)).andReturn();
+        var day=json.readTree(result.getResponse().getContentAsString().toLowerCase(Locale.ROOT)).get("daily").get(0);
+        assertEquals(179.99,day.get("net_collected").asDouble(),0.001);
+        assertEquals(0,day.get("delivered_sales").asDouble(),0.001);
+    }
+
+    @Autowired ReturnRefundWorker returnWorker;
+
+    @Test void oneReturnOneRefund() throws Exception {
+        long id=confirmedRazorpay(true);
+        String path="/api/orders/"+id;
+        for (String state : List.of("PROCESSING","SHIPPED","DELIVERED"))
+            mvc.perform(post(path+"/status/"+state).with(user("admin").roles("ADMIN")).with(csrfHeader()))
+                    .andExpect(status().isOk());
+        String body="{\"productId\":"+product+",\"units\":1,\"reason\":\"Does not fit\"}";
+        mvc.perform(post(path+"/returns").with(user("admin")).with(csrfHeader()).header("Idempotency-Key","other")
+                .contentType("application/json").content(body)).andExpect(status().isBadRequest());
+        var pool=Executors.newFixedThreadPool(2);
+        var gate=new CyclicBarrier(2);
+        var keys=List.of("first","second");
+        try {
+            var requests=new ArrayList<Future<Integer>>();
+            for (String key:keys) requests.add(pool.submit(()->{
+                var csrf=csrfHeader();
+                gate.await(10,TimeUnit.SECONDS);
+                return mvc.perform(post(path+"/returns").with(user(name)).with(csrf).header("Idempotency-Key",key)
+                        .contentType("application/json").content(body)).andReturn().getResponse().getStatus();
+            }));
+            assertEquals(Set.of(200,400),new HashSet<>(List.of(requests.get(0).get(20,TimeUnit.SECONDS),requests.get(1).get(20,TimeUnit.SECONDS))));
+        } finally { pool.shutdownNow(); }
+        long rid=db.queryForObject("select return_id from merchandise_return where order_id=?",Long.class,id);
+        String admin="/admin/orders/"+id+"/returns/"+rid+"/";
+        postAs(name,admin+"APPROVED","",403);
+        postAs("admin",admin+"APPROVED","",200);
+        for (int i=0;i<2;i++) postAs("admin",admin+"RECEIVED?restock=true","",200);
+        assertEquals(1,stock());
+        String receipt=db.queryForObject("select receipt from return_refund where return_id=?",String.class,rid);
+        String payment="pay_A"+product;
+        when(links.refund(payment,receipt,17999,true)).thenReturn(
+                new PaymentLinks.Refund("rfnd_R"+product,payment,"INR",17999,"processed",receipt));
+        returnWorker.process();
+        returnWorker.process();
+        verify(links,times(1)).refund(payment,receipt,17999,true);
+        mvc.perform(get(path+"/returns").with(user(name))).andExpect(jsonPath("$[0].refund").value("COMPLETED"));
+    }
 
     private long confirmedRazorpay(boolean captured) throws Exception {
         var order = pending();
@@ -544,6 +797,7 @@ class ShopFlowTests extends IsolatedDatabase {
         postAs(name,"/orders/"+id+"/cancel","",200);
         db.update("delete from payment_intent where order_id=?",id);
         refunds.process();
+        assertEquals("REFUND_REVIEW",db.queryForObject("select pg_status from payments where payment_id=(select payment_id from orders where order_id=?)",String.class,id));
         assertEquals("MANUAL",db.queryForObject("select state from refund_request where order_id=?",String.class,id));
         verify(links,never()).refund(any(),any(),anyLong(),anyBoolean());
     }
@@ -633,6 +887,9 @@ class ShopFlowTests extends IsolatedDatabase {
         }
         verify(links,times(6)).fetch(linkId);
         assertEquals("MANUAL",db.queryForObject("select state from payment_intent where order_id=?",String.class,order.orderId()));
+        mvc.perform(get("/api/admin/reconciliation?after="+(order.orderId()-1)).with(user("admin").roles("ADMIN")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$[0].orderId").value(order.orderId()))
+                .andExpect(jsonPath("$[0].intentState").value("MANUAL"));
         assertEquals(0,stock());
     }
 

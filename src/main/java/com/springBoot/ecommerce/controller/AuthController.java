@@ -67,7 +67,7 @@ public class AuthController {
 
         UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
 
-        var cookies = sessions.login(userDetails.getUsername());
+        var cookies = sessions.loginAuthenticated(userDetails.getUsername(),userDetails.getPassword());
 
         List<String> roles = userDetails.getAuthorities().stream()
                 .map(item -> item.getAuthority())

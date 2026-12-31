@@ -56,7 +56,8 @@ public class WebSecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception{
+    public SecurityFilterChain filterChain(HttpSecurity http,
+            @org.springframework.beans.factory.annotation.Value("${shop.metrics-token:}") String metricsToken) throws Exception{
         http.csrf(csrf -> csrf.csrfTokenRepository(
                 new org.springframework.security.web.csrf.CookieCsrfTokenRepository())
                 .ignoringRequestMatchers("/api/payments/webhook"))
@@ -66,12 +67,21 @@ public class WebSecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                     .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.ERROR).permitAll()
                     .requestMatchers("/api/auth/csrf", "/api/auth/signin", "/api/auth/refresh", "/api/auth/signout", "/api/auth/signup",
-                            "/api/payments/webhook", "/actuator/health").permitAll()
+                            "/api/auth/forgot-password","/api/auth/reset-password","/api/auth/request-verification",
+                            "/api/auth/verify-email","/api/payments/webhook", "/actuator/health").permitAll()
                     .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/public/**").permitAll()
                     .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/carts", "/api/addresses").hasRole("ADMIN")
                     .requestMatchers("/api/admin/categories/*/product","/api/admin/products/*","/api/products/*/image").hasAnyRole("ADMIN","SELLER")
                     .requestMatchers("/api/admin/**", "/api/public/**", "/api/products/*/image").hasRole("ADMIN")
                     .requestMatchers("/api/**").authenticated()
+                    .requestMatchers(org.springframework.http.HttpMethod.GET, "/actuator/prometheus").access((principal,context)->{
+                        String header=context.getRequest().getHeader("Authorization");
+                        boolean scrape=metricsToken.length()>=32 && header!=null && java.security.MessageDigest.isEqual(
+                                ("Bearer "+metricsToken).getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                                header.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                        return new org.springframework.security.authorization.AuthorizationDecision(scrape ||
+                                principal.get().getAuthorities().stream().anyMatch(a->"ROLE_ADMIN".equals(a.getAuthority())));
+                    })
                     .anyRequest().denyAll());
             http.authenticationProvider(authenticationProvider());
             http.addFilterBefore(authenticationJwtTokenFilter(), UsernamePasswordAuthenticationFilter.class);

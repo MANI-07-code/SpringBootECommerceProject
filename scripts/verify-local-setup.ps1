@@ -14,12 +14,12 @@ if ($p.ExitCode -or $result.Trim() -notmatch '^ecommerce_app@(localhost|127\.0\.
     throw 'Check the dedicated local grant, schema and stored password.'
 }
 'Local key and TLS database login checked.'
-$client.Arguments = $client.Arguments.Replace('SELECT CURRENT_USER(), DATABASE()', "SELECT COUNT(*) FROM flyway_schema_history WHERE success=1 AND version IN ('1','2','3','4','5','6','7')")
+$client.Arguments = $client.Arguments.Replace('SELECT CURRENT_USER(), DATABASE()', "SELECT COUNT(*) FROM flyway_schema_history WHERE success=1 AND version IN ('1','2','3','4','5','6','7','8','9','10','11','12')")
 $client.RedirectStandardError = $true
 $p = [Diagnostics.Process]::Start($client)
 $versions = $p.StandardOutput.ReadToEnd()
 $p.WaitForExit()
-if ($p.ExitCode -or $versions.Trim() -ne '7') {
+if ($p.ExitCode -or $versions.Trim() -ne '12') {
     throw 'Migration required. Follow DATABASE_MIGRATION_GUIDE.md before launching. No schema changes were attempted.'
 }
-'Flyway history through V7 found. Hibernate will validate on startup.'
+'Flyway history through V12 found. Hibernate will validate on startup.'
