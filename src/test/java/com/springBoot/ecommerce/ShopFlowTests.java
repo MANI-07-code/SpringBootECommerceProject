@@ -520,7 +520,46 @@ class ShopFlowTests extends IsolatedDatabase {
 
     @Autowired RefundWorker refunds;
 
+    @Test void cashEvidenceRequiresDeliveryAndExactReceipts() throws Exception {
+        add(name);
+        long id=orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"cash").orderId();
+        String url="/admin/orders/"+id+"/cash";
+        String proof="{\"reference\":\"CASH-TEST-"+id+"\",\"amount\":179.99}";
+        postAs("admin",url,proof,400);
+        for (String state:List.of("PROCESSING","SHIPPED","DELIVERED"))
+            mvc.perform(post("/api/orders/"+id+"/status/"+state).with(user("admin").roles("ADMIN")).with(csrfHeader()))
+                    .andExpect(status().isOk()).andExpect(content().string(state));
+        postAs(name,url,proof,403);
+        String queue="/api/admin/reconciliation?after="+(id-1);
+        mvc.perform(get(queue).with(user("admin").roles("ADMIN"))).andExpect(jsonPath("$[0].cashDue").value(true));
+        postAs("admin",url,proof.replace("179.99","180"),400);
+        postAs("admin",url,proof,200);
+        postAs("admin",url,proof,400);
+        var result=mvc.perform(post("/api/orders/"+id+"/returns").with(user(name)).with(csrfHeader())
+                .header("Idempotency-Key","cash-return").contentType("application/json")
+                .content("{\"productId\":"+product+",\"units\":1,\"reason\":\"Defective\"}")).andExpect(status().isOk()).andReturn();
+        long rid=json.readTree(result.getResponse().getContentAsString()).get("id").asLong();
+        String path="/admin/orders/"+id+"/returns/"+rid+"/";
+        String refund=url+"/refunds/"+rid;
+        postAs("admin",refund,proof,400);
+        postAs("admin",path+"APPROVED","",200);
+        postAs("admin",path+"RECEIVED","",200);
+        String second=proof.replace("CASH","RETURN");
+        mvc.perform(get(queue).with(user("admin").roles("ADMIN"))).andExpect(jsonPath("$[0].returnReviews").value(1));
+        db.update("update return_refund set amount=100 where return_id=?",rid);
+        postAs("admin",refund,second.replace("179.99","100"),400);
+        db.update("update return_refund set amount=179.99 where return_id=?",rid);
+        postAs(name,refund,second,403);
+        postAs("admin",refund,second.replace("179.99","180"),400);
+        postAs("admin",refund,proof,409);
+        postAs("admin",refund,second,200);
+        postAs("admin",refund,second,400);
+        mvc.perform(get("/api"+url).with(user("admin").roles("ADMIN"))).andExpect(jsonPath("$.length()").value(2));
+        mvc.perform(get(queue).with(user("admin").roles("ADMIN"))).andExpect(jsonPath("$.length()").value(0));
+    }
+
     @Test void invoiceUsesOrderSnapshots() throws Exception {
+        db.update("update products set product_name=? where product_id=?","Notebook Αθήνα Москва café",product);
         add(name);
         var order=orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"invoice");
         db.update("update products set product_name='Changed' where product_id=?",product);
@@ -533,6 +572,7 @@ class ShopFlowTests extends IsolatedDatabase {
             var text=new org.apache.pdfbox.text.PDFTextStripper().getText(pdf);
             assertTrue(text.contains("Notebook") && text.contains("179.99") && text.contains("South Street"));
             assertFalse(text.contains("Changed"));
+            assertTrue(text.contains("Αθήνα Москва café"));
             if (Boolean.getBoolean("shop.preview")) {
                 var image=new org.apache.pdfbox.rendering.PDFRenderer(pdf).renderImage(0);
                 javax.imageio.ImageIO.write(image,"PNG",new java.io.File("target/phase3/invoice-preview.png"));
@@ -638,6 +678,7 @@ class ShopFlowTests extends IsolatedDatabase {
         when(mail.account(anyString(),any())).thenReturn(com.springBoot.ecommerce.notifications.Brevo.Result.ACCEPTED);
         var consumer=new com.springBoot.ecommerce.events.AccountMail(db,null,actions,mail);
         sessions.login(name);
+        String previousHash=db.queryForObject("select password from users where user_name=?",String.class,name);
         for (String email:List.of("absent@example.org",email()))
             mvc.perform(post("/api/auth/forgot-password").with(csrfHeader()).contentType("application/json")
                     .content("{\"email\":\""+email+"\"}")).andExpect(status().isAccepted());
@@ -654,6 +695,7 @@ class ShopFlowTests extends IsolatedDatabase {
             mvc.perform(post("/api/auth/reset-password").with(csrfHeader()).contentType("application/json")
                     .content("{\"token\":\""+token+"\",\"password\":\"Replacement123\"}")).andExpect(status().is(code));
         assertEquals(0,db.queryForObject("select count(*) from auth_session where username=? and revoked=false",Integer.class,name));
+        assertThrows(org.springframework.web.server.ResponseStatusException.class,()->sessions.loginAuthenticated(name,previousHash));
         actions.request(email(),"VERIFY");
         String verifyId=db.queryForObject("select event_id from account_action where user_id=(select user_id from users where user_name=?) and purpose='VERIFY'",String.class,name);
         db.update("update account_action set state='QUEUED' where event_id=?",verifyId);

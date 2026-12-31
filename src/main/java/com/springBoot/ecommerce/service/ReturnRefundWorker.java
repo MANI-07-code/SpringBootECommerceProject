@@ -36,7 +36,7 @@ public class ReturnRefundWorker {
                 select sum(f.amount) from return_refund f join merchandise_return r on r.return_id=f.return_id where r.order_id=?
                 """,BigDecimal.class,orderId);
         if (!"DELIVERED".equals(order.getOrderStatus()) || !"PAID".equals(order.getPayment().getPgStatus())
-                || payment==null || job.attempt()>6 || job.amount().signum()<=0 || total.compareTo(order.getTotalAmount())>0
+                || payment==null || !policy.validReturns(order) || job.attempt()>6 || job.amount().signum()<=0 || total.compareTo(order.getTotalAmount())>0
                 || db.queryForObject("select count(*) from refund_request where order_id=?",Integer.class,orderId)>0
                 || db.update("""
                     update return_refund set attempts=?,state='CHECKING',due=? where return_id=? and
@@ -78,8 +78,12 @@ public class ReturnRefundWorker {
     }
 
     private void finish(Job job,String state,String provider) {
-        String next=job.attempt()>=6 && "CHECKING".equals(state)?"MANUAL":state;
         tx.executeWithoutResult(s->{
+            var order=orders.findLockedByOrderId(job.order()).orElseThrow();
+            boolean valid="DELIVERED".equals(order.getOrderStatus()) && "PAID".equals(order.getPayment().getPgStatus())
+                    && job.payment().equals(policy.verifiedPayment(order,order.getTotalAmount()))
+                    && policy.validReturns(order);
+            String next=!valid || (job.attempt()>=6 && "CHECKING".equals(state))?"MANUAL":state;
             if (db.update("""
                     update return_refund set state=?,provider_id=?,due=? where return_id=? and attempts=?
                     and receipt=? and amount=? and state='CHECKING'

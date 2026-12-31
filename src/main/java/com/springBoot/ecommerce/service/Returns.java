@@ -112,6 +112,7 @@ public class Returns {
         boolean verified="PAID".equals(order.getPayment().getPgStatus()) && policy.verifiedPayment(order,order.getTotalAmount())!=null;
         String status=amount.signum()==0?"NO_BALANCE":verified?"REQUESTED":"MANUAL";
         db.update("insert into return_refund(return_id,receipt,amount,state) values(?,?,?,?)",rid,UUID.randomUUID().toString(),amount,status);
+        if (!policy.validReturns(order)) throw new APIException("Return allocation mismatch");
         policy.audit(id,"RETURN_"+status);
     }
 }

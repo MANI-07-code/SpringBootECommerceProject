@@ -46,6 +46,15 @@ public class Sessions {
         return new Cookies(jwt.generateJwtCookie(user,sid),cookie(raw,(expires-System.currentTimeMillis())/1000));
     }
 
+    @Transactional(isolation=Isolation.READ_COMMITTED)
+    public Cookies loginAuthenticated(String user,String authenticatedHash) {
+        // Serialize session creation with a concurrent password reset.
+        String current=db.queryForObject("select password from users where user_name=? for update",String.class,user);
+        if (current==null || !current.equals(authenticatedHash))
+            throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.UNAUTHORIZED);
+        return login(user);
+    }
+
     @Transactional
     public Cookies login(String user) {
         String sid = UUID.randomUUID().toString();

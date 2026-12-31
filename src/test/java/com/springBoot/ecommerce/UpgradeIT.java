@@ -66,7 +66,18 @@ class UpgradeIT {
         }
         var v7 = Flyway.configure().dataSource(ds).target("7").cleanDisabled(true).load();
         assertEquals(pauseAtSix ? 1 : 6,v7.migrate().migrationsExecuted);
-        assertEquals(4,flyway.migrate().migrationsExecuted);
+        var v11=Flyway.configure().dataSource(ds).target("11").cleanDisabled(true).load();
+        var totals=db.queryForList("select order_id,total_amount,payment_id from orders order by order_id");
+        assertEquals(4,v11.migrate().migrationsExecuted);
+        v11.validate();
+        assertEquals(totals,db.queryForList("select order_id,total_amount,payment_id from orders order by order_id"));
+        assertEquals(0,db.queryForObject("select count(*) from orders where coupon_code is not null or coupon_discount<>0",Integer.class));
+        assertEquals(0,db.queryForObject("select count(*) from users where email_verified=true",Integer.class));
+        assertEquals(7,db.queryForObject("""
+                select count(distinct index_name) from information_schema.statistics where table_schema=database()
+                and index_name in ('review_listing','coupon_usage','return_jobs','order_summary','product_stock','action_jobs','action_user')
+                """,Integer.class));
+        assertEquals(1,flyway.migrate().migrationsExecuted);
         flyway.validate();
         assertEquals(0,flyway.migrate().migrationsExecuted);
         assertEquals(1,db.queryForObject("""

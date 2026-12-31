@@ -57,11 +57,17 @@ public class InvoiceController {
     private static class Layout implements AutoCloseable {
         private final PDDocument pdf;
         private final long id;
-        private final PDFont regular=new PDType1Font(Standard14Fonts.FontName.HELVETICA);
+        private final PDFont regular;
         private final PDFont bold=new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD);
         private PDPageContentStream out;
         private int y;
-        Layout(PDDocument pdf,long id) { this.pdf=pdf; this.id=id; }
+        Layout(PDDocument pdf,long id) throws IOException {
+            this.pdf=pdf;
+            this.id=id;
+            try (var font=new org.springframework.core.io.ClassPathResource("fonts/NotoSans-Regular.ttf").getInputStream()) {
+                regular=PDType0Font.load(pdf,font);
+            }
+        }
         private void space(int height) throws IOException {
             if (y>=height+52) return;
             close();
