@@ -544,6 +544,7 @@ class ShopFlowTests extends IsolatedDatabase {
         postAs(name,"/orders/"+id+"/cancel","",200);
         db.update("delete from payment_intent where order_id=?",id);
         refunds.process();
+        assertEquals("REFUND_REVIEW",db.queryForObject("select pg_status from payments where payment_id=(select payment_id from orders where order_id=?)",String.class,id));
         assertEquals("MANUAL",db.queryForObject("select state from refund_request where order_id=?",String.class,id));
         verify(links,never()).refund(any(),any(),anyLong(),anyBoolean());
     }
@@ -633,6 +634,9 @@ class ShopFlowTests extends IsolatedDatabase {
         }
         verify(links,times(6)).fetch(linkId);
         assertEquals("MANUAL",db.queryForObject("select state from payment_intent where order_id=?",String.class,order.orderId()));
+        mvc.perform(get("/api/admin/reconciliation?after="+(order.orderId()-1)).with(user("admin").roles("ADMIN")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$[0].orderId").value(order.orderId()))
+                .andExpect(jsonPath("$[0].intentState").value("MANUAL"));
         assertEquals(0,stock());
     }
 
