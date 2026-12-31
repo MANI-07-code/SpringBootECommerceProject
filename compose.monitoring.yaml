@@ -1,0 +1,33 @@
+services:
+  app:
+    secrets: [shop.metrics-token]
+    environment:
+      SPRING_CONFIG_IMPORT: configtree:/run/secrets/
+  prometheus:
+    image: prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+    profiles: [app]
+    secrets: [shop.metrics-token]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      app: {condition: service_healthy}
+  grafana:
+    image: grafana/grafana@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7
+    profiles: [app]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_password
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    secrets: [grafana_password]
+    ports: ["127.0.0.1:13040:3000"]
+    volumes:
+      - ./monitoring/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/dashboard.json:/var/lib/grafana/dashboards/shop.json:ro
+    depends_on: [prometheus]
+secrets:
+  shop.metrics-token:
+    file: ${SHOP_SCRAPE_FILE:?provide external metrics secret path}
+  grafana_password:
+    file: ${SHOP_GRAFANA_FILE:?provide external Grafana secret path}

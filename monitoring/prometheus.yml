@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: shop
+    metrics_path: /actuator/prometheus
+    authorization:
+      credentials_file: /run/secrets/shop.metrics-token
+    static_configs:
+      - targets: ["app:18091"]

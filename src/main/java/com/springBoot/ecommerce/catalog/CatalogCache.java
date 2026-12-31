@@ -27,7 +27,7 @@ public class CatalogCache implements CachingConfigurer {
     CacheManager catalogManager(RedisConnectionFactory connection) {
         var pages = config(ProductResponse.class,45);
         var writer = RedisCacheWriter.create(connection, options -> options.immediateWrites().batchStrategy(BatchStrategies.scan(100)));
-        return RedisCacheManager.builder(writer).withInitialCacheConfigurations(Map.of(
+        return RedisCacheManager.builder(writer).enableStatistics().withInitialCacheConfigurations(Map.of(
                 "product",config(ProductDTO.class,30), "getAllCategories",config(CategoryResponse.class,180),
                 "getAllProducts",pages,"getProductsByCategory",pages,"getProductsByKeyword",pages))
                 .transactionAware().disableCreateOnMissingCache().build();

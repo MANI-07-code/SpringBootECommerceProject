@@ -41,6 +41,9 @@ class ShopFlowTests extends IsolatedDatabase {
     Long product;
 
     @Test void documentationAndMetricsAreAdminOnly() throws Exception {
+        context.getBean(com.springBoot.ecommerce.config.ShopMetrics.class).collect();
+        mvc.perform(get("/actuator/prometheus").header("Authorization","Bearer offline-test-only-metrics-scrape-fixture"))
+                .andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("shop_outbox_pending")));
         for (String path : List.of("/api/admin/swagger-ui/index.html","/api/admin/openapi","/actuator/prometheus")) {
             mvc.perform(get(path).with(user(name))).andExpect(status().isForbidden());
             String body = mvc.perform(get(path).with(user("admin").roles("ADMIN")))

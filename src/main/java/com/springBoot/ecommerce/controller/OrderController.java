@@ -15,11 +15,19 @@ public class OrderController {
     private final OrderService orders;
     private final AuthUtil auth;
     private final PaymentLinks links;
+    private final io.micrometer.core.instrument.MeterRegistry metrics;
 
     @PostMapping("/order/users/payments/{paymentMethod}")
     public OrderDTO orderProduct(@PathVariable String paymentMethod, @Valid @RequestBody OrderRequestDTO request,
                                  @RequestHeader("Idempotency-Key") String key) {
-        return orders.placeOrder(auth.loggedInEmail(),paymentMethod,request,key);
+        String outcome="failure";
+        try {
+            var result=orders.placeOrder(auth.loggedInEmail(),paymentMethod,request,key);
+            outcome="success";
+            return result;
+        } finally {
+            metrics.counter("shop.checkout.requests","outcome",outcome).increment();
+        }
     }
 
     @GetMapping("/orders")

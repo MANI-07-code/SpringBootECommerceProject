@@ -15,7 +15,8 @@ public class DeliveryQueue {
     private final JdbcTemplate db;
 
     // The only interpolated identifiers are internal enum constants.
-    @Transactional
+    // Avoid gap locks on outbox_ready while a fulfilment transaction inserts the next event.
+    @Transactional(isolation=org.springframework.transaction.annotation.Isolation.READ_COMMITTED)
     public Optional<Job> claim(Queue q) {
         long now = System.currentTimeMillis();
         db.update("update "+q+" set state='MANUAL' where state='SENDING' and due<=? and attempts>=6",now);
