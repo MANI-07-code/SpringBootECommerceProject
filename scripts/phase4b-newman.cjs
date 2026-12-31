@@ -57,7 +57,7 @@ async function batch(){
  if(failures)throw Error('Signup failed');
  for(const [who,role] of [[admin,'ROLE_ADMIN'],[seller,'ROLE_SELLER']])
   db("INSERT INTO user_role(user_id,role_id) SELECT u.user_id,r.role_id FROM users u CROSS JOIN roles r WHERE u.user_name='"+who+"' AND r.role_name='"+role+"';");
- login(admin);add(39,200,["pm.test('64 controller operations',()=>pm.expect(Object.values(pm.response.json().paths).flatMap(x=>Object.keys(x)).length).to.eql(64));"]);
+ login(admin);add(39,200,["pm.test('64 original plus 5 storefront operations',()=>pm.expect(Object.values(pm.response.json().paths).flatMap(x=>Object.keys(x)).length).to.eql(69));"]);
  add(14,201,capture('categoryId'));add(15);add(16);add(14,201,capture('categoryId'));
  add(48);add(49);add(50);add(38);add(59);add(6);
  login(seller);add(21,201,capture('productId'));add(22);add(23);add(24);
