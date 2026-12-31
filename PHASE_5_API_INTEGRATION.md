@@ -1,6 +1,6 @@
 # Phase 5 API integration
 
-The Phase 4B OpenAPI inventory had 64 operations. Five read operations in StorefrontController bring it to 69. The browser uses 63 distinct method and route pairs. This matrix describes implementation coverage. It does not imply that all 63 were exercised by Chromium.
+The Phase 4B OpenAPI inventory had 64 operations. Five read operations in StorefrontController bring it to 69. The final review compared every method and path to the running authenticated OpenAPI document. No missing entries were found. The browser uses 63 distinct method and route pairs. This matrix describes implementation coverage. It does not imply that all 63 were exercised by Chromium.
 
 The API client adds /api, includes same-origin credentials and obtains a fresh CSRF header before writes. It parses JSON, text and invoice blobs. A page number starts at zero. Catalog category and keyword searches are separate backend queries. Reviews, coupons, saved products and workspace products use ascending cursors. Workspace orders use a descending cursor. Catalog stock and cart quantity are different meanings of the quantity field.
 

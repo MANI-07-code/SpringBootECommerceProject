@@ -1,53 +1,74 @@
-# Spring Boot E-Commerce API
+# Forma · Full-stack commerce
 
-## Phase 4 draft
+Forma follows one order from a customer's shopping bag through seller fulfilment, delivery, returns and administrator reconciliation. It runs locally with real Spring Boot APIs, generated product artwork and isolated synthetic accounts.
 
-This branch requires Flyway V12. Keep existing learning databases offline and use an isolated test project. Review the [hardening report](PHASE_4B_HARDENING_REPORT.md), [migration rehearsal](PHASE_4_MIGRATION_PLAN.md), [API inventory](PHASE_4_ENDPOINTS.md) and [monitoring restrictions](MONITORING_GUIDE.md). No frontend or public deployment is included.
+![Forma storefront](docs/phase5/store.png)
 
-The new modules cover verified reviews, saved products, checkout coupons, tracking, returns, invoices, account actions and analytics. The shop still uses a single Spring application. Sign in as a disposable administrator and visit /api/admin/swagger-ui.html on the same host. Keep provider credentials unset when testing.
+[Mobile](docs/phase5/mobile.png) · [Dark theme](docs/phase5/dark.png) · [Product](docs/phase5/product.png) · [Cart](docs/phase5/cart.png) · [Checkout](docs/phase5/checkout.png) · [Account](docs/phase5/account.png) · [Seller](docs/phase5/seller.png) · [Admin](docs/phase5/admin.png)
 
-A Java 17, Spring Boot 4.1.4 and MySQL backend. Shoppers can browse products, maintain an address book and cart, and place orders using cash on delivery or Razorpay **test** payment links. Sellers manage their own products. Administrators manage categories and can inspect carts and addresses.
+## Explore the roles
 
-## Phase 3 local consolidation
+| Route | Workflow |
+| --- | --- |
+| / and /shop | Search, filter, sort, browse stock, read verified reviews and save favourites |
+| /account and /checkout | Manage addresses, use coupons, order by COD, track shipments, download invoices and request partial returns |
+| /seller | Maintain owned inventory and product images, pack and advance eligible orders |
+| /admin | Inspect sales and collections, manage catalog and offers, moderate reviews, decide returns and record verified offline payment evidence |
 
-Use JDK 17 and PowerShell 7 from the checkout root. Start with [local setup](LOCAL_SETUP_GUIDE.md) and the [Docker instructions](DOCKER_SETUP_GUIDE.md). The Phase 1 database needs an approved [migration](DATABASE_MIGRATION_GUIDE.md) before use. Never run the application against an unverified schema.
+## Architecture
 
-- [Architecture](BACKEND_ARCHITECTURE.md) and [security](SECURITY_GUIDE.md)
-- [IntelliJ](INTELLIJ_SETUP_GUIDE.md) and [API testing](API_TESTING_GUIDE.md)
-- [Phase 3B reconciliation and rollout](PHASE_3B_HARDENING.md)
-- [Earlier Phase 3 verification and limitations](PHASE_3_VERIFICATION_REPORT.md)
-- Earlier [Phase 1](PHASE_1_VERIFICATION.md), [Windows hardening](SECURITY_SETUP_GUIDE.md), [Phase 2](PHASE_2_VERIFICATION.md) and [handbook](Phase-2-Handbook.pdf). Earlier launch instructions are historical.
+```mermaid
+flowchart LR
+  UI[React 19 and TypeScript] --> Edge[Nginx or Vite]
+  Edge -->|same origin /api| App[Spring Boot 4.1.4]
+  App --> DB[(MySQL)]
+  Flyway --> DB
+  App --> Redis
+  App --> Outbox[Transactional outbox relay]
+  Outbox --> Kafka
+```
 
-## Try one order
+React Router handles navigation. TanStack Query shares server data. React Hook Form and Zod validate account input. Recharts loads on the administrator overview. Java 17 builds the backend. MySQL stores users and roles, addresses, listings, carts, order snapshots, payments, returns, reviews, coupons and delivery records. Flyway migrations through V12 initialize the isolated schema. Product files use a separate volume.
 
-Use Postman with cookies enabled and the same host throughout. Start at http://127.0.0.1:18094. Before each POST, PUT or DELETE, GET /api/auth/csrf. Retain cookies and set the header named by `header` to the returned `token`. JSON requests use Content-Type application/json.
+## First launch on Windows
 
-1. POST /api/auth/signup with username, email and password. Public signup always assigns ROLE_USER.
-2. Sign in using POST /api/auth/signin with username and password. Use a separately authorized catalog administrator for step 3, or select a product created by the isolated smoke script. Return to the customer before creating an address.
-3. POST /api/public/categories with {"categoryName":"Stationery"}. Use the returned categoryId in POST /api/admin/categories/{categoryId}/product with {"productName":"Notebook","description":"Ruled pages","quantity":1,"price":199.99,"discount":10}.
-4. In a separate shopper session, register and sign in. POST /api/addresses with {"building":"Block A","street":"South Street","city":"Trichy","state":"Tamil Nadu","country":"India","pincode":"620001"}. Record the addressId.
-5. POST /api/carts/products/{productId}/quantity/1. GET /api/carts/users/cart should show 179.99.
-6. POST /api/order/users/payments/COD with {"addressId":1} using the actual ID, and header `Idempotency-Key: attempt-01`. Repeat with the same key to retrieve the existing result. Generate a fresh key for the next purchase. GET /api/orders lists your orders.
+Install Docker Desktop with Linux containers, JDK 17, Node 24 and PowerShell 7. Use an empty demo project and a clean shell without database or provider overrides. Run from the checkout root.
 
-Use only the isolated stack for synthetic fixtures. Never change personal database roles for this exercise.
+```powershell
+.\mvnw.cmd -B verify
+npm.cmd --prefix frontend ci
+# Only on a new machine with no forma-p5 configuration
+node frontend/demo/config.mjs
+$dir = Join-Path $HOME '.codex/forma-p5-local'
+$dc = @('compose','--env-file',"$dir/runtime.env",'-p','forma-p5',
+        '-f','compose.yaml','-f','compose.frontend.yaml','--profile','app')
+docker @dc up -d --build --wait web
+# Once only on a fresh empty demo
+node frontend/demo/seed.mjs
+```
 
-## Permissions and routes
+Visit [Forma](http://127.0.0.1:18080/). Open accounts.json privately in the directory referenced by $dir. Use separate browser profiles for concurrent roles. The fixture creates customer, buyer, seller, second and admin accounts. Try SAVE10 at checkout. For repeat starts reuse the original configuration and volumes. Define $dir and $dc again and run the up command. Stop with `docker @dc stop`. Keep runtime.env and accounts.json out of source control.
 
-All paths below start with /api. Catalog GET requests are public. Every other customer operation needs a valid shop_session cookie. All authenticated roles can shop.
+## IntelliJ and testing
 
-| Area | Routes |
-|---|---|
-| Authentication | GET /auth/csrf, POST /auth/signup, /auth/signin, /auth/refresh, /auth/signout, GET /auth/user and /auth/username |
-| Categories | GET and admin POST /public/categories, admin PUT /public/categories/{categoryId}, admin DELETE /admin/categories/{categoryId} |
-| Products | GET /public/products/{id}, /public/products, /public/categories/{categoryId}/products, /public/products/keyword/{keyword} |
-| Seller or admin | POST /admin/categories/{categoryId}/product, PUT or DELETE /admin/products/{productId}, PUT /products/{productId}/image (multipart field image, PNG or JPEG up to 2 MB). Sellers can modify only their own products. |
-| Addresses | POST /addresses, GET /user/addresses, GET/PUT/DELETE /address/{addressId}. Admin GET /addresses |
-| Cart | POST /carts/products/{productId}/quantity/{quantity}, GET /carts/users/cart, PUT /cart/products/{productId}/quantity/{add or delete}, DELETE /carts/{cartId}/product/{productId}. Admin GET /carts |
-| Checkout | POST /order/users/payments/{COD or RAZORPAY}, GET /orders, GET /orders/{id}, POST /orders/{id}/refresh, /orders/{id}/cancel, /orders/{id}/status/{target}, GET /orders/{id}/history |
-| Provider | POST /payments/webhook with a verified X-Razorpay-Signature |
+Open pom.xml as a Maven project, set the SDK and Maven runner to JDK 17, reload and run verify. Rebuild Compose after Java changes. Keep the API on the isolated stack. Run `npm.cmd --prefix frontend run dev` for Vite on 127.0.0.1:5173 with an API proxy to port 18149.
 
-## Payment boundaries
+```powershell
+Set-Location frontend
+npm.cmd run lint
+npm.cmd test
+npm.cmd run build
+npm.cmd audit --audit-level=high
+npx.cmd playwright install chromium --only-shell
+npm.cmd run e2e
+```
 
-COD confirms the order with payment DUE. For RAZORPAY set RAZORPAY_KEY_ID (rzp_test_ prefix) and RAZORPAY_KEY_SECRET. Use the returned payment.checkoutUrl in test mode. POST /api/orders/{id}/refresh fetches provider status. Optionally configure RAZORPAY_WEBHOOK_SECRET and subscribe the webhook to payment_link.paid, payment_link.cancelled and payment_link.expired. The webhook verifies the original request bytes and re-fetches the link.
+Browser tests create synthetic orders and consume stock. Use only disposable fixtures. The shop workflow runs clean Maven verification, infrastructure and MySQL upgrade suites, smoke tests, browser tests and scans. See the [final review](PHASE_5_FINAL_REVIEW.md) and [verification report](PHASE_5_VERIFICATION_REPORT.md).
 
-Stock is reserved on checkout and released when an unpaid cancelled or expired link is reconciled. SHOP_WORKERS enables reconciliation. The provider call runs after the reservation commits. Refunds are full-order only. Review the [lifecycle guide](docs/09_ORDER_LIFECYCLE_AND_REFUNDS.md) and rotate historical credentials before deployment.
+## API and operating limits
+
+The [API matrix](PHASE_5_API_INTEGRATION.md) maps 69 operations. Sign in as a demo administrator to read [OpenAPI JSON](http://127.0.0.1:18080/api/admin/openapi). The browser sends cookies and retrieves a CSRF token before writes. Spring enforces permissions and inventory checks. Checkout preserves its retry key. A coupon is priced at submission. The interface uses COD only. Recording cash evidence does not move money.
+
+Loopback HTTP, disabled mail and offline payments are demo settings. Keep production databases separate. Deployment requires TLS, secure cookies, verified backup recovery, credential review and separately authorized provider tests. Leave monitoring disabled pending replacement image checks. See [Phase 4B](PHASE_4B_HARDENING_REPORT.md), [migration guidance](PHASE_4_MIGRATION_PLAN.md), [monitoring](MONITORING_GUIDE.md) and [security](SECURITY_GUIDE.md).
+
+[Architecture](PHASE_5_ARCHITECTURE.md) · [Frontend guide](PHASE_5_FRONTEND_GUIDE.md) · [PDF handbook](Phase-5-Frontend-Guide.pdf) · [Backend guide](BACKEND_ARCHITECTURE.md)

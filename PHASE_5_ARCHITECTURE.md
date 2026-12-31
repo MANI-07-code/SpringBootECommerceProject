@@ -19,11 +19,11 @@ Browser → React Router → feature hooks → TanStack Query → /api → Nginx
 | style.css | Shared CSS variables, light and dark palettes, responsive grids and workspace styles |
 | tests/shop.test.tsx | Mocked HTTP and DOM assertions |
 
-The small app groups related primitives and hooks in one shared module. Plain CSS keeps the design independent of a utility framework. DM Sans is bundled locally. Artwork is original generated demonstration material. The product sprite stays outside the production image. Recharts loads with the workspace bundle.
+The small app groups related primitives and hooks in one shared module. Plain CSS keeps the design independent of a utility framework. DM Sans is bundled locally. Artwork is original generated demonstration material. The product sprite stays outside the production image. Analytics.tsx loads Recharts only for the administrator overview. Nginx compresses JavaScript and CSS. Product images use browser lazy loading.
 
 ## State ownership
 
-React owns temporary state such as quantity, selected address, open order and cursor. URL parameters keep searches and sort order shareable. TanStack Query caches server responses and keys private data by account. The session query survives login and logout cleanup. Mutations invalidate other queries. Automatic retries are disabled. The server controls roles, financial amounts, stock and transitions. Typed interfaces document expected shapes and do not validate untrusted JSON at runtime.
+React owns temporary state such as quantity, selected address, open order and cursor. URL parameters keep searches and sort order shareable. TanStack Query caches server responses and keys private data by account. The session query survives login and logout cleanup. api/session.ts cancels previous identity reads, clears other queries and signals same-origin tabs using a random storage event. Each tab rechecks its own cookies. Account changes remount the routed forms. Mutations invalidate other queries. Automatic retries are disabled. The server controls roles, financial amounts, stock and transitions. Typed interfaces document expected shapes and do not validate untrusted JSON at runtime.
 
 ## Authentication sequence
 

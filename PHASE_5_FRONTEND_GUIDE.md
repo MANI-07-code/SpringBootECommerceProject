@@ -17,7 +17,7 @@ docker @dc up -d --build --wait web
 node frontend/demo/seed.mjs
 ```
 
-On this workstation configuration and seeding are already complete. For subsequent starts define $dir and $dc again and run the up command only. Stop services with docker @dc stop. Preserve the volumes, runtime.env and accounts.json. The generated files live under the current user's private profile. Never commit or share them.
+For subsequent starts define $dir and $dc again and run the up command only. Stop services with docker @dc stop. Preserve the volumes, runtime.env and accounts.json. The generated files live under the current user's private profile. Never commit or share them.
 
 ## 02  Explore as a customer
 
@@ -49,7 +49,7 @@ Open http://127.0.0.1:5173/ using the address printed by Vite if the port is bus
 
 ## 05  Trace a request
 
-Read main.tsx first. React Router selects the page. Gate checks the current user and role. The workspace is loaded on demand. The shared session survives query cleanup. Private query keys include the user ID. A product is typed with productId, price and specialPrice. The cart's quantity represents selected units.
+Read main.tsx first. React Router selects the page. Gate checks the current user and role. The workspace is loaded on demand. Only the administrator overview requests the chart bundle. Signing out also clears other open tabs on the same origin. The shared session survives query cleanup. Private query keys include the user ID. A product is typed with productId, price and specialPrice. The cart's quantity represents selected units.
 
 In api/client.ts a write first requests /api/auth/csrf. The browser includes its cookies and the client copies the token into the header named by the server. Concurrent 401 responses share one refresh. A second failure ends the session. The UI shows permission errors on 403.
 

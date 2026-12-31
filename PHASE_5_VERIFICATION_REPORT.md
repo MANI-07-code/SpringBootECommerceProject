@@ -10,8 +10,8 @@ PR #5 head f31f992f2eaa65c3d106fd1320c7d127a1ee19b1 passed [run 53005201751](htt
 | --- | --- |
 | Java 17 Maven offline verify | 65 passed including 52 ShopFlowTests, zero failed, errored or skipped |
 | ESLint, TypeScript, production Vite build | Passed |
-| Vitest and Testing Library | 13 passed with mocked HTTP |
-| Playwright Chromium | 3 passed against the Compose shop |
+| Vitest and Testing Library | 16 passed with mocked HTTP |
+| Playwright Chromium | 6 passed against the Compose shop |
 | Docker | Web, API, Kafka, Redis and MySQL healthy. Migration exited successfully |
 | API matrix | 63 browser operations of 69 total, six deliberate omissions documented separately |
 
@@ -25,4 +25,4 @@ The checks use generated fixture accounts and order records. They do not certify
 
 The isolated forma-p5 project uses shop_app on its own Docker volume. No permanent database, backups or existing credentials are required. The seed creates two customer accounts, two sellers, an administrator, five categories, nine products, two coupons, four orders, two reviews and two return requests. Browser tests add further records.
 
-Only COD is enabled. No live gateway, real refund, email delivery, cloud deployment or monitoring overlay was exercised. Verification and password recovery screens need an externally supplied valid code to finish when mail is disabled. Production remains blocked by unresolved monitoring image findings and requires separate secure deployment configuration. Phase 5 remains unmerged.
+Only COD is enabled. No live gateway, real refund, email delivery, cloud deployment or monitoring overlay was exercised. Verification and password recovery screens need an externally supplied valid code to finish when mail is disabled. Production remains blocked by unresolved monitoring image findings and requires separate secure deployment configuration. See [final review](PHASE_5_FINAL_REVIEW.md) for the additional browser coverage and the PR for merge state.
