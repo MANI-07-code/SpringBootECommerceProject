@@ -517,6 +517,20 @@ class ShopFlowTests extends IsolatedDatabase {
 
     @Autowired RefundWorker refunds;
 
+    @Test void internalShipmentTracksDelivery() throws Exception {
+        add(name);
+        String base="/api/orders/"+orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"ship").orderId();
+        for (String state : List.of("PROCESSING","SHIPPED","OUT_FOR_DELIVERY","DELIVERED")) {
+            mvc.perform(post(base+"/status/"+state).with(user("admin").roles("ADMIN")).with(csrfHeader()))
+                    .andExpect(status().isOk());
+            if (!"PROCESSING".equals(state))
+                mvc.perform(get(base+"/shipment").with(user(name))).andExpect(status().isOk())
+                        .andExpect(jsonPath("$.status").value(state))
+                        .andExpect(jsonPath("$.trackingReference").value(org.hamcrest.Matchers.startsWith("INTERNAL-")));
+        }
+        mvc.perform(get(base+"/shipment").with(user("admin"))).andExpect(status().isBadRequest());
+    }
+
     @Test void enforceFulfilmentAndOwnership() throws Exception {
         add(name);
         var order = orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"state");

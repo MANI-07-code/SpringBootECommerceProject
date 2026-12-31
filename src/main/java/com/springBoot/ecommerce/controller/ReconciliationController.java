@@ -30,7 +30,7 @@ public class ReconciliationController {
                 where o.order_id>? and (pi.state='MANUAL' or r.state in ('MANUAL','FAILED')
                     or (p.pg_status in ('REFUND_PENDING','REFUND_REVIEW') and r.order_id is null)
                     or (p.payment_method='RAZORPAY' and e.order_id is null and p.pg_status in ('PAID','REFUND_PENDING','REFUND_REVIEW'))
-                    or (o.order_status in ('CONFIRMED','PROCESSING','SHIPPED') and exists
+                    or (o.order_status in ('CONFIRMED','PROCESSING','SHIPPED','OUT_FOR_DELIVERY') and exists
                         (select 1 from order_items i where i.order_id=o.order_id and i.seller_verified=false)))
                 order by o.order_id limit 50
                 """,(rs,n)->new Review(rs.getLong(1),rs.getString(2),rs.getString(3),rs.getString(4),

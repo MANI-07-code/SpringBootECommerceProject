@@ -25,7 +25,8 @@ public class OrderLifecycle {
     private final Journal journal;
     private final RefundPolicy refundPolicy;
     private final JdbcTemplate db;
-    private static final Map<String,String> NEXT = Map.of("CONFIRMED","PROCESSING","PROCESSING","SHIPPED","SHIPPED","DELIVERED");
+    private static final Map<String,String> NEXT = Map.of("CONFIRMED","PROCESSING","PROCESSING","SHIPPED",
+            "SHIPPED","OUT_FOR_DELIVERY","OUT_FOR_DELIVERY","DELIVERED");
 
     private Order lock(long id) {
         return orders.findLockedByOrderId(id).orElseThrow(() -> new APIException("Order unavailable"));
@@ -42,11 +43,13 @@ public class OrderLifecycle {
         if (!role("ADMIN") && (!role("SELLER") || order.getOrderItems().isEmpty() ||
                 order.getOrderItems().stream().anyMatch(i -> !i.isSellerVerified() || !actor.equals(i.getSellerSnapshot()))))
             throw new AccessDeniedException("Order unavailable");
-        if (!target.equals(NEXT.get(order.getOrderStatus()))) throw new APIException("Invalid order transition");
+        boolean directDelivery = "SHIPPED".equals(order.getOrderStatus()) && "DELIVERED".equals(target);
+        if (!directDelivery && !target.equals(NEXT.get(order.getOrderStatus()))) throw new APIException("Invalid order transition");
         order.setOrderStatus(target);
         journal.record(order,"user:"+actor,switch(target) {
             case "PROCESSING" -> OrderProcessing;
             case "SHIPPED" -> OrderShipped;
+            case "OUT_FOR_DELIVERY" -> OrderOutForDelivery;
             case "DELIVERED" -> OrderDelivered;
             default -> throw new APIException("Invalid state");
         });
@@ -76,6 +79,16 @@ public class OrderLifecycle {
         order.setOrderStatus("CANCELLED");
         journal.record(order,"user:"+actor.getUserId(),OrderCancelled);
         return tx.view(order);
+    }
+
+    public record Shipment(String trackingReference, String status, long shippedAt) {}
+
+    public Shipment shipment(long id) {
+        var order = tx.lookup(id,auth.loggedInEmail()).order();
+        // A single shipment starts at the immutable SHIPPED event, including for legacy orders.
+        return db.query("select seq,occurred from order_history where order_id=? and status='SHIPPED' order by seq limit 1",
+                (r,n)->new Shipment("INTERNAL-"+r.getLong(1),order.orderStatus(),r.getLong(2)),id)
+                .stream().findFirst().orElseThrow(()->new APIException("No shipment recorded"));
     }
 
     public List<Map<String,Object>> timeline(long id) {
