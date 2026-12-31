@@ -1,4 +1,21 @@
-# Phase 2 system maps
+# Phase 4 entity relationships
+
+```mermaid
+erDiagram
+  users ||--o{ wishlist : saves
+  products ||--o{ wishlist : appears_in
+  users ||--o{ product_review : writes
+  products ||--o{ product_review : receives
+  users ||--o{ account_action : requests
+  coupon o|--o{ orders : discounts
+  orders ||--|{ order_items : contains
+  orders ||--o{ order_history : records
+  orders ||--o{ merchandise_return : accepts
+  products ||--o{ merchandise_return : identifies
+  merchandise_return ||--o| return_refund : initiates
+```
+
+## Phase 2 system maps
 
 ## Runtime boundaries
 

@@ -1,5 +1,7 @@
 # HTTP contracts
 
+For the current contract see [Phase 4 endpoints](../PHASE_4_ENDPOINTS.md). The running administrator documentation is under /api/admin/swagger-ui.html.
+
 Get /api/auth/csrf and retain both the XSRF cookie and the named header from the response before a browser write. Use application/json. AuthController accepts username, email and password on signup and username and password on signin. Obtain a fresh CSRF token after changing authentication. JWT and refresh values are HttpOnly cookies.
 
 ~~~

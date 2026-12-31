@@ -1,5 +1,11 @@
 # Spring Boot E-Commerce API
 
+## Phase 4 draft
+
+This branch requires Flyway V11. Keep existing V7 databases offline and use an isolated test project. Review the [migration rehearsal](PHASE_4_MIGRATION_PLAN.md), [API inventory](PHASE_4_ENDPOINTS.md), [monitoring guide](MONITORING_GUIDE.md) and [verification report](PHASE_4_VERIFICATION_REPORT.md). No frontend or public deployment is included.
+
+The new modules cover verified reviews, saved products, checkout coupons, tracking, returns, invoices, account actions and analytics. The shop still uses a single Spring application. Sign in as a disposable administrator and visit /api/admin/swagger-ui.html on the same host. Keep provider credentials unset when testing.
+
 A Java 17, Spring Boot 4.1.4 and MySQL backend. Shoppers can browse products, maintain an address book and cart, and place orders using cash on delivery or Razorpay **test** payment links. Sellers manage their own products. Administrators manage categories and can inspect carts and addresses.
 
 ## Phase 3 local consolidation

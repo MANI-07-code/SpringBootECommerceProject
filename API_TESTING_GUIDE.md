@@ -1,5 +1,7 @@
 # API testing guide
 
+The [Phase 4 inventory](PHASE_4_ENDPOINTS.md) lists all controller operations. The added Postman folder uses selected fixtures and roles. Run the appropriate requests individually. Use a delivered order for reviews and returns, and use a fresh checkoutKey or returnKey for a distinct purchase or return. Keep codes and replacement passwords in Postman Vault. Do not run provider calls against live credentials.
+
 Import [collection](postman/Shop.postman_collection.json) and [local variables](postman/Shop.postman_environment.json) in a private Postman workspace. Select the example environment. Set a unique username, email under example.org and a local-only password using Postman Vault key `shop-password`. Do not sync populated environments or export the cookie jar. Run individual requests. The collection includes privileged operations and deletes.
 
 All paths below follow `/api`. Use 127.0.0.1 consistently. Before a write, the collection requests the CSRF pair and sets the returned header. Keep cookies enabled. Auth uses HttpOnly shop_session and shop_refresh. A webhook uses a provider signature over exact bytes instead. The unsigned placeholder is a rejection example only.

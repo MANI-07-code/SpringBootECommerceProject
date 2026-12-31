@@ -1,5 +1,7 @@
 # Versioned database changes
 
+For V8 through V11 see the [Phase 4 migration plan](../PHASE_4_MIGRATION_PLAN.md) and [entity diagram](DIAGRAMS.md).
+
 Flyway reads src/main/resources/db/migration in numeric order. V1 models the Phase 1 tables. V2 adds checks and indexes. V3 adds order history and delivery queues, V4 sessions and throttling, V5 payment intents and V6 seller snapshots and refunds. Hibernate validates mappings. Enable SHOP_MIGRATE only for a provisioned target after review. Startup also seeds missing roles.
 
 ~~~

@@ -1,5 +1,7 @@
 # Phase 4 migration rehearsal
 
+V11 introduces account_action and defaults existing users to unverified without changing their login eligibility. Check that no old account inherits a verification claim. Keep provider delivery disabled during migration tests.
+
 V10 adds merchandise_return and return_refund, plus order date and inventory indexes. Verify no historical orders receive fabricated delivery or return records. Reconcile the sum of return refund amounts against each order total before enabling background workers.
 
 Keep ecommerce_learning offline for this rehearsal. The local preflight rejects a V7 database so the new application cannot accidentally rely on missing tables. Do not run the migration entry point against the permanent database.

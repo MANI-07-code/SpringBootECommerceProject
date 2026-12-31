@@ -1,5 +1,13 @@
 # Backend architecture
 
+## Phase 4 changes
+
+The checkout transaction locks the customer, products in ascending ID order and then the coupon. A return locks the order before summing reserved quantities. Receipt processing restores inventory only after an explicit restock decision and inserts a unique refund job in the same transaction. ReturnRefundWorker commits its claim before provider I/O. Attempts after the first perform receipt lookup only.
+
+Account requests use an independent account_action outbox because the order outbox requires an order foreign key. Kafka carries only the event UUID. The consumer generates a code, commits its digest, then uses Brevo. Failed delivery requires a fresh request. SQL session checks make revocation effective without a cache update.
+
+DeliveryQueue claims use READ_COMMITTED to avoid locking unused portions of outbox_ready during dispatch. Row locks, leases and predecessor checks still coordinate workers. See [monitoring](MONITORING_GUIDE.md).
+
 This is one Spring Boot 4.1.4 application targeting Java 17. Maven Wrapper builds the application. The Docker image currently uses the existing Temurin 21 JRE. Java 17 runs the CI build and Windows app. Spring MVC, Bean Validation, Security, Nimbus JOSE, BCrypt, Hibernate, Spring Data JPA and JDBC implement the API. MySQL 8 owns state. Redis caches reads. Kafka transports events. Flyway versions database changes. H2, JUnit, MockMvc and Mockito support isolated tests. Actuator exposes health.
 
 ## Find the code
