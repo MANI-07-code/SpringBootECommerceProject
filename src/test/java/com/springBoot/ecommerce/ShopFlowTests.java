@@ -628,6 +628,58 @@ class ShopFlowTests extends IsolatedDatabase {
     }
 
 
+    @Test void analyticsUsesOrderDateAndPaidAmounts() throws Exception {
+        String path="/api/admin/analytics?from=2001-01-01&to=2001-01-01";
+        mvc.perform(get(path).with(user(name))).andExpect(status().isForbidden());
+        long id=confirmedRazorpay(true);
+        db.update("update orders set order_date='2001-01-01' where order_id=?",id);
+        var result=mvc.perform(get(path).with(user("admin").roles("ADMIN")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.orders").value(1)).andReturn();
+        var day=json.readTree(result.getResponse().getContentAsString().toLowerCase(Locale.ROOT)).get("daily").get(0);
+        assertEquals(179.99,day.get("net_collected").asDouble(),0.001);
+        assertEquals(0,day.get("delivered_sales").asDouble(),0.001);
+    }
+
+    @Autowired ReturnRefundWorker returnWorker;
+
+    @Test void oneReturnOneRefund() throws Exception {
+        long id=confirmedRazorpay(true);
+        String path="/api/orders/"+id;
+        for (String state : List.of("PROCESSING","SHIPPED","DELIVERED"))
+            mvc.perform(post(path+"/status/"+state).with(user("admin").roles("ADMIN")).with(csrfHeader()))
+                    .andExpect(status().isOk());
+        String body="{\"productId\":"+product+",\"units\":1,\"reason\":\"Does not fit\"}";
+        mvc.perform(post(path+"/returns").with(user("admin")).with(csrfHeader()).header("Idempotency-Key","other")
+                .contentType("application/json").content(body)).andExpect(status().isBadRequest());
+        var pool=Executors.newFixedThreadPool(2);
+        var gate=new CyclicBarrier(2);
+        var keys=List.of("first","second");
+        try {
+            var requests=new ArrayList<Future<Integer>>();
+            for (String key:keys) requests.add(pool.submit(()->{
+                var csrf=csrfHeader();
+                gate.await(10,TimeUnit.SECONDS);
+                return mvc.perform(post(path+"/returns").with(user(name)).with(csrf).header("Idempotency-Key",key)
+                        .contentType("application/json").content(body)).andReturn().getResponse().getStatus();
+            }));
+            assertEquals(Set.of(200,400),new HashSet<>(List.of(requests.get(0).get(20,TimeUnit.SECONDS),requests.get(1).get(20,TimeUnit.SECONDS))));
+        } finally { pool.shutdownNow(); }
+        long rid=db.queryForObject("select return_id from merchandise_return where order_id=?",Long.class,id);
+        String admin="/admin/orders/"+id+"/returns/"+rid+"/";
+        postAs(name,admin+"APPROVED","",403);
+        postAs("admin",admin+"APPROVED","",200);
+        for (int i=0;i<2;i++) postAs("admin",admin+"RECEIVED?restock=true","",200);
+        assertEquals(1,stock());
+        String receipt=db.queryForObject("select receipt from return_refund where return_id=?",String.class,rid);
+        String payment="pay_A"+product;
+        when(links.refund(payment,receipt,17999,true)).thenReturn(
+                new PaymentLinks.Refund("rfnd_R"+product,payment,"INR",17999,"processed",receipt));
+        returnWorker.process();
+        returnWorker.process();
+        verify(links,times(1)).refund(payment,receipt,17999,true);
+        mvc.perform(get(path+"/returns").with(user(name))).andExpect(jsonPath("$[0].refund").value("COMPLETED"));
+    }
+
     private long confirmedRazorpay(boolean captured) throws Exception {
         var order = pending();
         var settlements = captured ? List.of(new PaymentLinks.Settlement("pay_A"+product,17999,"captured"))

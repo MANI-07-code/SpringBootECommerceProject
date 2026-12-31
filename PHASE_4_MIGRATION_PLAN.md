@@ -1,5 +1,7 @@
 # Phase 4 migration rehearsal
 
+V10 adds merchandise_return and return_refund, plus order date and inventory indexes. Verify no historical orders receive fabricated delivery or return records. Reconcile the sum of return refund amounts against each order total before enabling background workers.
+
 Keep ecommerce_learning offline for this rehearsal. The local preflight rejects a V7 database so the new application cannot accidentally rely on missing tables. Do not run the migration entry point against the permanent database.
 
 1. Use a new disposable Compose project, unique volume and the isolated credentials described in DOCKER_SETUP_GUIDE.md. Check the resolved project name, port and schema before starting. Never reuse existing database volumes.

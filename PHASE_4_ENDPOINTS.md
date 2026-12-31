@@ -23,6 +23,13 @@ Use the existing shop_session cookie under /api. Fetch GET /api/auth/csrf before
 | POST /api/orders/{id}/status/{target} | Admin or verified sole seller | SHIPPED creates internal tracking. OUT_FOR_DELIVERY is optional before DELIVERED |
 | GET /api/orders/{id}/shipment | Owner | Internal reference, current status and shipping time in epoch milliseconds |
 | GET /api/orders/{id}/invoice | Owner or admin | PDF for confirmed through delivered orders. Uses purchase snapshots and current payment state. Unsupported Helvetica characters appear as Unicode code points. |
+| POST /api/orders/{id}/returns | Owner | Send Idempotency-Key and {"productId":1,"units":1,"reason":"Wrong fit"} within shop.return-days (default 14) of recorded delivery. Submit one request per product |
+| GET /api/orders/{id}/returns | Owner | Return requests and refund state |
+| GET /api/admin/orders/{id}/returns | Admin | Review cases for one order |
+| POST /api/admin/orders/{id}/returns/{rid}/{target} | Admin | APPROVED or REJECTED then RECEIVED for approved returns. Set restock=true only when items are suitable for resale |
+| GET /api/admin/analytics?from=2026-01-01&to=2026-12-31 | Admin | Inclusive order dates up to 366 days. Optional lowStock defaults to 5 |
+
+Analytics groups money by original order date. Delivered sales include order-level discounts before returns. Net collected counts paid orders, including those in refund processing, less completed cancellation and return refunds. Uncollected COD is excluded. Best sellers count delivered units before returns. Role totals, catalog counts and low stock reflect current state.
 
 For paginated routes, pass the last returned identifier as the after query parameter.
 
