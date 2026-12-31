@@ -65,9 +65,15 @@ export async function api<T = unknown>(
     if (r.status === 401) window.dispatchEvent(new Event("forma-expired"));
   }
   if (!r.ok) {
-    const e = await r.json().catch(() => ({}));
-    const message =
-      e.message || Object.values(e).find((x) => typeof x === "string");
+    if (r.status >= 500)
+      throw new ApiError(
+        r.status,
+        "Service unavailable. Please try again later.",
+      );
+    const e = (await r.json().catch(() => ({}))) ?? {};
+    const message = [e.message, ...Object.values(e)].find(
+      (x) => typeof x === "string" && x.trim(),
+    ) as string | undefined;
     throw new ApiError(
       r.status,
       r.status === 403

@@ -38,7 +38,7 @@ function Add({ p, units }: { p: Product; units?: number }) {
     <button
       className={units ? "" : "icon"}
       aria-label={"Add " + p.productName + " to cart"}
-      disabled={busy || p.quantity < 1}
+      disabled={busy || p.quantity < (units ?? 1)}
       onClick={() =>
         user
           ? run(
@@ -249,11 +249,19 @@ export function ProductPage() {
           <p>{p.description}</p>
           <p>{p.quantity ? p.quantity + " in stock" : "Sold out"}</p>
           <div className="line">
-            <button disabled={n <= 1} onClick={() => set(n - 1)}>
+            <button
+              aria-label="Decrease quantity"
+              disabled={n <= 1}
+              onClick={() => set(n - 1)}
+            >
               −
             </button>
             {n}
-            <button disabled={n >= p.quantity} onClick={() => set(n + 1)}>
+            <button
+              aria-label="Increase quantity"
+              disabled={n >= p.quantity}
+              onClick={() => set(n + 1)}
+            >
               +
             </button>
             <Add p={p} units={n} />

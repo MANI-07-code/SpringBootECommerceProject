@@ -134,6 +134,8 @@ export function Photo({ p }: { p: Pick<Product, "image" | "productName"> }) {
   const [bad, fail] = useState("");
   return p.image && p.image !== "default.png" && bad !== p.image ? (
     <img
+      loading="lazy"
+      decoding="async"
       className="photo"
       alt={p.productName}
       src={"/api/public/images/" + encodeURIComponent(p.image)}
@@ -228,6 +230,7 @@ export function Field({
   min,
   max,
   optional = false,
+  pattern,
 }: {
   name: string;
   title: string;
@@ -236,12 +239,14 @@ export function Field({
   min?: number;
   max?: number;
   optional?: boolean;
+  pattern?: string;
 }) {
   return (
     <label>
       {title}
       <input
         name={name}
+        pattern={pattern}
         type={type}
         defaultValue={value}
         required={!optional}
@@ -259,7 +264,7 @@ export function Field({
                 "customerLimit",
               ].includes(name)
               ? 1
-              : "any"
+              : 0.01
             : undefined
         }
       />

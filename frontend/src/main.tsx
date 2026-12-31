@@ -33,10 +33,7 @@ const Workspace = lazy(() => import("./pages/Workspace"));
 const qc = new QueryClient({
   defaultOptions: { queries: { retry: false, staleTime: 15000 } },
 });
-function clear() {
-  qc.removeQueries({ predicate: (q) => q.queryKey[0] !== "session" });
-  qc.setQueryData(["session"], null);
-}
+import { listenForSession, setSession } from "./api/session";
 function Header() {
   const { user } = useShop(),
     nav = useNavigate(),
@@ -117,7 +114,7 @@ function Header() {
             onClick={() =>
               run(async () => {
                 await api("/auth/signout", "POST");
-                clear();
+                setSession(qc, null);
                 nav("/");
               })
             }
@@ -130,6 +127,7 @@ function Header() {
   );
 }
 function App() {
+  useEffect(() => listenForSession(qc), []);
   const q = useQuery({ queryKey: ["session"], queryFn: current }),
     [msg, notice] = useState("");
   useEffect(() => {
@@ -141,7 +139,7 @@ function App() {
   useEffect(() => {
     function expire() {
       if (qc.getQueryData(["session"])) {
-        clear();
+        setSession(qc, null);
         notice("Session expired. Sign in again.");
       }
     }
@@ -160,7 +158,7 @@ function App() {
       <Header />
       <main className="wrap">
         <Suspense fallback="Loading…">
-          <Routes>
+          <Routes key={q.data?.id ?? "guest"}>
             <Route path="/" element={<Store home />} />
             <Route path="/shop" element={<Store />} />
             <Route path="/products/:id" element={<ProductPage />} />

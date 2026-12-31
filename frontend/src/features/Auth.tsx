@@ -2,6 +2,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
+import { setSession } from "../api/session";
 import { api, current } from "../api/client";
 import { useAction, useShop, has } from "../shared";
 import type { Values } from "../types";
@@ -30,8 +31,7 @@ export function Auth({ mode }: { mode: keyof typeof forms }) {
     if (mode === "signin") {
       const user = await current();
       if (!user) throw Error("Session unavailable. Allow cookies and retry.");
-      qc.removeQueries({ predicate: (q) => q.queryKey[0] !== "session" });
-      qc.setQueryData(["session"], user);
+      setSession(qc, user);
       nav(
         loc.state?.from ??
           (has(user, "ADMIN")
@@ -44,8 +44,7 @@ export function Auth({ mode }: { mode: keyof typeof forms }) {
       return;
     }
     if (mode === "reset-password") {
-      qc.removeQueries({ predicate: (q) => q.queryKey[0] !== "session" });
-      qc.setQueryData(["session"], null);
+      setSession(qc, null);
     }
     notice(
       fields.includes("email") && mode !== "signup"

@@ -529,3 +529,56 @@ label input {
     flex-wrap: wrap;
   }
 }
+:focus-visible {
+  outline: 3px solid #2269e4;
+  outline-offset: 3px;
+}
+[data-theme="dark"] :focus-visible,
+.work aside :focus-visible {
+  outline-color: #fcb683;
+}
+.hero :focus-visible {
+  outline-color: #fff;
+}
+header nav a,
+header .bare {
+  min-height: 38px;
+}
+.fields input,
+.fields select {
+  max-width: 100%;
+}
+.fields label:has(input[type="radio"]:disabled) {
+  color: var(--muted);
+}
+.work aside a {
+  min-height: 42px;
+}
+.work aside .active {
+  box-shadow: inset 3px 0 #ff803d;
+}
+.work aside a:hover {
+  color: white;
+  text-decoration: underline;
+}
+@media (max-width: 700px) {
+  .icon {
+    width: 36px;
+    height: 36px;
+  }
+  .session {
+    overflow-wrap: anywhere;
+  }
+  .row {
+    flex-wrap: wrap;
+  }
+  .card .row {
+    flex-wrap: nowrap;
+  }
+  .fields input {
+    font-size: 16px;
+  }
+  .toast {
+    width: 90%;
+  }
+}

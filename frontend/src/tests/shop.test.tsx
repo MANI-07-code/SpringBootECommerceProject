@@ -156,3 +156,58 @@ it("locks duplicate submissions while a request is in flight", () => {
   fireEvent.click(b);
   expect(save).toHaveBeenCalledOnce();
 });
+it("hides internal diagnostics on server errors", async () => {
+  vi.stubGlobal("fetch", async () =>
+    Response.json({ message: "internal detail" }, { status: 500 }),
+  );
+  await expect(api("/orders")).rejects.toThrow("Service unavailable");
+});
+it("drops private queries on a sign-out notification from another tab", async () => {
+  const { listenForSession } = await import("../api/session");
+  const client = new QueryClient();
+  client.setQueryData(["session"], { id: 1 });
+  client.setQueryData(["/orders", 1], [1]);
+  const stop = listenForSession(client);
+  window.dispatchEvent(
+    new StorageEvent("storage", { key: "forma:identity-change" }),
+  );
+  expect(client.getQueryData(["session"])).toBeNull();
+  expect(client.getQueryData(["/orders", 1])).toBeUndefined();
+  stop();
+});
+it("preserves the chosen address when deleting another", async () => {
+  vi.spyOn(window, "confirm").mockReturnValue(true);
+  let rows = [
+    { addressId: 1, city: "Chennai" },
+    { addressId: 2, city: "Mumbai" },
+  ];
+  vi.stubGlobal("fetch", async (url: string) => {
+    if (url.endsWith("csrf")) return csrf();
+    if (url.endsWith("/address/2")) {
+      rows = rows.slice(0, 1);
+      return ok();
+    }
+    return ok(
+      url.endsWith("addresses")
+        ? rows
+        : {
+            products: [
+              {
+                productId: 5,
+                productName: "Cup",
+                quantity: 2,
+                specialPrice: 20,
+              },
+            ],
+            totalPrice: 40,
+          },
+    );
+  });
+  mount(<Bag checkout />);
+  const radio = (await screen.findByLabelText(/Chennai/)) as HTMLInputElement;
+  fireEvent.click(radio);
+  fireEvent.click(screen.getAllByText("Delete address")[1]);
+  await waitFor(() => expect(screen.queryByText(/Mumbai/)).toBeNull());
+  expect(radio.checked).toBe(true);
+  vi.restoreAllMocks();
+});

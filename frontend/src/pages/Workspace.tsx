@@ -1,13 +1,6 @@
 import { useState } from "react";
 import { NavLink, useParams } from "react-router-dom";
-import {
-  BarChart,
-  Bar,
-  Tooltip,
-  XAxis,
-  YAxis,
-  ResponsiveContainer,
-} from "recharts";
+import { lazy } from "react";
 import { api } from "../api/client";
 import {
   useData,
@@ -63,11 +56,15 @@ function Inventory() {
           )}
           <Field
             title="Product name"
+            min={3}
+            max={255}
             name="productName"
             value={p?.productName}
           />
           <Field
             title="Description"
+            min={3}
+            max={255}
             name="description"
             value={p?.description}
           />
@@ -78,8 +75,8 @@ function Inventory() {
               title={k === "discount" ? "Discount %" : k}
               type="number"
               value={p?.[k] ?? 0}
-              min={0}
-              max={k === "discount" ? 100 : undefined}
+              min={k === "price" ? 0.01 : 0}
+              max={k === "discount" ? 99.99 : undefined}
             />
           ))}
         </Form>
@@ -89,13 +86,21 @@ function Inventory() {
               submit="Upload image"
               question="Replace image?"
               onSave={(v) => {
+                const file: unknown = v.image;
+                if (
+                  !(file instanceof File) ||
+                  !["image/jpeg", "image/png"].includes(file.type) ||
+                  !file.size ||
+                  file.size > 2097152
+                )
+                  throw Error("Choose a PNG or JPEG up to 2 MB.");
                 const data = new FormData();
-                data.append("image", v.image);
+                data.append("image", file);
                 return api("/products/" + p.productId + "/image", "PUT", data);
               }}
             >
               <label>
-                Product image
+                Product image (PNG or JPEG, 2 MB maximum)
                 <input
                   required
                   type="file"
@@ -153,9 +158,10 @@ function Categories() {
       <Pending q={cats} />
       <Form
         submit="Add category"
+        question="Create this category?"
         onSave={(v) => api("/public/categories", "POST", v)}
       >
-        <Field name="categoryName" title="New category" />
+        <Field name="categoryName" min={5} max={255} title="New category" />
       </Form>
       {cats.data?.map((c) => (
         <details key={c.categoryId}>
@@ -165,7 +171,13 @@ function Categories() {
             question="Rename category?"
             onSave={(v) => api("/public/categories/" + c.categoryId, "PUT", v)}
           >
-            <Field name="categoryName" title="Name" value={c.categoryName} />
+            <Field
+              name="categoryName"
+              min={5}
+              max={255}
+              title="Name"
+              value={c.categoryName}
+            />
           </Form>
           <button
             onClick={() =>
@@ -208,12 +220,17 @@ function Coupons() {
           onSave={(v) =>
             api("/admin/coupons", "POST", {
               ...v,
+              amount: +v.amount,
+              minimum: +v.minimum,
+              cap: +v.cap,
+              globalLimit: +v.globalLimit,
+              customerLimit: +v.customerLimit,
               code: v.code.toUpperCase(),
               expires: new Date(v.expires).toISOString(),
             })
           }
         >
-          <Field name="code" title="Code" />
+          <Field name="code" title="Code" pattern="[A-Za-z0-9_\-]{1,32}" />
           <label>
             Kind
             <select name="kind">
@@ -223,7 +240,13 @@ function Coupons() {
           </label>
           {["amount", "minimum", "cap", "globalLimit", "customerLimit"].map(
             (k) => (
-              <Field key={k} type="number" min={0} name={k} title={k} />
+              <Field
+                key={k}
+                type="number"
+                min={k === "minimum" ? 0 : k.endsWith("Limit") ? 1 : 0.01}
+                name={k}
+                title={k}
+              />
             ),
           )}
           <Field name="expires" title="Expires (local)" type="datetime-local" />
@@ -282,10 +305,17 @@ function Evidence({
       <Field
         name="reference"
         title="Receipt reference (8–80 uppercase letters, digits, _ or -)"
+        pattern="[A-Z0-9][A-Z0-9_\-]{7,79}"
         min={8}
         max={80}
       />
-      <Field type="number" name="amount" title="Verified amount" min={0} />
+      <Field
+        type="number"
+        name="amount"
+        title="Verified amount"
+        min={amount}
+        max={amount}
+      />
     </Form>
   );
 }
@@ -445,106 +475,7 @@ function Reconciliation() {
     </>
   );
 }
-type Stats = {
-  customers: number;
-  sellers: number;
-  products: number;
-  orders: number;
-  cancellations: number;
-  daily: {
-    order_date: string;
-    net_collected: number;
-    delivered_sales: number;
-  }[];
-} & Record<
-  "statuses" | "bestSellers" | "lowStock" | "refunds" | "returns",
-  Record<string, string | number>[]
->;
-function Analytics() {
-  const date = (days: number) =>
-    new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
-  const [range, set] = useState({ from: date(29), to: date(0) }),
-    q = useData<Stats>("/admin/analytics?" + new URLSearchParams(range)),
-    s = q.data;
-  return (
-    <>
-      <form
-        className="line"
-        onSubmit={(e) => {
-          e.preventDefault();
-          const v = new FormData(e.currentTarget);
-          set({ from: String(v.get("from")), to: String(v.get("to")) });
-        }}
-      >
-        <Field name="from" type="date" title="From" value={range.from} />
-        <Field name="to" type="date" title="To" value={range.to} />
-        <button>Apply dates</button>
-      </form>
-      <Pending q={q} />
-      {s && (
-        <>
-          <div className="metrics">
-            {(
-              [
-                "customers",
-                "sellers",
-                "products",
-                "orders",
-                "cancellations",
-              ] as const
-            ).map((k) => (
-              <div key={k} className="panel">
-                {k}
-                <h2>{s[k]}</h2>
-              </div>
-            ))}
-          </div>
-          <section className="panel">
-            <h2>Sales by order date · INR</h2>
-            <p>Delivered sales in orange · Net collected in blue</p>
-            {s.daily.length ? (
-              <ResponsiveContainer width="100%" height={260}>
-                <BarChart data={s.daily}>
-                  <XAxis dataKey="order_date" />
-                  <YAxis />
-                  <Tooltip contentStyle={{ color: "#151924" }} />
-                  <Bar dataKey="delivered_sales" fill="#f56428" />
-                  <Bar dataKey="net_collected" fill="#477be7" />
-                </BarChart>
-              </ResponsiveContainer>
-            ) : (
-              "No sales in range"
-            )}
-          </section>
-          <div className="metrics">
-            {(
-              [
-                "statuses",
-                "bestSellers",
-                "lowStock",
-                "returns",
-                "refunds",
-              ] as const
-            ).map((k) => (
-              <section className="panel" key={k}>
-                <h3>{k.replace(/[A-Z]/g, (x) => " " + x.toLowerCase())}</h3>
-                {s[k].length
-                  ? s[k].map((row, i) => (
-                      <p key={i}>
-                        {Object.entries(row)
-                          .map(([key, v]) => label(key) + " " + v)
-                          .join(" · ")}
-                      </p>
-                    ))
-                  : "None"}
-              </section>
-            ))}
-          </div>
-        </>
-      )}
-    </>
-  );
-}
+const Analytics = lazy(() => import("./Analytics"));
 export default function Workspace({ admin = false }: { admin?: boolean }) {
   const { page } = useParams(),
     tabs: Record<string, React.ReactNode> = {

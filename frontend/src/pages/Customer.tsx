@@ -23,7 +23,13 @@ import type { Address, Cart, Order, Case, Review, Values } from "../types";
 export function useCart() {
   return useData<Cart>("/carts/users/cart", !!useShop().user);
 }
-function Addresses({ pick }: { pick?: (n: number) => void }) {
+function Addresses({
+  pick,
+  selected,
+}: {
+  selected?: number;
+  pick?: (n: number) => void;
+}) {
   const { user } = useShop(),
     { run } = useAction();
   const q = useQuery({
@@ -85,6 +91,7 @@ function Addresses({ pick }: { pick?: (n: number) => void }) {
               <input
                 type="radio"
                 name="address"
+                checked={selected === a.addressId}
                 onChange={() => pick(a.addressId)}
               />
             )}
@@ -99,7 +106,7 @@ function Addresses({ pick }: { pick?: (n: number) => void }) {
               run(
                 async () => {
                   await api("/address/" + a.addressId, "DELETE");
-                  pick?.(0);
+                  if (selected === a.addressId) pick?.(0);
                 },
                 "Address deleted",
                 "Delete this address?",
@@ -160,6 +167,11 @@ export function Bag({ checkout = false }: { checkout?: boolean }) {
                     {["delete", "add"].map((op) => (
                       <button
                         className="icon"
+                        aria-label={
+                          (op === "add" ? "Increase " : "Decrease ") +
+                          p.productName +
+                          " quantity"
+                        }
                         key={op}
                         disabled={busy || (op === "delete" && p.quantity === 1)}
                         onClick={() =>
@@ -199,7 +211,7 @@ export function Bag({ checkout = false }: { checkout?: boolean }) {
               </div>
             </div>
           ))}
-          {checkout && <Addresses pick={pick} />}
+          {checkout && <Addresses selected={address} pick={pick} />}
         </section>
         <aside className="panel">
           <h2>Cart total · {money(c.totalPrice)}</h2>
@@ -375,7 +387,10 @@ export function OrderPage() {
     { run } = useAction();
   async function download() {
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(await api<Blob>(base + "/invoice"));
+    const file = await api<Blob>(base + "/invoice");
+    if (!(file instanceof Blob) || !file.size)
+      throw Error("Invoice unavailable");
+    a.href = URL.createObjectURL(file);
     a.download = "invoice-" + id + ".pdf";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 60000);
@@ -428,7 +443,7 @@ export function OrderPage() {
                         max={i.quantity}
                         value={1}
                       />
-                      <Field name="reason" title="Reason" />
+                      <Field name="reason" title="Reason" max={500} />
                     </Form>
                   </details>
                 </>
