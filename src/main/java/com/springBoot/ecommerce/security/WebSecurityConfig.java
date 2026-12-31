@@ -72,6 +72,7 @@ public class WebSecurityConfig {
                     .requestMatchers("/api/admin/categories/*/product","/api/admin/products/*","/api/products/*/image").hasAnyRole("ADMIN","SELLER")
                     .requestMatchers("/api/admin/**", "/api/public/**", "/api/products/*/image").hasRole("ADMIN")
                     .requestMatchers("/api/**").authenticated()
+                    .requestMatchers(org.springframework.http.HttpMethod.GET, "/actuator/prometheus").hasRole("ADMIN")
                     .anyRequest().denyAll());
             http.authenticationProvider(authenticationProvider());
             http.addFilterBefore(authenticationJwtTokenFilter(), UsernamePasswordAuthenticationFilter.class);

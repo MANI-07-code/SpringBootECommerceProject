@@ -40,6 +40,19 @@ class ShopFlowTests extends IsolatedDatabase {
     Long address;
     Long product;
 
+    @Test void documentationAndMetricsAreAdminOnly() throws Exception {
+        for (String path : List.of("/api/admin/swagger-ui/index.html","/api/admin/openapi","/actuator/prometheus")) {
+            mvc.perform(get(path).with(user(name))).andExpect(status().isForbidden());
+            String body = mvc.perform(get(path).with(user("admin").roles("ADMIN")))
+                    .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+            assertTrue(body.contains(switch(path) {
+                case "/api/admin/openapi" -> "/api/orders";
+                case "/actuator/prometheus" -> "jvm_memory_used_bytes";
+                default -> "Swagger UI";
+            }));
+        }
+    }
+
     private org.springframework.test.web.servlet.request.RequestPostProcessor csrfHeader() throws Exception {
         var response = mvc.perform(get("/api/auth/csrf")).andExpect(status().isOk()).andReturn().getResponse();
         var token = json.readTree(response.getContentAsString());
