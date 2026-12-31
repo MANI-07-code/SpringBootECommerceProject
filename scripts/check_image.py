@@ -7,7 +7,7 @@ import sys
 
 def validate(report, service):
     user = {"app": "10001", "migrate": "10001", "mysql": "mysql",
-            "redis": "redis", "kafka": "appuser"}[service]
+            "redis": "redis", "kafka": "appuser", "web": "nginx"}[service]
     os_type = "oracle" if service == "mysql" else "alpine"
     metadata = report["Metadata"]
     if report["ArtifactType"] != "container_image" or metadata["ImageConfig"]["config"]["User"] != user:
@@ -19,6 +19,8 @@ def validate(report, service):
                        for p in result["Packages"]} for kind in (os_type, "jar")}
     required = ({"glibc", "mysql-community-server-minimal", "openssl-libs"}
                 if service == "mysql" else {"busybox", "musl", "libcrypto3"})
+    if service == "web":
+        required.add("nginx")
     if not required <= packages[os_type]:
         raise ValueError("Missing OS inventory")
     if service == "kafka" and "org.apache.kafka:kafka-clients" not in packages["jar"]:

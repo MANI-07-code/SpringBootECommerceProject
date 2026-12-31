@@ -10,6 +10,55 @@ concurrency:
   group: shop-${{ github.event_name }}-${{ github.event.pull_request.head.sha || github.sha }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
 jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      COMPOSE_PROJECT_NAME: forma-p5
+      SHOP_HTTP_PORT: '18149'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Check React and install Chromium
+        working-directory: frontend
+        run: |
+          npm ci
+          npm audit --audit-level=high
+          npm run lint
+          npm test
+          npm run build
+          npx playwright install --with-deps chromium --only-shell
+      - name: Start private shop
+        run: |
+          sh mvnw -B -DskipTests package
+          export SHOP_ROOT_PASSWORD=$(openssl rand -hex 16)
+          export SHOP_RUNTIME_PASSWORD=$(openssl rand -hex 16)
+          export SHOP_TEST_PASSWORD=$(openssl rand -hex 16)
+          export JWT_SECRET=$(openssl rand -base64 48)
+          docker compose -f compose.yaml -f compose.frontend.yaml --profile app up -d --build --wait --wait-timeout 300 web
+      - name: Real browser journeys
+        working-directory: frontend
+        run: |
+          node demo/seed.mjs
+          npm run e2e
+      - name: Scan frontend runtime
+        run: |
+          docker image save forma-p5-web -o "$RUNNER_TEMP/web.tar"
+          docker run --rm -v "$RUNNER_TEMP/web.tar:/web.tar:ro" \
+            aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            image --timeout 12m --input /web.tar --scanners vuln --no-progress --list-all-pkgs --format json > web.json
+          python3 scripts/check_image.py web.json web
   backend:
     env:
       COMPOSE_PROJECT_NAME: shop-phase3

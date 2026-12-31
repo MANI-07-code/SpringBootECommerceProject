@@ -146,6 +146,22 @@ class ShopFlowTests extends IsolatedDatabase {
         } finally { pool.shutdownNow(); }
     }
 
+    @Test void workspaceReadsRespectSellerSnapshots() throws Exception {
+        add(name);
+        long id=orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"workspace").orderId();
+        mvc.perform(get("/api/workspace/products").with(user(name))).andExpect(status().isForbidden());
+        mvc.perform(get("/api/workspace/products?after="+(product-1)).with(user(name).roles("SELLER")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(0));
+        mvc.perform(get("/api/workspace/orders").with(user(name).roles("SELLER")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$[?(@.id=="+id+")]").isEmpty());
+        mvc.perform(get("/api/workspace/orders").with(user("admin").roles("SELLER")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$[0].id").value(id))
+                .andExpect(jsonPath("$[0].items[0].units").value(1));
+        mvc.perform(get("/api/admin/reviews").with(user(name))).andExpect(status().isForbidden());
+        mvc.perform(get("/api/reviews/mine").with(user(name))).andExpect(status().isOk());
+        mvc.perform(get("/api/public/images/default.png")).andExpect(status().isNotFound());
+    }
+
     @Test void realCookieAndCsrf() throws Exception {
         assertEquals(AppRole.ROLE_USER, users.findByUserName(name).orElseThrow().getRoles().iterator().next().getRoleName());
         mvc.perform(post("/api/auth/signin")).andExpect(status().isForbidden());

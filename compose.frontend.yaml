@@ -1,0 +1,15 @@
+services:
+  web:
+    build: ./frontend
+    profiles: [app]
+    depends_on:
+      app:
+        condition: service_healthy
+    ports: ["127.0.0.1:${SHOP_WEB_PORT:-18080}:8080"]
+    healthcheck:
+      test: ["CMD","wget","-q","-O","/dev/null","http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      retries: 12
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
