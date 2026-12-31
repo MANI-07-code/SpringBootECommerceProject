@@ -101,6 +101,48 @@ class ShopFlowTests extends IsolatedDatabase {
         postAs(actor,"/carts/products/"+product+"/quantity/1","",201);
     }
 
+    @Autowired Coupons coupons;
+
+    @Test void concurrentCouponRedemption() throws Exception {
+        String code=name.toUpperCase(Locale.ROOT);
+        coupons.create(new Coupons.Offer(code,"PERCENT",BigDecimal.TEN,BigDecimal.ONE,
+                BigDecimal.TEN,java.time.Instant.now().plusSeconds(300),1,1));
+        String other=name+"x";
+        long second=customer(other);
+        db.update("update products set quantity=2 where product_id=?",product);
+        add(name);
+        add(other);
+        var pool=Executors.newFixedThreadPool(2);
+        var start=new CyclicBarrier(2);
+        try {
+            var results=new ArrayList<Future<OrderDTO>>();
+            for (var actor:Map.of(name,address,other,second).entrySet()) results.add(pool.submit(()->{
+                start.await(10,TimeUnit.SECONDS);
+                String email=actor.getKey()+"@example.org";
+                var request=new OrderRequestDTO(actor.getValue(),code);
+                OrderDTO placed;
+                try { placed=orders.placeOrder(email,"COD",request,"promo"); }
+                catch (APIException rejected) {
+                    assertEquals("Coupon unavailable",rejected.getMessage());
+                    return null;
+                }
+                assertEquals(placed.orderId(),orders.placeOrder(email,"COD",request,"promo").orderId());
+                assertThrows(APIException.class,()->orders.placeOrder(email,"COD",new OrderRequestDTO(actor.getValue()),"promo"));
+                return placed;
+            }));
+            int winners=0;
+            for (var future:results) {
+                OrderDTO order=future.get(20,TimeUnit.SECONDS);
+                if (order==null) continue;
+                winners++;
+                assertEquals(new BigDecimal("169.99"),order.totalAmount());
+                assertEquals(new BigDecimal("10.00"),order.couponDiscount());
+            }
+            assertEquals(1,winners);
+            assertEquals(1,stock());
+        } finally { pool.shutdownNow(); }
+    }
+
     @Test void realCookieAndCsrf() throws Exception {
         assertEquals(AppRole.ROLE_USER, users.findByUserName(name).orElseThrow().getRoles().iterator().next().getRoleName());
         mvc.perform(post("/api/auth/signin")).andExpect(status().isForbidden());
@@ -372,7 +414,7 @@ class ShopFlowTests extends IsolatedDatabase {
             var foreignKeys = new TreeSet<String>();
             var uniqueKeys = new TreeSet<String>();
             for (String table : List.of("user_role","users","roles","addresses","products","category",
-                    "carts","cart_items","orders","order_items","payments")) {
+                    "carts","cart_items","orders","order_items","payments","wishlist","product_review","coupon")) {
                 String physical = upper ? table.toUpperCase(Locale.ROOT) : table;
                 try (var keys = meta.getImportedKeys(connection.getCatalog(),connection.getSchema(),physical)) {
                     while (keys.next()) {
@@ -393,9 +435,12 @@ class ShopFlowTests extends IsolatedDatabase {
             assertEquals(Set.of("user_role.user_id->users","user_role.role_id->roles","addresses.user_id->users",
                     "products.category_id->category","products.seller_id->users","carts.user_id->users",
                     "cart_items.cart_id->carts","cart_items.product_id->products","orders.payment_id->payments",
+                    "wishlist.user_id->users","wishlist.product_id->products","orders.coupon_code->coupon",
+                    "product_review.user_id->users","product_review.product_id->products",
                     "order_items.order_id->orders","order_items.product_id->products"),foreignKeys);
             for (String index : List.of("users.email","users.user_name","roles.role_name","category.category_name",
                     "payments.link_id","orders.email,request_key","orders.payment_id","carts.user_id",
+                    "wishlist.product_id,user_id","product_review.product_id,user_id","coupon.code",
                     "cart_items.cart_id,product_id","user_role.role_id,user_id")) {
                 assertTrue(uniqueKeys.contains(index), () -> index+" missing from "+uniqueKeys);
             }

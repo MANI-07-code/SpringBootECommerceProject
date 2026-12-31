@@ -23,6 +23,7 @@ public class OrderTransactions {
     private final OrderRepository orders;
     private final PaymentRepository payments;
     private final RefundPolicy refundPolicy;
+    private final Coupons coupons;
     private final org.springframework.jdbc.core.JdbcTemplate db;
     public record Reservation(OrderDTO order,String createReference) {}
     public record Lookup(OrderDTO order,String reference) {}
@@ -37,6 +38,7 @@ public class OrderTransactions {
         Order previous = orders.findByEmailAndRequestKey(email,key).orElse(null);
         if (previous != null) {
             if (!previous.getOriginalAddressId().equals(request.addressId())
+                    || !Objects.equals(previous.getCouponCode(),request.couponCode())
                     || !previous.getPayment().getPaymentMethod().equals(method))
                 throw new APIException("Key already used for a different checkout");
             if ("FAILED".equals(previous.getPayment().getPgStatus())) throw new APIException("Use a new checkout key");
@@ -59,6 +61,7 @@ public class OrderTransactions {
         // Every checkout locks products in the same order.
         cart.getCartItems().stream().sorted(Comparator.comparing(i -> i.getProduct().getProductId()))
                 .forEach(item -> reserve(order,item));
+        coupons.redeem(order,request.couponCode());
         Payment payment = new Payment();
         payment.setPaymentMethod(method);
         if (method.equals("COD")) {
@@ -208,6 +211,6 @@ public class OrderTransactions {
         var items = order.getOrderItems().stream().map(i -> new OrderItemDTO(i.getProduct().getProductId(),
                 i.getProductName(),i.getQuantity(),i.getOrderedProductPrice())).toList();
         return new OrderDTO(order.getOrderId(),order.getOrderStatus(),order.getTotalAmount(),
-                order.getDeliveryAddress(),items,summary);
+                order.getDeliveryAddress(),items,summary,order.getCouponCode(),order.getCouponDiscount());
     }
 }

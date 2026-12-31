@@ -38,5 +38,9 @@ public class Order {
     private LocalDate orderDate;
     private java.math.BigDecimal totalAmount;
     private String orderStatus;
+    @Column(length=32)
+    private String couponCode;
+    @Column(precision=38,scale=2,nullable=false)
+    private java.math.BigDecimal couponDiscount = java.math.BigDecimal.ZERO;
 
 }
