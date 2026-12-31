@@ -13,6 +13,9 @@ erDiagram
   orders ||--o{ merchandise_return : accepts
   products ||--o{ merchandise_return : identifies
   merchandise_return ||--o| return_refund : initiates
+  users ||--o{ cod_evidence : attests
+  orders ||--o{ cod_evidence : documents
+  merchandise_return o|--o| cod_evidence : reimburses
 ```
 
 ## Phase 2 system maps

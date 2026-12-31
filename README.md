@@ -2,7 +2,7 @@
 
 ## Phase 4 draft
 
-This branch requires Flyway V11. Keep existing V7 databases offline and use an isolated test project. Review the [migration rehearsal](PHASE_4_MIGRATION_PLAN.md), [API inventory](PHASE_4_ENDPOINTS.md), [monitoring guide](MONITORING_GUIDE.md) and [verification report](PHASE_4_VERIFICATION_REPORT.md). No frontend or public deployment is included.
+This branch requires Flyway V12. Keep existing learning databases offline and use an isolated test project. Review the [hardening report](PHASE_4B_HARDENING_REPORT.md), [migration rehearsal](PHASE_4_MIGRATION_PLAN.md), [API inventory](PHASE_4_ENDPOINTS.md) and [monitoring restrictions](MONITORING_GUIDE.md). No frontend or public deployment is included.
 
 The new modules cover verified reviews, saved products, checkout coupons, tracking, returns, invoices, account actions and analytics. The shop still uses a single Spring application. Sign in as a disposable administrator and visit /api/admin/swagger-ui.html on the same host. Keep provider credentials unset when testing.
 

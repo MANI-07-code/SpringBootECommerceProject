@@ -1,5 +1,7 @@
 # Phase 4 verification
 
+**Historical baseline.** Use the [Phase 4B report](PHASE_4B_HARDENING_REPORT.md) for the current branch. Phase 4B adds V12, 3 cash evidence operations, an embedded invoice font, review queue coverage, sign-in locking and a complete offline Newman runner. The counts below describe the earlier revision only.
+
 ## Scope and release state
 
 Branch [codex/phase-4-backend-features](https://github.com/MANI-07-code/SpringBootECommerceProject/tree/codex/phase-4-backend-features) targets master in [draft PR 5](https://github.com/MANI-07-code/SpringBootECommerceProject/pull/5). [PR 4](https://github.com/MANI-07-code/SpringBootECommerceProject/pull/4) merged as ff44fb1 after the expected SHA, workflow diff, conflict status and [PR checks](https://github.com/MANI-07-code/SpringBootECommerceProject/actions/runs/52955833324) were verified. [Master push](https://github.com/MANI-07-code/SpringBootECommerceProject/actions/runs/52959448467) passed. Master protection was disabled and was left unchanged.

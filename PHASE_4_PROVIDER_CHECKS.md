@@ -1,5 +1,11 @@
 # Provider sandbox checklist
 
+## Phase 4B offline boundaries
+
+Run the default Maven suite with SHOP_TEST_PORT unset and provider keys absent. PaymentLinksTests exercises a local HTTP transport and verifies signatures over original bytes. The Postman collection intentionally sends an invalid signature and expects 401. ShopFlowTests sends refund jobs only to mocks and verifies one dispatch, receipt lookup and capture evidence. A cash receipt never authorizes an online refund.
+
+The isolated Newman script creates random verification and reset codes in memory and stores digests on synthetic account_action rows. It checks code use and replay without contacting Brevo. For a separately approved sandbox exercise, use one controlled address for each flow. Confirm verification sets email_verified, reset invalidates prior cookies, duplicate Kafka IDs cause one delivery and expired codes fail. Verify one transactional order message and correlate the outbox and processed event IDs without logging the code, recipient or provider key. Review uncertain deliveries before retrying.
+
 Keep all external checks on hold until separately approved. Use the disposable project only. Leave production credentials and backups untouched. Keep workers and real mail disabled during the offline tests.
 
 ## Razorpay test mode

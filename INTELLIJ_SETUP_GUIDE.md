@@ -1,6 +1,6 @@
 # IntelliJ IDEA 2025.3.3
 
-For Phase 4 reimport pom.xml using Java 17. Run ShopFlowTests with SHOP_TEST_PORT unset to use H2. Leave the permanent learning database on its approved version. Use a fresh isolated Docker project for V11 and [review its migration steps](PHASE_4_MIGRATION_PLAN.md) before changing run configurations.
+For Phase 4 reimport pom.xml using Java 17. Run ShopFlowTests with SHOP_TEST_PORT unset to use H2. Leave the permanent learning database on its approved version. Use a fresh isolated Docker project for V12 and [review its migration steps](PHASE_4_MIGRATION_PLAN.md) before changing run configurations.
 
 The Windows project uses Microsoft JDK 17.0.18 and Maven Wrapper 3.9.16. The terminal and Docker path were exercised. IDE clicks and remote attachment have not been observed.
 

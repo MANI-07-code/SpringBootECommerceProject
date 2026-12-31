@@ -96,3 +96,19 @@ AnalyticsController.report groups by purchase date. Delivered sales count fulfil
 
 ### Interview question
 Which evidence would you show before a rollout? Compare H2 coverage with MySQL upgrades, live API assertions, Kafka delivery, a healthy metrics scrape and the scanned package inventory. Review the verification report for evidence gaps. A passing unit suite cannot substitute for the live lock test.
+
+## 07   Cash evidence and recovery
+### When is cash really collected?
+Delivery and collection are separate events. CashController.record locks a delivered COD order and checks that an administrator supplied the exact outstanding amount and a unique physical receipt reference. V12 appends the evidence and actor to cod_evidence. The status changes in the same transaction. The application cannot authenticate a paper receipt independently.
+
+### Review a refund
+RefundPolicy.validReturns checks units against immutable lines and recomputes the cumulative discounted entitlement. An INR 179.99 product with another ten percent off costs INR 161.99. A receipt for INR 169.99 must fail. Confirm receipt of goods separately from cash reimbursement. ReturnRefundWorker rechecks evidence before accepting a provider result.
+
+### What closes the sign-in race?
+```
+select password from users where user_name=? for update
+```
+Sessions.loginAuthenticated compares the authenticated password hash with the locked user record. If reset completed first, the old login is stale. If login completed first, reset revokes the new session as well. No secret belongs in application logs.
+
+### Interview question
+Why test a restore when the dump command succeeds? A dump is only useful if a fresh schema can load it. Freeze writes, import into an empty isolated schema, export with identical ordering and compare digests. Validate relationships, totals and migration history before resuming service.

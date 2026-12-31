@@ -9,7 +9,10 @@ Use the existing shop_session cookie under /api. Fetch GET /api/auth/csrf before
 | GET /api/admin/swagger-ui.html | Admin | Interactive documentation |
 | GET /api/admin/openapi | Admin | Generated OpenAPI schema |
 | GET /actuator/prometheus | Admin or configured scraper | See MONITORING_GUIDE.md for the dedicated token. |
-| GET /api/admin/reconciliation | Admin | Includes intentState and manual payment intents |
+| GET /api/admin/reconciliation | Admin | Includes intentState, cashDue and returnReviews. A paid COD order with a manual return remains visible until resolution |
+| GET /api/admin/orders/{id}/cash | Admin | Chronological receipt attestations, actor ID and recording time |
+| POST /api/admin/orders/{id}/cash | Admin | Record existing evidence for a delivered COD order with payment DUE |
+| POST /api/admin/orders/{id}/cash/refunds/{rid} | Admin | Record evidence for a received manual COD refund after collection |
 | GET /api/wishlist | Signed in | Own products after product ID, 50 per page |
 | POST /api/wishlist/{product} | Signed in | Idempotently save product |
 | DELETE /api/wishlist/{product} | Owner | Remove product |
@@ -24,7 +27,7 @@ Use the existing shop_session cookie under /api. Fetch GET /api/auth/csrf before
 | POST /api/order/users/payments/{paymentMethod} | Signed in | Existing checkout accepts optional couponCode with addressId. Send Idempotency-Key |
 | POST /api/orders/{id}/status/{target} | Admin or verified sole seller | SHIPPED creates internal tracking. OUT_FOR_DELIVERY is optional before DELIVERED |
 | GET /api/orders/{id}/shipment | Owner | Internal reference, current status and shipping time in epoch milliseconds |
-| GET /api/orders/{id}/invoice | Owner or admin | PDF for confirmed through delivered orders. Uses purchase snapshots and current payment state. Unsupported Helvetica characters appear as Unicode code points. |
+| GET /api/orders/{id}/invoice | Owner or admin | PDF for confirmed through delivered orders. Uses purchase snapshots and current payment state. Embedded Noto Sans supports Latin, Greek and Cyrillic. Missing glyphs use code points |
 | POST /api/orders/{id}/returns | Owner | Send Idempotency-Key and {"productId":1,"units":1,"reason":"Wrong fit"} within shop.return-days (default 14) of recorded delivery. Submit one request per product |
 | GET /api/orders/{id}/returns | Owner | Return requests and refund state |
 | GET /api/admin/orders/{id}/returns | Admin | Review cases for one order |
@@ -43,7 +46,9 @@ Use FIXED for rupee values. Use uppercase codes. Discounts apply after product p
 
 ## Complete controller operation inventory
 
-The running application reported 61 operations on 52 OpenAPI paths. Management and documentation routes are separate.
+The running application has 64 controller operations on 54 paths. The original 61 are retained. Management and documentation routes are separate.
+
+Both cash writes accept a positive exact amount with up to two decimal places and an existing receipt reference of 8 to 80 uppercase letters, digits, underscores or hyphens beginning with a letter or digit. Use independent physical evidence. Duplicate transitions return 400 and a reused reference can return 409. Read the history after an uncertain response. These endpoints record attestations and do not move money.
 
 ```text
 DELETE /api/address/{addressId}
@@ -56,6 +61,7 @@ GET /api/address/{addressId}
 GET /api/addresses
 GET /api/admin/analytics
 GET /api/admin/coupons
+GET /api/admin/orders/{id}/cash
 GET /api/admin/orders/{id}/returns
 GET /api/admin/reconciliation
 GET /api/auth/csrf
@@ -80,6 +86,8 @@ GET /api/wishlist
 POST /api/addresses
 POST /api/admin/categories/{categoryId}/product
 POST /api/admin/coupons
+POST /api/admin/orders/{id}/cash
+POST /api/admin/orders/{id}/cash/refunds/{rid}
 POST /api/admin/orders/{id}/returns/{rid}/{target}
 POST /api/auth/forgot-password
 POST /api/auth/refresh
