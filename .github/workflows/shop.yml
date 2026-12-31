@@ -1,14 +1,14 @@
 name: Shop verification
 on:
   push:
-    branches: [codex/phase-3-backend-consolidation]
+    branches: [master, codex/phase-3-backend-consolidation]
   pull_request:
     branches: [master, codex/phase-1-verification, codex/phase-2-advanced-backend]
 permissions:
   contents: read
 concurrency:
   group: shop-${{ github.event_name }}-${{ github.event.pull_request.head.sha || github.sha }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
 jobs:
   backend:
     env:
