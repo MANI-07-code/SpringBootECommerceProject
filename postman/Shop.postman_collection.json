@@ -1596,6 +1596,112 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Cash evidence | Admin | Existing receipts only",
+      "item": [
+        {
+          "name": "GET /admin/orders/{{orderId}}/cash",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/cash"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /admin/orders/{{orderId}}/cash",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/cash",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reference\":\"{{collectionReceipt}}\",\"amount\":{{collectionAmount}}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /admin/orders/{{orderId}}/cash/refunds/{{returnId}}",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/cash/refunds/{{returnId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reference\":\"{{refundReceipt}}\",\"amount\":{{refundAmount}}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest(pm.environment.get('baseUrl') + '/api/auth/csrf', (err,csrf) => {",
+                  "if (err || csrf.code !== 200) throw Error('CSRF request failed');",
+                  "const pair = csrf.json();",
+                  "pm.request.headers.upsert({key:pair.header,value:pair.token});",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
