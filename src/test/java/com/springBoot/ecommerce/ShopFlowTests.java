@@ -488,6 +488,34 @@ class ShopFlowTests extends IsolatedDatabase {
         assertEquals(0,stock());
     }
 
+    @Test void wishlistAndVerifiedRating() throws Exception {
+        String saved="/api/wishlist/"+product;
+        for (int i=0;i<2;i++) mvc.perform(post(saved).with(user(name)).with(csrfHeader())).andExpect(status().isOk());
+        mvc.perform(get("/api/wishlist").with(user(name))).andExpect(jsonPath("$.length()").value(1));
+        mvc.perform(get("/api/wishlist").with(user("admin"))).andExpect(jsonPath("$.length()").value(0));
+        mvc.perform(delete(saved).with(user("admin")).with(csrfHeader())).andExpect(status().isBadRequest());
+        mvc.perform(delete(saved).with(user(name)).with(csrfHeader())).andExpect(status().isOk());
+        String path="/api/reviews/"+product;
+        String body="{\"rating\":4,\"comment\":\"Good\"}";
+        mvc.perform(post(path).with(user(name)).with(csrfHeader()).contentType("application/json").content(body))
+                .andExpect(status().isBadRequest());
+        add(name);
+        var order=orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"review");
+        for (String state : List.of("PROCESSING","SHIPPED","DELIVERED"))
+            mvc.perform(post("/api/orders/"+order.orderId()+"/status/"+state).with(user("admin").roles("ADMIN"))
+                    .with(csrfHeader())).andExpect(status().isOk());
+        for (int code : List.of(200,400))
+            mvc.perform(post(path).with(user(name)).with(csrfHeader()).contentType("application/json").content(body))
+                    .andExpect(status().is(code));
+        String list="/api/public/products/"+product+"/reviews";
+        var result=mvc.perform(get(list)).andExpect(jsonPath("$.average").value(4.0)).andReturn();
+        long id=json.readTree(result.getResponse().getContentAsString()).get("items").get(0).get("id").asLong();
+        mvc.perform(put("/api/admin/reviews/"+id+"?visible=false").with(user("admin").roles("ADMIN")).with(csrfHeader()))
+                .andExpect(status().isOk());
+        mvc.perform(get(list)).andExpect(jsonPath("$.items.length()").value(0));
+        mvc.perform(delete("/api/reviews/"+id).with(user(name)).with(csrfHeader())).andExpect(status().isOk());
+    }
+
     @Test void ownerCancelsCodOnce() throws Exception {
         add(name);
         var order = orders.placeOrder(email(),"COD",new OrderRequestDTO(address),"cod");

@@ -64,7 +64,9 @@ class UpgradeIT {
                     """,java.util.UUID.randomUUID().toString(),java.util.UUID.randomUUID().toString(),
                     java.util.UUID.randomUUID().toString());
         }
-        assertEquals(pauseAtSix ? 1 : 6,flyway.migrate().migrationsExecuted);
+        var v7 = Flyway.configure().dataSource(ds).target("7").cleanDisabled(true).load();
+        assertEquals(pauseAtSix ? 1 : 6,v7.migrate().migrationsExecuted);
+        assertEquals(1,flyway.migrate().migrationsExecuted);
         flyway.validate();
         assertEquals(0,flyway.migrate().migrationsExecuted);
         assertEquals(1,db.queryForObject("""
